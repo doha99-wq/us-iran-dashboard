@@ -71,6 +71,18 @@
   "cat": "energy"
  },
  {
+  "id": "EVT-Q01",
+  "date": "30 Oct",
+  "event": "Nakilat LNG carrier Al Mayeda attacked in the Arabian Gulf",
+  "source": "QNA, 1 Nov",
+  "iso": "2026-10-30",
+  "refs": [
+   "QATAR",
+   "hormuz"
+  ],
+  "cat": "maritime"
+ },
+ {
   "date": "2 Nov",
   "event": "Qatar-mediated talks; Brent −7.6% to $104.77",
   "source": "CNBC; Anadolu",
@@ -79,6 +91,18 @@
   "refs": [
    "QATAR",
    "doha"
+  ],
+  "cat": "diplomatic"
+ },
+ {
+  "id": "EVT-Q02",
+  "date": "2 Nov",
+  "event": "Qatari delegation meets Iranian officials in Tehran for about three hours",
+  "source": "QNA, 3 Nov",
+  "iso": "2026-11-02",
+  "refs": [
+   "QATAR",
+   "IRAN"
   ],
   "cat": "diplomatic"
  },
@@ -93,6 +117,17 @@
    "US"
   ],
   "cat": "military"
+ },
+ {
+  "id": "EVT-Q03",
+  "date": "10 Nov",
+  "event": "Poland's Orlen ends its LNG contract with QatarEnergy after eight months without deliveries",
+  "source": "bne IntelliNews",
+  "iso": "2026-11-10",
+  "refs": [
+   "raslaffan"
+  ],
+  "cat": "energy"
  },
  {
   "date": "12 Nov",
@@ -132,6 +167,17 @@
   "cat": "military"
  },
  {
+  "id": "EVT-Q04",
+  "date": "18 Nov",
+  "event": "IMF: Qatar GDP −14.5% in 2026; Q3 flash −11.8%",
+  "source": "Arab News / IMF",
+  "iso": "2026-11-18",
+  "refs": [
+   "QATAR"
+  ],
+  "cat": "energy"
+ },
+ {
   "date": "21 Nov",
   "event": "Iranian missile/drone attack hits Bahrain industrial site, 2 injured",
   "source": "Reuters",
@@ -140,6 +186,19 @@
   "refs": [
    "nsa",
    "BAHRAIN"
+  ],
+  "cat": "military"
+ },
+ {
+  "id": "EVT-Q05",
+  "date": "24 Nov",
+  "event": "US Embassy Doha security alert: increased threat of Iranian and Houthi attacks",
+  "source": "US Embassy Doha",
+  "iso": "2026-11-24",
+  "refs": [
+   "QATAR",
+   "US",
+   "doha"
   ],
   "cat": "military"
  },
@@ -154,6 +213,17 @@
    "alisalem"
   ],
   "cat": "military"
+ },
+ {
+  "id": "EVT-Q06",
+  "date": "27 Nov",
+  "event": "Qatar LNG exports at highest level since the war began (41 loadings; 3.3 Mt)",
+  "source": "The National / Kpler",
+  "iso": "2026-11-27",
+  "refs": [
+   "raslaffan"
+  ],
+  "cat": "energy"
  },
  {
   "date": "29 Nov",
