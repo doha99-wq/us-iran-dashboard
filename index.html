@@ -3,76 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>US–Iran Escalation Fusion Dashboard</title>
+<title>FUSION//IRAN · US–Iran Escalation Fusion Console</title>
 <meta name="description" content="Open-source multi-stream fusion assessment of US–Iran escalation risk, with Gulf/Qatar focus.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%230F1419%22/%3E%3Crect x=%225%22 y=%225%22 width=%226%22 height=%226%22 fill=%22%23E5484D%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><span class="dot"></span>FUSION//IRAN <span class="muted">OSINT escalation monitor</span></div>
-  <div class="clock">
-    <span id="liveStatus" class="pill">LOADING</span>
-    <span>Assessment: <b id="assessedAt">—</b></span>
-    <span>Last refreshed: <b id="refreshedAt">—</b></span>
-    <button id="refreshBtn" type="button">Refresh</button>
-  </div>
+<div class="classbar">UNCLASSIFIED // OSINT // DEMO — analytic estimate from public sources</div>
+<header class="top">
+  <div class="brand"><span class="sig"></span>FUSION<span class="sl">//</span>IRAN</div>
+  <div class="search"><input id="q" type="search" placeholder="Search objects (Hormuz, IRGC, SIG-005…)" autocomplete="off" aria-label="Search objects"><div id="qres" class="qres" hidden></div></div>
+  <div id="chips" class="chips" aria-label="Active filters"></div>
+  <div class="posture" id="posture" title="Headline escalation index"></div>
+  <div class="clocks"><span>UTC <b id="clkUtc" class="mono">--:--:--</b></span><span>AST <b id="clkAst" class="mono">--:--:--</b></span></div>
+  <button id="refreshBtn" class="btn" type="button" title="Refresh live feeds">↻</button>
 </header>
-<div class="disclaimer" id="disclaimer"></div>
-<nav class="toc" id="toc"></nav>
-<main id="app">
-  <section id="bottom-line" class="panel hero">
-    <div class="gauge-wrap"><svg id="gauge" viewBox="0 0 200 120" aria-label="Escalation index gauge"></svg>
-      <div class="gauge-num"><span id="indexNum">—</span><small>/100</small></div>
-      <div class="gauge-lvl" id="indexLvl"></div></div>
-    <div><h1 id="title"></h1><p id="bottomLine" class="lead"></p></div>
-  </section>
-  <section class="metrics" id="metrics"></section>
-
-  <section id="signals" class="panel"><h2>Time-critical signals</h2>
-    <p class="note">Live rows (green LIVE tag) are fetched in your browser every 5 minutes; others are a timestamped analyst snapshot. Times are Asia/Qatar (UTC+3).</p>
-    <div class="tablewrap"><table id="signalsTbl"></table></div></section>
-
-  <section id="scenarios" class="panel"><h2>Scenarios (from today's war baseline)</h2>
-    <div class="seg" id="horizonSeg"><button data-h="30" class="on">30 days (to 3 Jan)</button><button data-h="90">90 days (to 4 Mar)</button></div>
-    <div id="scenarioBars" class="bars"></div>
-    <div class="tablewrap"><table id="scenarioTbl"></table></div></section>
-
-  <section id="ensemble" class="panel"><h2>Model ensemble</h2><p id="ensNote" class="note"></p>
-    <div class="tablewrap"><table id="ensTbl"></table></div>
-    <h3>Claim checks</h3><div class="tablewrap"><table id="checksTbl"></table></div></section>
-
-  <section id="drivers" class="panel"><h2>Key drivers</h2><ol id="driversList"></ol></section>
-
-  <section id="indicators" class="panel"><h2>Indicator board</h2>
-    <div class="seg" id="indSeg"></div>
-    <div class="tablewrap"><table id="indTbl"></table></div></section>
-
-  <section id="markets" class="panel"><h2>Prediction markets</h2>
-    <p class="note" id="pmNote"></p><div id="pmBars" class="bars"></div>
-    <h3>Ceasefire / pause contracts over time</h3><div id="pmChart" class="chart"></div></section>
-
-  <section id="oil" class="panel"><h2>Oil and markets</h2><p class="note" id="oilNote"></p>
-    <div id="oilChart" class="chart"></div><div class="tablewrap"><table id="oilTbl"></table></div></section>
-
-  <section id="news" class="panel"><h2>Headline feed</h2><p class="note" id="newsNote"></p>
-    <div class="tablewrap"><table id="newsTbl"></table></div></section>
-
-  <section id="qatar" class="panel"><h2>What it means for Qatar and Doha</h2><p id="qatarHead" class="callout"></p>
-    <div class="tablewrap"><table id="qatarTbl"></table></div></section>
-
-  <section id="posture" class="panel"><h2>Military posture, nuclear and diplomacy</h2><dl id="postureList" class="props"></dl></section>
-
-  <section id="timeline" class="panel"><h2>Timeline, 4 Oct – 4 Dec 2026</h2><ul id="timelineList" class="timeline"></ul></section>
-
-  <section id="changers" class="panel"><h2>Uncertainties and forecast changers</h2>
-    <div class="grid2"><div><h3 class="bad">Would raise risk</h3><ul id="upList"></ul></div><div><h3 class="good">Would lower risk</h3><ul id="downList"></ul></div></div>
-    <p id="unknowns" class="note"></p></section>
-
-  <section id="grading" class="panel"><h2>Source grading (NATO admiralty)</h2><div class="tablewrap"><table id="gradeTbl"></table></div></section>
-  <section id="method" class="panel"><h2>Method and limits</h2><ul id="methodList"></ul><h3>Live feed status</h3><ul id="feedStatus"></ul></section>
-  <section id="sources" class="panel"><h2>Sources</h2><ul id="sourceList" class="sources"></ul></section>
-</main>
-<footer><span id="footDisc"></span></footer>
+<div class="body">
+  <nav class="rail" id="rail" aria-label="Modules">
+    <button data-v="overview" title="Overview">◎<span>Overview</span></button>
+    <button data-v="map" class="on" title="Map">⌖<span>Map</span></button>
+    <button data-v="ensemble" title="Ensemble">⧉<span>Ensemble</span></button>
+    <button data-v="indicators" title="Indicators">▤<span>Indicators</span></button>
+    <button data-v="signals" title="Signals (intel log)">≋<span>Signals</span></button>
+    <button data-v="markets" title="Markets">◬<span>Markets</span></button>
+    <button data-v="timeline" title="Timeline">⋮<span>Timeline</span></button>
+    <button data-v="sources" title="Sources">❏<span>Sources</span></button>
+  </nav>
+  <div class="work" id="work">
+    <section class="pane" id="paneLog">
+      <div class="ph"><span>Intel log</span><span class="ph-r"><label class="tg"><input type="checkbox" id="bboxOnly"> map view only</label><select id="logCat" aria-label="Category filter"></select></span></div>
+      <div class="loghead"><button data-s="pub">TIME</button><button data-s="sev">SEV</button><button data-s="grade">GRD</button><span>REPORT</span></div>
+      <div class="log" id="log"></div>
+    </section>
+    <section class="pane" id="paneCenter">
+      <div class="ph"><span class="tabs" id="centerTabs">
+        <button data-c="map" class="on">Map</button><button data-c="overview">Overview</button><button data-c="ensemble">Ensemble</button><button data-c="indicators">Indicators</button><button data-c="markets">Markets</button><button data-c="energy">Energy · news</button><button data-c="qatar">Qatar</button><button data-c="sources">Sources</button></span>
+        <span class="ph-r" id="layerToggles"></span></div>
+      <div class="center">
+        <div class="cv on" id="cv-map"><div id="mapEl"></div></div>
+        <div class="cv scroll" id="cv-overview"></div>
+        <div class="cv scroll" id="cv-ensemble"></div>
+        <div class="cv scroll" id="cv-indicators"></div>
+        <div class="cv scroll" id="cv-markets"></div>
+        <div class="cv scroll" id="cv-energy"></div>
+        <div class="cv scroll" id="cv-qatar"></div>
+        <div class="cv scroll" id="cv-sources"></div>
+      </div>
+      <div class="tl" id="tlWrap"><div class="ph sm"><span>Timeline · drag to set time window</span><span class="ph-r mono" id="tlRange"></span></div><svg id="tl" preserveAspectRatio="none"></svg></div>
+    </section>
+    <section class="pane" id="paneRight">
+      <div class="rsplit" id="inspPane">
+        <div class="ph"><span>Object inspector</span><span class="ph-r"><button id="backBtn" class="btn sm" type="button" title="Back (undo selection)">← Back</button><button id="clearSel" class="btn sm" type="button" title="Clear selection">✕</button></span></div>
+        <div class="crumbs mono" id="crumbs"></div>
+        <div class="tabs it" id="inspTabs"><button data-i="props" class="on">Properties</button><button data-i="rels">Relationships</button><button data-i="src">Sources</button></div>
+        <div class="insp scroll" id="insp"></div>
+      </div>
+      <div class="rsplit" id="graphPane">
+        <div class="ph"><span>Link graph</span><span class="ph-r"><select id="edgeType" aria-label="Relationship filter"></select><button id="graphFit" class="btn sm" type="button">Fit</button></span></div>
+        <div id="graphEl"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<footer class="status mono" id="status"></footer>
+<div class="classbar">UNCLASSIFIED // OSINT // DEMO — <span id="footDisc"></span></div>
+<nav class="mtabs" id="mtabs" aria-label="Views"><button data-m="paneLog">Log</button><button data-m="paneCenter" class="on">Main</button><button data-m="paneRight">Inspect</button></nav>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/split.js@1.6.5/dist/split.min.js"></script>
+<script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<script src="https://unpkg.com/layout-base@2.0.1/layout-base.js"></script>
+<script src="https://unpkg.com/cose-base@2.2.0/cose-base.js"></script>
+<script src="https://unpkg.com/cytoscape-fcose@2.2.0/cytoscape-fcose.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

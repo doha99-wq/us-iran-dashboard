@@ -2,6 +2,13 @@
 
 Static OSINT dashboard. This is an analytic estimate built from public sources only, not official intelligence.
 
+## Interface (v2 · fusion console)
+- Full-viewport console: 40px top bar (search `/`, posture badge, UTC/AST clocks, removable filter chips), 28px module rail, **intel log** (left), **map** + **timeline brush** (center), **object inspector** (Properties / Relationships / Sources, copyable deep link `#sel=<ID>`) over a **link graph** (right), status bar with feed freshness and counts. Panes are resizable (Split.js). Under 900px wide the panes stack, with a bottom tab bar.
+- Every item is a typed object with a stable ID (`SITE-*`, `ACT-*`, `SIG-*`, `EVT-*`, `IND-*`, `MKT-*`, `SCN-*`, `LNK-*`, live `NEWS-*`). Selecting an object highlights it in every pane, and unrelated items fade. Back / Ctrl+Z / Backspace undoes a selection; breadcrumbs show the history.
+- Filters: drag on the timeline to set a time window (double-click to clear), map layer toggles, "map view only" for the log, log category, and graph relationship type.
+- Libraries are loaded from unpkg: Leaflet 1.9.4, Split.js 1.6.5, Cytoscape 3.30.2 + fcose. Basemap: Esri World Dark Gray, used because CARTO Dark Matter now requires an API key.
+- Data added for the map and graph: `data/geo.json` (sites with coordinates, sources and actors) and `data/graph.json` (actors and relationship edges with evidence).
+
 - Repository: https://github.com/doha99-wq/us-iran-dashboard
 - Public site (GitHub Pages): https://doha99-wq.github.io/us-iran-dashboard/
 
