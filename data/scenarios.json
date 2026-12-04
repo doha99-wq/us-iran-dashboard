@@ -1,0 +1,10 @@
+{
+ "order": ["A", "B", "C", "D", "E"],
+ "items": [
+  {"id": "A", "name": "De-escalation or deal", "desc": "Ceasefire or Hormuz/maritime accord being implemented; blockade eased", "p30": 6, "p90": 16, "why": "Polymarket: blockade end by 31 Dec 6.5%, by 31 Mar 36.5%; Hormuz deal by 31 Mar 23.5%; Kalshi nuclear deal before Mar 10%. Cut below markets: Trump says he needs no deal; Iran demands 7 conditions."},
+  {"id": "B", "name": "Grinding status quo", "desc": "Blockade holds, tanker attacks and occasional US 'self-defense' strikes at today's tempo", "p30": 54, "p90": 33, "why": "Trump defers decisions to the New Year; Rubio: no major combat now; Congress restriction talks; posture for a big air campaign thinning (INSS)."},
+  {"id": "C", "name": "Limited spike, contained", "desc": "A heavier strike round (US or Israel-only) or Iranian blockade-breaking attempt, then back to grind", "p30": 16, "p90": 15, "why": "Israel–Iran ceasefire breaks by 31 Dec: 20.5% (Polymarket); Iran threatens 'imminent' blockade-breaking; Netanyahu pressure."},
+  {"id": "D", "name": "Sustained US/Israel–Iran campaign", "desc": "Resumed multi-day air campaign (e.g. Pickaxe Mountain) with Iranian missile fire on bases and Israel", "p30": 14, "p90": 22, "why": "Trump 'inclined' to resume after New Year; CENTCOM told to be ready; but no bombers forward and US invasion before 2027 priced at 3%."},
+  {"id": "E", "name": "Hormuz / regional energy war", "desc": "Iran strikes Gulf oil/gas infrastructure, near-total halt of Gulf exports, multiple GCC states hit", "p30": 10, "p90": 14, "why": "Iran's explicit threats (Ghalibaf, armed forces chief); March precedent (Ras Laffan). Markets: Iran targets UAE by 31 Jan 49.5%, Saudi by 31 Dec 14%, Saudi pipeline hit by 31 Dec 39.5% (thin)."}
+ ]
+}

@@ -1,0 +1,18 @@
+[
+ ["JMIC / UKMTO", "Maritime official", "A1", "Confirmed incidents only; flags unverified IRGC claims"],
+ ["CENTCOM releases", "Official (party)", "A2", "Accurate on what it announces; selective"],
+ ["IAEA reports / E3–US statements", "Official", "A1", "Technical, verifiable"],
+ ["Reuters / AP / Bloomberg data", "Wire", "A2", "Multi-sourced"],
+ ["Al Jazeera", "News", "B2", "Strong Gulf access; Qatari state-funded"],
+ ["Axios, NYT, WSJ, WaPo, TIME", "News", "B2", "NYT Hormuz figures from unnamed officials: B3"],
+ ["ISW–CTP Iran Update", "Think tank", "B2", "Daily, sourced; hawkish framing"],
+ ["INSS force-posture reports", "Think tank (Israel)", "B2", "Detailed OSINT; Israeli perspective"],
+ ["Solace Global", "Security consultancy", "B2", "Good airspace/travel tracking"],
+ ["Iran International", "News (opposition-leaning)", "B3", "Fast; anti-regime slant"],
+ ["Tasnim / IRNA / Fars / IRGC", "Iranian state", "D3 (claims E4)", "Statements reliable as statements; battle claims often unconfirmed"],
+ ["Polymarket / Kalshi", "Prediction markets", "B2", "Real money; thin markets swing"],
+ ["Yahoo Finance", "Markets", "A1", "Delayed quotes"],
+ ["X posts / OSINT accounts", "Social", "C4–E5", "Low reliability; repeats claims"],
+ ["GDELT live news feed", "News aggregator", "C3", "Machine-collected; unvetted headlines"],
+ ["Model views (Claude, ChatGPT, Gemini)", "Analytic", "C3", "Secondary; cross-checked"]
+]

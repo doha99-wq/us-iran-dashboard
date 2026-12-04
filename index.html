@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US–Iran Escalation Fusion Dashboard</title>
+<meta name="description" content="Open-source multi-stream fusion assessment of US–Iran escalation risk, with Gulf/Qatar focus.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="dot"></span>FUSION//IRAN <span class="muted">OSINT escalation monitor</span></div>
+  <div class="clock">
+    <span id="liveStatus" class="pill">LOADING</span>
+    <span>Assessment: <b id="assessedAt">—</b></span>
+    <span>Last refreshed: <b id="refreshedAt">—</b></span>
+    <button id="refreshBtn" type="button">Refresh</button>
+  </div>
+</header>
+<div class="disclaimer" id="disclaimer"></div>
+<nav class="toc" id="toc"></nav>
+<main id="app">
+  <section id="bottom-line" class="panel hero">
+    <div class="gauge-wrap"><svg id="gauge" viewBox="0 0 200 120" aria-label="Escalation index gauge"></svg>
+      <div class="gauge-num"><span id="indexNum">—</span><small>/100</small></div>
+      <div class="gauge-lvl" id="indexLvl"></div></div>
+    <div><h1 id="title"></h1><p id="bottomLine" class="lead"></p></div>
+  </section>
+  <section class="metrics" id="metrics"></section>
+
+  <section id="signals" class="panel"><h2>Time-critical signals</h2>
+    <p class="note">Live rows (green LIVE tag) are fetched in your browser every 5 minutes; others are a timestamped analyst snapshot. Times are Asia/Qatar (UTC+3).</p>
+    <div class="tablewrap"><table id="signalsTbl"></table></div></section>
+
+  <section id="scenarios" class="panel"><h2>Scenarios (from today's war baseline)</h2>
+    <div class="seg" id="horizonSeg"><button data-h="30" class="on">30 days (to 3 Jan)</button><button data-h="90">90 days (to 4 Mar)</button></div>
+    <div id="scenarioBars" class="bars"></div>
+    <div class="tablewrap"><table id="scenarioTbl"></table></div></section>
+
+  <section id="ensemble" class="panel"><h2>Model ensemble</h2><p id="ensNote" class="note"></p>
+    <div class="tablewrap"><table id="ensTbl"></table></div>
+    <h3>Claim checks</h3><div class="tablewrap"><table id="checksTbl"></table></div></section>
+
+  <section id="drivers" class="panel"><h2>Key drivers</h2><ol id="driversList"></ol></section>
+
+  <section id="indicators" class="panel"><h2>Indicator board</h2>
+    <div class="seg" id="indSeg"></div>
+    <div class="tablewrap"><table id="indTbl"></table></div></section>
+
+  <section id="markets" class="panel"><h2>Prediction markets</h2>
+    <p class="note" id="pmNote"></p><div id="pmBars" class="bars"></div>
+    <h3>Ceasefire / pause contracts over time</h3><div id="pmChart" class="chart"></div></section>
+
+  <section id="oil" class="panel"><h2>Oil and markets</h2><p class="note" id="oilNote"></p>
+    <div id="oilChart" class="chart"></div><div class="tablewrap"><table id="oilTbl"></table></div></section>
+
+  <section id="news" class="panel"><h2>Headline feed</h2><p class="note" id="newsNote"></p>
+    <div class="tablewrap"><table id="newsTbl"></table></div></section>
+
+  <section id="qatar" class="panel"><h2>What it means for Qatar and Doha</h2><p id="qatarHead" class="callout"></p>
+    <div class="tablewrap"><table id="qatarTbl"></table></div></section>
+
+  <section id="posture" class="panel"><h2>Military posture, nuclear and diplomacy</h2><dl id="postureList" class="props"></dl></section>
+
+  <section id="timeline" class="panel"><h2>Timeline, 4 Oct – 4 Dec 2026</h2><ul id="timelineList" class="timeline"></ul></section>
+
+  <section id="changers" class="panel"><h2>Uncertainties and forecast changers</h2>
+    <div class="grid2"><div><h3 class="bad">Would raise risk</h3><ul id="upList"></ul></div><div><h3 class="good">Would lower risk</h3><ul id="downList"></ul></div></div>
+    <p id="unknowns" class="note"></p></section>
+
+  <section id="grading" class="panel"><h2>Source grading (NATO admiralty)</h2><div class="tablewrap"><table id="gradeTbl"></table></div></section>
+  <section id="method" class="panel"><h2>Method and limits</h2><ul id="methodList"></ul><h3>Live feed status</h3><ul id="feedStatus"></ul></section>
+  <section id="sources" class="panel"><h2>Sources</h2><ul id="sourceList" class="sources"></ul></section>
+</main>
+<footer><span id="footDisc"></span></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
