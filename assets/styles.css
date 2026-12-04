@@ -246,5 +246,17 @@ button,a,select,summary,.row,.bar,.olink,.seg button,.tabs button,.rail button,.
  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + 16px);z-index:9800;background:var(--raised);border:1px solid var(--accent);padding:10px 14px;font:12px var(--sans);border-radius:8px;white-space:nowrap}
  .ioshint{bottom:calc(var(--tabh) + 8px);z-index:9000}
  .ptr{top:calc(env(safe-area-inset-top) + 112px)}
+
+ .posture .qb{font-size:11px;padding:3px 7px}.posture .cf{display:none}.posture .cfm{display:none}
+ #cv-qatar .qs summary{padding:11px 10px;min-height:44px}
 }
 @media (max-width:900px) and (max-height:480px){.tl{display:none}.peek{display:none}}
+
+/* Qatar focus */
+.posture .qb{cursor:pointer;letter-spacing:.2px}.posture .rb{opacity:.9}
+.mapfocus{margin-top:10px!important;border:none!important}#mapFocus{font:600 10px var(--mono);background:#1b2430;color:#E0709A;border:1px solid #E0709A;border-radius:2px;padding:6px 8px;cursor:pointer;min-height:36px}
+.qsect{display:grid;gap:6px}.qs{border:1px solid var(--line,#26303b);border-radius:3px;background:#12181f}
+.qs summary{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;font-weight:600;list-style:none}.qs summary::-webkit-details-marker{display:none}
+.qs summary>span:first-child{flex:1}.qs>p,.qs>ul{margin:0;padding:0 10px 8px;font-size:12px;line-height:1.5}.qs[open] summary{border-bottom:1px solid var(--line,#26303b);margin-bottom:6px}
+#cv-qatar details summary{cursor:pointer;color:#8FB4E8}#cv-qatar tr.tot td{border-top:1px solid #4C90F0}
+#cv-qatar #qHead{margin-bottom:6px}

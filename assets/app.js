@@ -10,12 +10,12 @@
     encodeURIComponent("Iran (Hormuz OR IRGC OR blockade OR Tehran) sourcelang:english") +
     "&mode=artlist&format=json&maxrecords=15&timespan=1d&sort=datedesc";
   const FILES = ["meta","scenarios","ensemble","indicators","signals","markets","oil","timeline","qatar","posture","changers","grading","sources","news_snapshot","geo","graph"];
-  const CAT = { maritime:"#4FB3BF", military:"#7C8CF8", energy:"#C9A86A", nuclear:"#C678DD", diplomatic:"#8FBF9F", market:"#9DA9B6", airspace:"#8FBF9F", official:"#9DA9B6", osint:"#9DA9B6", news:"#9DA9B6" };
-  const LAYERS = ["military","energy","maritime","nuclear"];
+  const CAT = { maritime:"#4FB3BF", military:"#7C8CF8", energy:"#C9A86A", nuclear:"#C678DD", qatar:"#E0709A", diplomatic:"#8FBF9F", market:"#9DA9B6", airspace:"#8FBF9F", official:"#9DA9B6", osint:"#9DA9B6", news:"#9DA9B6" };
+  const LAYERS = ["qatar","military","energy","maritime","nuclear"];
   const SEVR = { critical:5, high:4, elevated:3, guarded:2, low:1 };
   const ICON = { site:"⌖", actor:"◆", report:"≋", event:"⋮", indicator:"▤", market:"◬", scenario:"◇", link:"↔", news:"✉" };
   const D = {}, OBJ = {}, ADJ = {};
-  const S = { sel:null, rel:null, hist:[], range:null, bbox:false, layers:{military:true,energy:true,maritime:true,nuclear:true}, cat:"all", sort:"pub", edge:"all", itab:"props", horizon:30, indF:"All" };
+  const S = { sel:null, rel:null, hist:[], range:null, bbox:false, layers:{qatar:true,military:true,energy:true,maritime:true,nuclear:true}, cat:"all", sort:"pub", edge:"all", itab:"props", horizon:30, indF:"All" };
   const M = { tab:"map", detent:"peek", sub:"menu", sheetOpen:false, ready:false, pins:new Set() };
   const feed = { polymarket:{state:"pending"}, clob:{state:"pending"}, gdelt:{state:"pending"} };
   const live = { pm:{}, pmAt:null, hist:null, news:[], newsAt:null };
@@ -46,6 +46,28 @@
   const refId = r => D.geo.items.some(g => g.id === r) ? "SITE-" + r.toUpperCase() : "ACT-" + r;
   function add(o) { OBJ[o.id] = o; return o; }
 
+
+  /* ---------------- Qatar exposure model (all inputs in data/qatar.json) ---------------- */
+  const QREF = new Set(["QATAR","udeid","doha","raslaffan","hia","mesaieed","hamadport","northfield"]);
+  const QRE = /qatar|doha|ras laffan|al.?udeid|hamad|north field|mesaieed|qatari/i;
+  const isQ = o => !!o && (o.cat === "qatar" || (o.refs || []).some(r => QREF.has(r)) || (o.type === "site" && o.raw && o.raw.qa) || (o.type === "news" && QRE.test(o.title || "")));
+  function qModel() {
+    const q = D.qatar, ex = q.exposure, sc = D.scenarios.items, ids = sc.map(x => x.id), pts = { Red:100, Amber:50, Green:0 };
+    const ind = q.tripwires.reduce((a, t) => a + pts[t.state], 0) / q.tripwires.length;
+    const imp = h => sc.reduce((a, x) => { const y = q.scenarios.find(z => z.id === x.id); return a + x["p" + h] / 100 * (y ? y["impact" + h] : 0); }, 0);
+    const mix30 = imp(30), mix90 = imp(90), own = .5 * ind + .5 * mix30, own90 = .5 * ind + .5 * mix90;
+    const views = ex.ensemble.views, W = ex.ensemble.weights, keys = Object.keys(views).filter(k => views[k] && (views[k].derived || views[k].index != null));
+    const wsum = keys.reduce((a, k) => a + W[k], 0), idxOf = k => views[k].derived ? own : views[k].index;
+    const fusedRaw = keys.reduce((a, k) => a + W[k] * idxOf(k), 0) / wsum, fused = Math.round(ex.override != null ? ex.override : fusedRaw);
+    const cond = h => Object.fromEntries(ids.map(id => [id, keys.reduce((a, k) => a + W[k] * ((views[k]["cond" + h] || {})[id] || 0), 0) / wsum]));
+    const c30 = cond(30), c90 = cond(90), pm = (c, h) => sc.reduce((a, x) => a + x["p" + h] / 100 * c[x.id], 0);
+    const pmv = (k, h) => sc.reduce((a, x) => a + x["p" + h] / 100 * ((views[k]["cond" + h] || {})[x.id] || 0), 0);
+    const lv = v => [...ex.levels].reverse().find(l => v >= l[0])[1];
+    return { ind, mix30, mix90, own, own90, fused, fusedRaw, out90:Math.round(fused + (own90 - own)), level:lv(fused), c30, c90, pm30:pm(c30, 30), pm90:pm(c90, 90), keys, views, W, wsum, idxOf, pmv, ids,
+      counts:{ Red:q.tripwires.filter(t => t.state === "Red").length, Amber:q.tripwires.filter(t => t.state === "Amber").length, Green:q.tripwires.filter(t => t.state === "Green").length } };
+  }
+  const LVC = { ELEVATED:"#F2C94C", HIGH:"#F08A24", CRITICAL:"#E5484D", GUARDED:"#3DA9FC", LOW:"#3DBE8B" };
+
   function buildModel() {
     for (const k in OBJ) delete OBJ[k]; for (const k in ADJ) delete ADJ[k];
     D.graph.nodes.forEach(n => add({ id:"ACT-"+n.id, type:"actor", title:n.label, short:n.label, group:n.group, props:[["Class", n.group]], sources:[] }));
@@ -62,7 +84,9 @@
     D.markets.items.forEach(m => add({ id:"MKT-"+m.key, type:"market", title:m.label, short:"MKT-"+m.key, summary:m.note || m.label,
       props:[["Venue", m.venue], ["Contract", m.group || "—"], ["Inverted", m.invert ? "yes (100 − 'ceasefire holds')" : "no"]], sources:[{ t:m.venue, url:m.url, grade:"B2" }], raw:m }));
     D.scenarios.items.forEach(s => add({ id:"SCN-"+s.id, type:"scenario", title:`${s.id}. ${s.name}`, short:"SCN-"+s.id, summary:s.desc,
-      props:[["30-day", `<span class="mono">${s.p30}%</span>`], ["90-day", `<span class="mono">${s.p90}%</span>`], ["Basis", esc(s.why)]], sources:[], raw:s }));
+      props:[["30-day", `<span class="mono">${s.p30}%</span>`], ["90-day", `<span class="mono">${s.p90}%</span>`], ...qScnProps(s.id), ["Basis", esc(s.why)]], sources:[], raw:s }));
+    D.qatar.tripwires.forEach(t => add({ id:"QIND-" + t.id.slice(1), type:"indicator", q:true, title:"Qatar: " + t.name, short:"QIND-" + t.id.slice(1), sev:ragSev(t.state), summary:t.evidence,
+      props:[["State", `${sevChip(ragSev(t.state))} <span class="mono">${t.state.toUpperCase()}</span>`], ["Trend", t.trend], ["Grade", `<span class="gr">${esc(t.grade)}</span>`], ["Flips if", esc(t.trigger)]], sources:[{ t:t.source, url:null, grade:t.grade }], raw:t }));
     // relationships
     D.graph.edges.forEach((e, i) => { const id = `LNK-${String(i+1).padStart(3,"0")}`;
       add({ id, type:"link", title:`${e.source} → ${e.target}: ${e.rel}`, short:id, summary:e.rel, props:[["From", olink("ACT-"+e.source)], ["To", olink("ACT-"+e.target)], ["Type", e.tone]], sources:[{ t:e.src, url:null, grade:"" }], a:"ACT-"+e.source, b:"ACT-"+e.target, tone:e.tone });
@@ -76,6 +100,8 @@
     rel("IND-03", "SITE-HORMUZ", "measures"); rel("IND-06", "ACT-IAEA", "measures"); rel("IND-02", "SITE-NSA", "measures"); rel("IND-02", "SITE-ALISALEM", "measures");
     live.news.forEach(n => addNews(n));
   }
+  function qScnProps(id) { try { const q = D.qatar, y = q.scenarios.find(z => z.id === id), m = qModel(); if (!y) return [];
+      return [["Qatar impact (0–100)", `<span class="mono">${y.impact30} at 30 d · ${y.impact90} at 90 d</span>`], ["Material Doha impact (fused)", `<span class="mono">${Math.round(m.c30[id])}% at 30 d · ${Math.round(m.c90[id])}% at 90 d</span>`], ["For Qatar", esc(y.means.security + " " + y.means.energy)]]; } catch (e) { return []; } }
   function lag(s) { const e = Date.parse(s.event); if (isNaN(e) || !/T/.test(s.event)) return `<span class="mono">n/a (event time ${esc(s.event)})</span>`;
     const h = (Date.parse(s.pub) - Date.parse(s.event + (s.event.length <= 16 ? ":00+03:00" : ""))) / 36e5; return `<span class="mono">${isNaN(h) ? "n/a" : h.toFixed(1) + " h"}</span>`; }
   const KW = [["hormuz","hormuz"],["bahrain","nsa"],["kuwait","alisalem"],["qatar","doha"],["doha","doha"],["ras laffan","raslaffan"],["udeid","udeid"],["bandar abbas","bandar"],["qeshm","qeshm"],["natanz","natanz"],["fordow","fordow"],["isfahan","isfahan"],["bushehr","bushehr"],["houthi","houthi"],["saudi","riyadh"],["iaea","IAEA"],["israel","ISRAEL"],["irgc","IRGC"],["tehran","tehran"],["pakistan","PAKISTAN"],["hezbollah","HEZBOLLAH"],["iraq","IRAQMIL"]];
@@ -196,7 +222,7 @@
   /* ---------------- map ---------------- */
   function initMap() {
     if (!window.L) { $("cv-map").innerHTML = `<p class="empty" style="padding:10px">Map library failed to load.</p>`; return; }
-    map = L.map("mapEl", { zoomControl:true, attributionControl:true }).setView([25.5, 51.5], 5);
+    map = L.map("mapEl", { zoomControl:true, attributionControl:true }).setView(ls.get("mapfocus") === "region" ? [25.5, 51.5] : [isMobile() ? 24.95 : 25.4, 51.35], ls.get("mapfocus") === "region" ? 5 : 8);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     // CARTO Dark Matter now returns an "API KEY REQUIRED" tile without a key, so use Esri's keyless Dark Gray Canvas
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom:12, attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' }).addTo(map);
@@ -209,17 +235,19 @@
     L.tooltip({ permanent:true, direction:"right", className:"maplbl" }).setLatLng([25.72, 57.25]).setContent("TSS LANES (APPROX.)").addTo(map);
     Object.values(OBJ).filter(o => o.type === "site").forEach(o => {
       const col = CAT[o.layer], m = {};
-      if (o.approx) m.area = L.circle([o.lat, o.lng], { radius:30000, color:col, weight:1, dashArray:"2 4", opacity:.5, fillOpacity:.06, interactive:false }).addTo(map);
-      m.dot = L.circleMarker([o.lat, o.lng], { radius:isMobile() ? 9 : 6, color:"#0F1419", weight:1, fillColor:col, fillOpacity:.85, bubblingMouseEvents:false }).addTo(map);
+      if (o.approx) m.area = L.circle([o.lat, o.lng], { radius:(o.raw.r || 30) * 1000, color:col, weight:1, dashArray:"2 4", opacity:.5, fillOpacity:.06, interactive:false }).addTo(map);
+      m.dot = L.circleMarker([o.lat, o.lng], { radius:isMobile() ? (o.raw.qa ? 8 : 9) : 6, color:"#0F1419", weight:1, fillColor:col, fillOpacity:.85, bubblingMouseEvents:false }).addTo(map);
       if (!isMobile()) m.dot.bindPopup(() => `<div class="mono" style="color:#8A97A5">${esc(o.id)} · ${esc(o.layer.toUpperCase())}</div><b>${esc(o.title)}</b><div style="margin:4px 0">${esc(o.raw.status)}</div><div>${esc(o.summary)}</div><div style="margin-top:6px"><span class="gr">${esc(o.raw.grade)}</span> ${link(o.raw.url, o.raw.source)}</div>`, { maxWidth:300 });
       m.dot.on("click", () => select(o.id, { focus:false, fromUser:false }));
-      if (["SITE-HORMUZ","SITE-UDEID","SITE-RASLAFFAN","SITE-PICKAXE","SITE-CARRIERS","SITE-ALISALEM","SITE-HOUTHI","SITE-FORDOW"].includes(o.id))
+      if (["SITE-HORMUZ","SITE-UDEID","SITE-RASLAFFAN","SITE-DOHA","SITE-NORTHFIELD","SITE-PICKAXE","SITE-CARRIERS","SITE-ALISALEM","SITE-HOUTHI","SITE-FORDOW"].includes(o.id))
         m.lbl = L.tooltip({ permanent:true, direction:"right", className:"maplbl", offset:[8,0] }).setLatLng([o.lat, o.lng]).setContent(o.short).addTo(map);
       m.layer = o.layer; markers[o.id] = m;
     });
     map.on("moveend", () => { if (S.bbox) renderLog(); });
     map.on("click", () => { if (isMobile() && S.sel) select(null); });
-    $("layerToggles").innerHTML = `<span class="lt">${LAYERS.map(l => `<label title="Toggle ${l} layer"><input type="checkbox" data-l="${l}" ${S.layers[l]?"checked":""}><i style="background:${CAT[l]}"></i>${l.slice(0,4).toUpperCase()}</label>`).join("")}</span>`;
+    $("layerToggles").innerHTML = `<span class="lt">${LAYERS.map(l => `<label title="Toggle ${l} layer"><input type="checkbox" data-l="${l}" ${S.layers[l]?"checked":""}><i style="background:${CAT[l]}"></i>${l === "qatar" ? "QATAR" : l.slice(0,4).toUpperCase()}</label>`).join("")}</span>`;
+    const fc = L.control({ position:"topright" }); fc.onAdd = () => { const d = L.DomUtil.create("div", "leaflet-bar mapfocus"); d.innerHTML = `<button id="mapFocus" type="button" title="Switch the map between Qatar and the wider region">${ls.get("mapfocus") === "region" ? "VIEW REGION" : "VIEW QATAR"}</button>`; L.DomEvent.disableClickPropagation(d); return d; }; fc.addTo(map);
+    $("mapFocus").onclick = () => { const r = ls.get("mapfocus") === "region"; ls.set("mapfocus", r ? "qatar" : "region"); $("mapFocus").textContent = r ? "VIEW QATAR" : "VIEW REGION"; map.flyTo(r ? [isMobile() ? 24.95 : 25.4, 51.35] : [25.5, 51.5], r ? 8 : 5, { duration:.7 }); };
     $("layerToggles").onchange = e => { const l = e.target.dataset.l; if (!l) return; S.layers[l] = e.target.checked; applyLayers(); renderChips(); };
   }
   function applyLayers() { Object.values(markers).forEach(m => { const on = S.layers[m.layer];
@@ -347,11 +375,12 @@
 
   /* ---------------- center views ---------------- */
   const tbl = (head, rows) => `<table class="t"><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${rows.join("")}</table>`;
+  function qKpi() { const q = qModel(); return { value:q.fused + "/100", label:"Qatar exposure index", detail:`${q.level} · Doha impact ${Math.round(q.pm30)}% in 30 d · 90-d outlook ${q.out90}`, tone:q.fused >= 70 ? "bad" : "warn" }; }
   function renderOverview() {
     const m = D.meta, k = "p" + S.horizon;
     $("cv-overview").innerHTML = `<div class="ovgrid"><div class="gauge-wrap">${gaugeSVG(m.index)}<div class="gauge-num">${m.index}<small>/100</small></div><div class="gauge-lvl">${esc(m.level)} · CONF ${esc(m.confidence.toUpperCase())}<br><span class="mono" style="color:#8A97A5">${esc(m.index_range)}</span></div></div>
       <div><h3>${esc(m.title)}</h3><p class="lead">${esc(m.bottom_line)}</p></div></div>
-      <div class="kpis">${m.metrics.map(x => { let v = x.value, lv = false; if (x.live && live.pm[x.live] != null) { v = live.pm[x.live].toFixed(1) + "%"; lv = true; }
+      <div class="kpis">${[qKpi(), ...m.metrics].map(x => { let v = x.value, lv = false; if (x.live && live.pm[x.live] != null) { v = live.pm[x.live].toFixed(1) + "%"; lv = true; }
         return `<div class="kpi ${x.tone||""}"><div class="v">${esc(v)}</div><div class="l">${esc(x.label)} ${x.live ? `<span class="tag ${lv?"live":"snap"}">${lv?"LIVE":"SNAP"}</span>` : ""}</div><div class="d">${esc(x.detail)}</div></div>`; }).join("")}</div>
       <h3>Scenarios · from today's war baseline</h3><div class="seg" id="hseg"><button data-h="30" class="${S.horizon===30?"on":""}">30D · TO 3 JAN</button><button data-h="90" class="${S.horizon===90?"on":""}">90D · TO 4 MAR</button></div>
       <div class="bars">${D.scenarios.items.map(s => `<div class="bar" data-o="SCN-${s.id}"><div class="lbl">${esc(s.id+". "+s.name)}</div><div class="trk"><div class="fil" style="width:${s[k]}%;background:${{A:"#3DBE8B",B:"#3DA9FC",C:"#F2C94C",D:"#F08A24",E:"#E5484D"}[s.id]}"></div></div><div class="val">${s[k]}%</div></div>`).join("")}</div>
@@ -367,7 +396,7 @@
       `<h3>Claim checks</h3>` + tbl(["Claim","Check","Verdict"], e.checks.map(c => `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td><span class="sev ${c[3]==="good"?"low":"elevated"}">${esc(c[2].toUpperCase())}</span></td></tr>`)); }
   function renderIndicators() {
     const st = ["All","Red","Amber","Green"];
-    const rows = Object.values(OBJ).filter(o => o.type === "indicator" && (S.indF === "All" || o.raw.state === S.indF));
+    const rows = Object.values(OBJ).filter(o => o.type === "indicator" && !o.q && (S.indF === "All" || o.raw.state === S.indF));
     $("cv-indicators").innerHTML = `<div class="seg" id="iseg">${st.map(s => `<button data-s="${s}" class="${S.indF===s?"on":""}">${s.toUpperCase()} (${s==="All"?D.indicators.length:D.indicators.filter(i=>i.state===s).length})</button>`).join("")}</div>` +
       tbl(["ID","Indicator","State","Trend","Evidence","Source"], rows.map(o => `<tr class="click" data-o="${o.id}"><td class="mono">${o.id}</td><td>${esc(o.title)}</td><td>${sevChip(o.sev)}<div class="mono" style="color:#8A97A5">${o.raw.state.toUpperCase()}</div></td><td>${esc(o.raw.trend)}</td><td>${esc(o.raw.evidence)}</td><td class="note">${esc(o.raw.source)}</td></tr>`));
     $("iseg").onclick = e => { const b = e.target.closest("button"); if (b) { S.indF = b.dataset.s; renderIndicators(); applySelection(); } };
@@ -389,8 +418,30 @@
       tbl(["Market","Now","30 Oct","Read"], o.table.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`)) + `<h3>Headline feed</h3>` + news;
     lineChart($("oilC"), o.labels, [{ name:"Brent $/bbl", values:o.brent, color:"#4C90F0" }, { name:"WTI $/bbl", values:o.wti, color:"#C9A86A" }], { pre:"$", ann:o.annotations }); }
   function renderQatar() {
-    $("cv-qatar").innerHTML = `<p class="callout">${esc(D.qatar.headline)}</p>` + tbl(["Area","Now","If it escalates"], D.qatar.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`)) +
-      `<h3>Linked sites</h3>${["SITE-DOHA","SITE-UDEID","SITE-RASLAFFAN","SITE-ACERS","SITE-HORMUZ"].map(olink).join("")}`; }
+    const q = D.qatar, m = qModel(), ex = q.exposure, e = ex.ensemble, sc = D.scenarios.items, c = LVC[m.level] || "#F2C94C", R = x => Math.round(x);
+    const st = t => `${sevChip(ragSev(t))} <span class="mono">${esc(t.toUpperCase())}</span>`;
+    const names = { own:"This dashboard", claude:"Claude", chatgpt:"ChatGPT", gemini:"Gemini" };
+    const srcs = a => (a || []).map(x => `<li>${link(x.url, x.t)} <span class="gr">${esc(x.g)}</span></li>`).join("");
+    $("cv-qatar").innerHTML = `<div class="ovgrid" id="qHead"><div class="gauge-wrap">${gaugeSVG(m.fused)}<div class="gauge-num">${m.fused}<small>/100</small></div><div class="gauge-lvl" style="color:${c}">QATAR EXPOSURE · ${esc(m.level)}<br><span class="mono" style="color:#8A97A5">90-day outlook ${m.out90} · CONF ${esc(ex.confidence.toUpperCase())}</span></div></div>
+      <div><h3>What it means for Qatar and Doha</h3><p class="lead">${esc(q.headline)}</p><p class="note mono">Models: ${m.keys.map(k => `${names[k]} ${R(m.idxOf(k))}`).join(" · ")} → fused ${m.fused} (range ${R(Math.min(...m.keys.map(m.idxOf)))}–${R(Math.max(...m.keys.map(m.idxOf)))}) · region ${D.meta.index}</p></div></div>
+      <div class="kpis"><div class="kpi warn"><div class="v">${R(m.pm30)}%</div><div class="l">Material Doha impact, 30 d</div><div class="d">Fused, scenario-weighted</div></div><div class="kpi bad"><div class="v">${R(m.pm90)}%</div><div class="l">Material Doha impact, 90 d</div><div class="d">To 4 Mar 2027</div></div><div class="kpi"><div class="v">${m.counts.Red}R ${m.counts.Amber}A ${m.counts.Green}G</div><div class="l">Qatar tripwires</div><div class="d">Score ${R(m.ind)}/100</div></div><div class="kpi"><div class="v">${R(m.own)}</div><div class="l">This dashboard's own score</div><div class="d">½ tripwires ${R(m.ind)} + ½ scenario mix ${R(m.mix30)}</div></div></div>
+      <h3 id="qScen">Qatar impact by scenario</h3>` +
+      tbl(["Scenario","P 30/90 d","Impact","Doha impact 30/90 d"], sc.map(x => { const y = q.scenarios.find(z => z.id === x.id);
+        return `<tr class="click" data-o="SCN-${x.id}"><td><b>${esc(x.id)}.</b> ${esc(x.name)}<div class="note">${esc(y.label)}</div></td><td class="mono">${x.p30}% / ${x.p90}%</td><td class="mono">${y.impact30} / ${y.impact90}</td><td class="mono">${R(m.c30[x.id])}% / ${R(m.c90[x.id])}%</td></tr>`; })) +
+      `<div class="qsect">${sc.map(x => { const y = q.scenarios.find(z => z.id === x.id); return `<details class="qs"><summary><span>${esc(x.id)}. What it means for Qatar: ${esc(y.label)}</span></summary><ul class="plain"><li><b>Airspace:</b> ${esc(y.means.airspace)}</li><li><b>Energy:</b> ${esc(y.means.energy)}</li><li><b>Security:</b> ${esc(y.means.security)}</li><li><b>Economy:</b> ${esc(y.means.economy)}</li><li><b>Residents:</b> ${esc(y.means.residents)}</li></ul></details>`; }).join("")}</div>` +
+      `<p class="note">${esc(ex.formula)} Scenario odds come from the regional ensemble; impact scores and conditional probabilities are editable in data/qatar.json.</p>
+      <h3>Ensemble: four views, weights ${Object.entries(e.weights).map(([k, v]) => names[k] + " " + v + "%").join(" · ")}</h3>` +
+      tbl(["View","Exposure","Weight","Doha impact 30 d","Doha impact 90 d","Quality"], [...m.keys.map(k => `<tr><td>${esc(e.views[k].label)}</td><td class="mono">${R(m.idxOf(k))}</td><td class="mono">${e.weights[k]}%</td><td class="mono">${R(m.pmv(k, 30))}%</td><td class="mono">${R(m.pmv(k, 90))}%</td><td class="note">${esc(e.views[k].quality || "")}</td></tr>`),
+        `<tr class="tot"><td><b>FUSED</b></td><td class="mono"><b>${m.fused}</b></td><td class="mono">${R(m.wsum)}%</td><td class="mono"><b>${R(m.pm30)}%</b></td><td class="mono"><b>${R(m.pm90)}%</b></td><td class="note">Weighted mean of the views present</td></tr>`]) +
+      `<p class="note">${esc(e.note)}</p><h3>Where the views disagree</h3><ul class="plain">${e.disagreements.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <h3>Points checked against sources</h3><ul class="plain">${e.resolutions.map(x => `<li><b>${esc(x.q)}</b> <span class="gr">${esc(x.g)}</span><br>${esc(x.a)}</li>`).join("")}</ul>
+      <h3 id="qSect">Sectors</h3><div class="qsect">${q.sectors.map(x => `<details class="qs" id="qs-${x.id}"><summary><span>${esc(x.name)}</span>${st(x.state)}<span class="gr">${esc(x.grade)}</span></summary><p>${esc(x.now)}</p><p class="note"><b>If it escalates:</b> ${esc(x.escalation)}</p><ul class="srcs">${srcs(x.src)}</ul></details>`).join("")}</div>
+      <h3 id="qTrip">Qatar tripwires · current status</h3>` +
+      tbl(["ID","Tripwire","State","Trend","Evidence","Flips if","Source"], q.tripwires.map(t => `<tr class="click" data-o="QIND-${t.id.slice(1)}"><td class="mono">${esc(t.id)}</td><td>${esc(t.name)}</td><td>${st(t.state)}</td><td>${esc(t.trend)}</td><td>${esc(t.evidence)} <span class="gr">${esc(t.grade)}</span></td><td class="note">${esc(t.trigger)}</td><td class="note">${esc(t.source)}</td></tr>`)) +
+      `<h3 id="qGuide">Resident guidance · official sources only</h3><ul class="plain">${q.guidance.map(x => `<li><b>${esc(x.topic)}.</b> ${esc(x.text)} <span class="s">${link(x.url, x.src)}</span> <span class="gr">${esc(x.g)}</span></li>`).join("")}</ul><p class="note">${esc(q.guidance_note)}</p>
+      <h3>Linked sites</h3>${["SITE-UDEID","SITE-RASLAFFAN","SITE-NORTHFIELD","SITE-HIA","SITE-DOHA","SITE-MESAIEED","SITE-HAMADPORT","SITE-ACERS","SITE-HORMUZ"].map(olink).join("")}
+      <p class="note mono">Qatar module as of ${esc(q.as_of_label)}</p>`;
+  }
   function renderSources() {
     const name = { polymarket:"Polymarket Gamma (odds)", clob:"Polymarket CLOB (history)", gdelt:"GDELT DOC 2.0 (headlines)" };
     $("cv-sources").innerHTML = `<h3>Source grading · NATO admiralty</h3>` + tbl(["Source","Type","Grade","Note"], D.grading.map(g => `<tr><td>${esc(g[0])}</td><td>${esc(g[1])}</td><td><span class="gr">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`)) +
@@ -460,9 +511,9 @@
     $("refreshBtn").disabled = false; $("refreshBtn").textContent = "↻"; document.body.classList.remove("busy"); renderLastUpd(); renderStale();
     if (feed.gdelt.state === "error" && !gdeltRetry) gdeltRetry = setTimeout(async () => { lastGdelt = 0; await guard("gdelt", fetchGdelt); gdeltRetry = null; if (feed.gdelt.state === "ok") { buildModel(); updateLiveObjects(); renderLog(); renderEnergy(); renderStatus(); } }, 65000);
   }
-  function renderTicker() { const m = D.meta; const c = { ELEVATED:"#F2C94C", HIGH:"#F08A24", CRITICAL:"#E5484D", GUARDED:"#3DA9FC", LOW:"#3DBE8B" }[m.level] || "#F2C94C";
-    $("posture").innerHTML = `<span class="b" style="background:${c}">${esc(m.level)} ${m.index}</span><span style="color:#8A97A5;font-weight:400" class="mono cf">CONF ${esc(m.confidence.toUpperCase())}</span><span class="mono cfm">CONF ${esc(m.confidence.toUpperCase().slice(0,3))}</span>`;
-    $("posture").title = m.bottom_line; }
+  function renderTicker() { const m = D.meta, q = qModel(); const c = LVC[m.level] || "#F2C94C", qc = LVC[q.level] || "#F2C94C";
+    $("posture").innerHTML = `<span class="b qb" style="background:${qc}" data-go="qatar" role="button" tabindex="0" title="Qatar exposure index (fused). Tap for the Qatar board">QATAR ${q.fused}</span><span class="b rb" style="background:${c}" title="Regional escalation index">${window.innerWidth <= 900 ? "REG" : "REGION " + esc(m.level.slice(0,4))} ${m.index}</span><span style="color:#8A97A5;font-weight:400" class="mono cf">CONF ${esc(m.confidence.toUpperCase())}</span>`;
+    $("posture").title = "Qatar exposure " + q.fused + "/100 (" + q.level + "); regional escalation index " + m.index + ". " + m.bottom_line; }
   function tick() { if (document.hidden) return; const d = new Date(); if (d.getSeconds() === 0 || !M.tickd) { M.tickd = 1; renderStale(); }
     $("clkUtc").textContent = d.toISOString().slice(11, 19);
     $("clkAst").textContent = new Intl.DateTimeFormat("en-GB", { timeZone:TZ, hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false }).format(d); }
@@ -490,6 +541,7 @@
     $("inspTabs").onclick = e => { const b = e.target.closest("button"); if (b) { S.itab = b.dataset.i; renderInspector(); } };
     $("backBtn").onclick = back; $("clearSel").onclick = () => select(null);
     $("refreshBtn").onclick = refresh;
+    $("posture").addEventListener("click", ev => { if (ev.target.closest(".qb")) isMobile() ? (showMobile("board"), showCenter("qatar")) : showCenter("qatar"); });
     document.addEventListener("keydown", e => { if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
       if (e.key === "Escape") select(null); if ((e.key === "Backspace" || (e.key === "z" && (e.metaKey || e.ctrlKey)))) { e.preventDefault(); back(); } if (e.key === "/") { e.preventDefault(); $("q").focus(); } });
     window.addEventListener("hashchange", () => { const m = /sel=([^&]+)/.exec(location.hash); const id = m && decodeURIComponent(m[1]); if (id !== S.sel) select(id || null, { noHash:true }); });
@@ -535,7 +587,7 @@
   const MOBILE_NAV = [
     { id:"map",   label:"Map",   icon:"⌖", pane:"paneCenter", center:"map" },
     { id:"feed",  label:"Feed",  icon:"≋", pane:"paneLog" },
-    { id:"board", label:"Board", icon:"◎", pane:"paneCenter", center:"overview", group:["overview","ensemble","indicators","qatar"] },
+    { id:"board", label:"Board", icon:"◎", pane:"paneCenter", center:"qatar", group:["qatar","overview","ensemble","indicators"] },
     { id:"mkts",  label:"Mkts",  icon:"◬", pane:"paneCenter", center:"markets",  group:["markets","energy"] },
     { id:"more",  label:"More",  icon:"⋯", pane:"paneMore" } ];
   const MORE_ITEMS = [["graph","Actor graph","Sites, actors, evidence and links"], ["news","News (GDELT)","Unvetted live headlines, shown in Feed"], ["health","Feed health","Live feeds, snapshots, offline cache"],
@@ -573,10 +625,11 @@
   function renderPeek() {
     const el = $("peek"); if (!el || !isMobile() || !D.scenarios) return;
     el.hidden = !(M.tab === "map" && !M.sheetOpen); if (el.hidden) return;
-    const top = [...D.scenarios.items].sort((a, b) => b.p30 - a.p30).slice(0, 2), st = FEEDS.map(([k, n]) => ({ n, ...feedStatus(k) }));
-    const items = Object.values(OBJ).filter(o => (o.type === "report" || o.type === "news") && inRange(o)).sort((a, b) => evtMs(b) - evtMs(a)).slice(0, 3);
+    const qm = qModel(), top = [...D.scenarios.items].sort((a, b) => b.p30 - a.p30).slice(0, 1), st = FEEDS.map(([k, n]) => ({ n, ...feedStatus(k) }));
+    const pool = Object.values(OBJ).filter(o => (o.type === "report" || o.type === "news") && inRange(o)).sort((a, b) => evtMs(b) - evtMs(a));
+    const items = [...pool.filter(isQ).slice(0, 2), ...pool.filter(o => !isQ(o)).slice(0, 1)].sort((a, b) => evtMs(b) - evtMs(a));
     el.classList.toggle("shut", !M.peekOpen);
-    el.innerHTML = `<div class="pk-h"><button class="pk-tog" data-act="peek" type="button" aria-label="Collapse or expand brief"><b>BRIEF</b><span class="pk-o mono">30d ${top.map(t => `${esc(t.name.split(/[ ,\\/–-]/)[0])} <b>${t.p30}%</b>`).join(" · ")}</span><span class="pk-d">${st.map(x => `<i class="d ${x.c}" title="${esc(x.n)} ${x.s}"></i>`).join("")}</span><span class="pk-c">${M.peekOpen ? "▾" : "▴"}</span></button><button class="pk-r" data-act="refresh" type="button" aria-label="Refresh live data">↻</button></div>`
+    el.innerHTML = `<div class="pk-h"><button class="pk-tog" data-act="peek" type="button" aria-label="Collapse or expand brief"><b>BRIEF</b><span class="pk-o mono">QATAR <b style="color:${LVC[qm.level]}">${qm.fused}</b> · Doha impact <b>${Math.round(qm.pm30)}%</b> 30d · ${top.map(t => `${esc(t.name.split(/[ ,\\/–-]/)[0])} <b>${t.p30}%</b>`).join("")}</span><span class="pk-d">${st.map(x => `<i class="d ${x.c}" title="${esc(x.n)} ${x.s}"></i>`).join("")}</span><span class="pk-c">${M.peekOpen ? "▾" : "▴"}</span></button><button class="pk-r" data-act="refresh" type="button" aria-label="Refresh live data">↻</button></div>`
       + (M.peekOpen ? `<div class="pk-l">${items.map(o => `<button class="pk-i" data-o="${esc(o.id)}" type="button">${sevChip(o.sev) || `<span class="sev guarded">NEWS</span>`}<span class="pk-x">${esc(o.title)}</span><span class="ago mono">${ago(evtMs(o))}</span></button>`).join("")}</div>` : ""); }
 
   /* ----- bottom sheet: object inspector, detents peek / half / full ----- */
@@ -705,8 +758,9 @@
   }
 
   async function boot() {
-    try { const arr = await Promise.all(FILES.map(f => getJSON(`data/${f}.json`))); FILES.forEach((f, i) => D[f] = arr[i]); }
-    catch (e) { document.body.innerHTML = `<div style="padding:calc(24px + env(safe-area-inset-top)) 20px;font:14px/1.5 system-ui,sans-serif;color:#E1E6EB;background:#0F1419;min-height:100dvh"><b>FUSION//IRAN</b><p>${navigator.onLine ? "Data could not be loaded" : "You are offline and no saved copy of the data is available yet"} (${esc(e.message)}).</p><p>Open the app once while online to save it for offline use. If you opened this from a file, serve the folder over HTTP.</p><button style="font:inherit;padding:12px 18px;min-height:44px" onclick="location.reload()">Retry</button></div>`; return; }
+    try { const arr = await Promise.all(FILES.map(f => getJSON(`data/${f}.json`))); FILES.forEach((f, i) => D[f] = arr[i]);
+      if (!D.qatar || !D.qatar.tripwires || !D.qatar.exposure) { const fr = await Promise.all(FILES.map(f => getJSON(`data/${f}.json`, 12000, true))); FILES.forEach((f, i) => D[f] = fr[i]); } }
+    catch (e) { document.body.innerHTML = `<div style="padding:calc(24px + env(safe-area-inset-top)) 20px;font:14px/1.5 system-ui,sans-serif;color:#E1E6EB;background:#0F1419;min-height:100dvh"><b>FUSION//QATAR</b><p>${navigator.onLine ? "Data could not be loaded" : "You are offline and no saved copy of the data is available yet"} (${esc(e.message)}).</p><p>Open the app once while online to save it for offline use. If you opened this from a file, serve the folder over HTTP.</p><button style="font:inherit;padding:12px 18px;min-height:44px" onclick="location.reload()">Retry</button></div>`; return; }
     $("footDisc").textContent = D.meta.disclaimer;
     buildModel(); wire(); initIOS(); initSplit(); initSearch(); initMap(); initGraph(); initTimeline();
     renderTicker(); renderLog(); renderCenter(); renderChips(); renderInspector(); renderLastUpd(); tick(); setInterval(tick, 1000);
