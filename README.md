@@ -56,6 +56,6 @@ Open the link in **Safari**, tap **Share → Add to Home Screen**. It launches f
 - FEED: severity + admiralty cards with event-time age, pull-to-refresh, swipe left = pin to watchlist (filter: "★ Pinned").
 - Feed chips: LIVE / AGING / STALE / SNAP / OFFLINE with "as of HH:MM AST"; OFFLINE banner; refresh on launch, on returning to the app and manually; no polling while hidden; last valid data kept on failure.
 
-**Offline / PWA plumbing** — `manifest.webmanifest` + `apple-touch-icon` (icons embedded as data URIs, so the repo stays text-only). `sw.js` (relative scope): versioned shell cache, `data/*.json` stale-while-revalidate (saved with a fetched-at stamp), CDN libraries cached, viewed map tiles cached (capped, no bulk precache). Live APIs (Polymarket, GDELT) are never cached, so offline they fall back to the labelled snapshot.
+**Offline / PWA plumbing** — `manifest.json` + `apple-touch-icon` (icons embedded as data URIs, so the repo stays text-only). `sw.js` (relative scope): versioned shell cache, `data/*.json` stale-while-revalidate (saved with a fetched-at stamp), CDN libraries cached, viewed map tiles cached (capped, no bulk precache). Live APIs (Polymarket, GDELT) are never cached, so offline they fall back to the labelled snapshot.
 
 Note: a commit-pinned CDN link freezes the installed app to that commit; add it again from a newer link to update.

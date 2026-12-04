@@ -5,7 +5,7 @@
    - Live APIs (Polymarket, GDELT): never touched by the SW, so a cached price can't be shown as LIVE. */
 const V = "fusion-v4";
 const TILES = "fusion-tiles-v1";
-const SHELL = ["index.html", "assets/app.js", "assets/styles.css", "manifest.webmanifest",
+const SHELL = ["index.html", "assets/app.js", "assets/styles.css", "manifest.json",
   ...["meta","scenarios","ensemble","indicators","signals","markets","oil","timeline","qatar","posture","changers","grading","sources","news_snapshot","geo","graph"].map(f => `data/${f}.json`)];
 const CDN = ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "https://unpkg.com/split.js@1.6.5/dist/split.min.js",
   "https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js", "https://unpkg.com/layout-base@2.0.1/layout-base.js", "https://unpkg.com/cose-base@2.2.0/cose-base.js", "https://unpkg.com/cytoscape-fcose@2.2.0/cytoscape-fcose.js",
