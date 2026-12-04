@@ -1,11 +1,709 @@
 {
- "headline": "Main exposure is economic and maritime, not daily life — for now. Qatar's airspace is open and Hamad is operating, but a resumed US campaign after the New Year (22% over 90 days) would very likely bring Iranian fire on Gulf bases; March showed Al Udeid and Ras Laffan are on Iran's list.",
- "rows": [
-  ["Airspace & travel", "Open (Solace, 1 Dec). US Level 3 'Reconsider Travel'; Embassy alert 24 Nov", "Feb–Mar: Qatar closed airspace ~1 week, >2,000 Doha cancellations (Al Jazeera 6 Mar). Keep refundable tickets; know the land route via Saudi"],
-  ["Al Udeid", "No reported Iranian fire on Qatar this period; attacks focused on Bahrain and Kuwait", "Hit by an Iranian ballistic missile on 3 Mar (QNA). Expect interception-debris risk over Doha"],
-  ["LNG / Ras Laffan", "~1.44 cargoes/day in Nov, half pre-war; trains 4 & 6 out 3–5 years; force majeure since 4 Mar", "Iran threatens regional energy sites if its own are hit; Ras Laffan struck 18 Mar"],
-  ["Shipping", "Iran lists Qatar among exempted flags; tanker Acers hit 51 nm north of Qatar 7 Oct", "Full Gulf export halt is Iran's stated retaliation option (Ghalibaf, 1 Dec)"],
-  ["Markets", "Brent near $91; QNB up 15% since late Oct", "Brent spiked to $117 on escalation fear in Oct; all-time high by 31 Mar priced 9.5%"],
-  ["Local rules", "Qatar MOI warns against filming or sharing incident sites; hundreds arrested for 'misleading information'", "Same rules; rely on official channels"]
- ]
+ "as_of": "2026-12-04T16:10:00+03:00",
+ "as_of_label": "Fri 4 Dec 2026, 4:10 PM Asia/Qatar (UTC+3)",
+ "headline": "Qatar's exposure is already high and mostly economic: LNG loadings are about half of pre-war levels, the IMF sees GDP down 14.5% in 2026, and about 93% of Qatar's LNG must pass Hormuz. Direct danger to Doha is lower than in March–April but not gone: Qatar was last hit on 12 and 17 Jul and no confirmed Iranian strike has been found since (about 20 weeks); airspace and Hamad airport are open on set corridors, and official food and water reserves are large. A resumed US/Israel campaign after the New Year would put Al Udeid, Ras Laffan and Qatari airspace back in the line of fire, as in March. The score fuses this dashboard with Claude, ChatGPT and Gemini (35/30/25/10).",
+ "exposure": {
+  "formula": "Qatar exposure = 0.5 × tripwire score (Red 100 / Amber 50 / Green 0, averaged) + 0.5 × probability-weighted scenario impact (30-day). The 90-day figure uses the 90-day mix.",
+  "weights": {
+   "tripwires": 0.5,
+   "scenario_mix": 0.5
+  },
+  "levels": [
+   [
+    0,
+    "LOW"
+   ],
+   [
+    25,
+    "GUARDED"
+   ],
+   [
+    45,
+    "ELEVATED"
+   ],
+   [
+    70,
+    "HIGH"
+   ],
+   [
+    85,
+    "CRITICAL"
+   ]
+  ],
+  "confidence": "Moderate",
+  "override": null,
+  "ensemble": {
+   "note": "Fused value = weighted mean of the views present (weights re-normalised). 'cond' = P(material Doha impact | scenario), %, for the 30- and 90-day horizons; Gemini gave labels, mapped LOW 15, MODERATE 40, HIGH 75, VERY HIGH 95, NEGLIGIBLE 5 (it gave no horizon split, so the same values are used for both). Material Doha impact = a strike or debris injuries in Qatar, an airspace closure, or a sustained supply or price shock felt by residents.",
+   "weights": {
+    "own": 35,
+    "claude": 30,
+    "chatgpt": 25,
+    "gemini": 10
+   },
+   "views": {
+    "own": {
+     "label": "This dashboard (source fusion)",
+     "index": null,
+     "derived": true,
+     "cond30": {
+      "A": 5,
+      "B": 12,
+      "C": 45,
+      "D": 80,
+      "E": 95
+     },
+     "cond90": {
+      "A": 10,
+      "B": 20,
+      "C": 50,
+      "D": 85,
+      "E": 97
+     },
+     "quality": "Dated, graded sources; tripwire plus scenario formula"
+    },
+    "claude": {
+     "label": "Claude (fetched notes)",
+     "index": 62,
+     "cond30": {
+      "A": 3,
+      "B": 10,
+      "C": 35,
+      "D": 75,
+      "E": 90
+     },
+     "cond90": {
+      "A": 3,
+      "B": 10,
+      "C": 35,
+      "D": 75,
+      "E": 90
+     },
+     "reported": [
+      31,
+      38
+     ],
+     "quality": "Good; log completeness unverified"
+    },
+    "chatgpt": {
+     "label": "ChatGPT (live search)",
+     "index": 70,
+     "cond30": {
+      "A": 20,
+      "B": 15,
+      "C": 45,
+      "D": 75,
+      "E": 95
+     },
+     "cond90": {
+      "A": 40,
+      "B": 25,
+      "C": 55,
+      "D": 85,
+      "E": 98
+     },
+     "reported": [
+      37,
+      55
+     ],
+     "quality": "Sources not individually verified"
+    },
+    "gemini": {
+     "label": "Gemini (digest only, mapped labels)",
+     "index": 75,
+     "cond30": {
+      "A": 5,
+      "B": 15,
+      "C": 40,
+      "D": 75,
+      "E": 95
+     },
+     "cond90": {
+      "A": 5,
+      "B": 15,
+      "C": 40,
+      "D": 75,
+      "E": 95
+     },
+     "mapped": true,
+     "quality": "Digest only; grounding failed"
+    }
+   },
+   "disagreements": [
+    "Exposure spreads from 55 (this dashboard) to 75 (Gemini). Gemini scores strategic exposure, including how fast daily life flipped on 28 Feb 2026 and 23 Jun 2025; this dashboard blends current tripwires, which are mostly Amber, with scenario odds.",
+    "Deal scenario (A): ChatGPT gives 20% (30 d) and 40% (90 d) material Doha impact, others 3–5%. ChatGPT is counting post-deal LNG and price turbulence; Claude, Gemini and this dashboard count only security and daily-life disruption.",
+    "Grind (B): 10–15% at 30 days across models; ChatGPT lifts it to 25% at 90 days. Our own check: Qatar was hit on about four days in the April–July ceasefire months (28 Jun, 7 Jul, 12 Jul, 17 Jul) and none for ~20 weeks since.",
+    "Horizon: only ChatGPT and this dashboard raise impact between 30 and 90 days; Claude and Gemini give one set of numbers for both."
+   ],
+   "resolutions": [
+    {
+     "q": "Has Qatar been struck since 17 Jul 2026?",
+     "a": "No confirmed strike found. The MoD's official-statements list ends on 17 Jul (fetched 4 Dec), the Mideast War Map log (data to 28 Nov) ends 17 Jul, and a 27 Oct threat-intel assessment also finds none after 17 Jul. Claims for 21/23 Jul and 30 Aug came only from Persian and Russian channels (E4) with no Qatari statement. Grade B3: absence of evidence, log completeness unverified. Also, Qatar was hit after the April ceasefire (12 and 17 Jul), so 'quiet since spring' was wrong.",
+     "g": "B3"
+    },
+    {
+     "q": "LNG at about half rate, or about 17% of capacity offline?",
+     "a": "Both. 12.8 mtpa (17%) of capacity is destroyed (trains 4 and 6, about 3 years). Separately, loadings are about half of pre-war (1.44 vs 2.85 a day) because Hormuz shipping is constrained: 12 trains can run and 9 show heat. 'Half rate' is a flow constraint, '17%' is damage.",
+     "g": "B2"
+    },
+    {
+     "q": "Was the Al Udeid air operations center damaged in June 2026?",
+     "a": "Reported on 5 Jun 2026 by Air & Space Forces Magazine: the CAOC was hit by multiple Iranian missiles in the first weeks of the war and severely damaged, but was not in use because the US had been running the campaign from Shaw AFB since the start; CENTCOM declined comment. The damage happened in the war's early weeks, not in June; one named reporter with a senior US official, not independently confirmed (B3). It does not change Qatar's exposure score directly but shows Al Udeid's command nodes are within Iranian reach.",
+     "g": "B3"
+    },
+    {
+     "q": "Are our deal odds too high (Claude)?",
+     "a": "Partly. A is 6% at 30 days and 16% at 90 days, already below Polymarket (blockade ends by 31 Dec 6.5%, by 31 Mar 36.5%; Hormuz deal by 31 Mar 23.5%) and Trump says he needs no deal. Claude, ChatGPT and Gemini put A at 5 / 13 / 5 at 30 days; moving 3 points from A to B at 90 days changes the fused Qatar figures by under 1 point, so scenarios.json is left unchanged.",
+     "g": "B2"
+    }
+   ]
+  },
+  "basis": [
+   "Scenario impact scores (0–100) are analyst judgements anchored on what happened to Qatar in the 2026 war: 28 Feb airspace closure, 3 Mar missile on Al Udeid, 2 Mar drones at Mesaieed and Ras Laffan, 18–19 Mar Ras Laffan trains hit, LNG exports about half of normal.",
+   "Tripwire states are read from dated, graded public sources (see each row). Change a state or a score here and every Qatar number in the app updates."
+  ]
+ },
+ "scenarios": [
+  {
+   "id": "A",
+   "impact30": 22,
+   "impact90": 12,
+   "label": "Relief for Qatar",
+   "means": {
+    "airspace": "EASA caution/avoid notices (to 31 Jan 2027) eased in stages; corridors widen; foreign airlines (Finnair has suspended Doha to 27 Mar 2027) return over months.",
+    "energy": "QatarEnergy's CEO says undamaged capacity could restart within a week of a peace deal if ships are available; trains 4 and 6 (12.8 mtpa, 17%) stay out about 3 years; force majeure unwinds buyer by buyer.",
+    "security": "Low risk to Al Udeid and Doha; Qatar's mediator role is vindicated.",
+    "economy": "IMF sees a rebound from 2027 and about 6% growth in 2028–31 as LNG normalises.",
+    "residents": "Normal life; keep the alert system and official channels on."
+   }
+  },
+  {
+   "id": "B",
+   "impact30": 50,
+   "impact90": 55,
+   "label": "Chronic strain",
+   "means": {
+    "airspace": "Open on published routes (about 313 departures/day at Hamad); caution over Qatar land and avoid over Gulf waters stay in force.",
+    "energy": "LNG at roughly half of pre-war (3.3 Mt in Nov vs 6.5 Mt); about 85% of loadings go out with AIS off; Qatar-flag ships stay targets (Al Mayeda hit 30 Oct).",
+    "security": "Iran's fire is concentrated on Bahrain and Kuwait; a stray or deliberate strike on Qatar is a tail risk, not the base case.",
+    "economy": "GDP about −14.5% in 2026 (hydrocarbon output −29.5% in Q3); banks sound but reliant on external funding (IMF).",
+    "residents": "Day-to-day life continues; watch food prices and flight changes."
+   }
+  },
+  {
+   "id": "C",
+   "impact30": 62,
+   "impact90": 58,
+   "label": "Short, sharp hit",
+   "means": {
+    "airspace": "Short closures (hours to days) as in June 2025, when Qatar closed airspace briefly after Iran's 23 June strike on Al Udeid.",
+    "energy": "LNG operations likely continue but with transit interruptions and tanker attacks.",
+    "security": "Iran retaliates at bases hosting US forces. June 2025 precedent: 19 missiles at Al Udeid (Qatar's spokesman), no casualties.",
+    "economy": "Short market dip (QE index, CDS), then recovery if it stops.",
+    "residents": "National Warning System alerts and interception noise over Doha for a night or two; falling debris can still injure (Muraikh 7–8 Apr, 12 and 17 Jul); shelter indoors per MoI guidance."
+   }
+  },
+  {
+   "id": "D",
+   "impact30": 82,
+   "impact90": 85,
+   "label": "March-style war",
+   "means": {
+    "airspace": "Repeat of 28 Feb–13 Mar: national airspace closed, then limited flights on emergency corridors for about two weeks; foreign carriers only returned on 20 Apr.",
+    "energy": "Ras Laffan and Mesaieed are struck again (2 Mar drones; 18–19 Mar missiles after Israel hit South Pars); further LNG capacity could be lost; production halts as in March.",
+    "security": "Qatar reported 101 ballistic missiles, 3 cruise missiles and 39 drones fired at it by 3 Mar; one missile hit Al Udeid. Expect repeated daily salvos and interception debris over Doha.",
+    "economy": "Second hydrocarbon shock on top of −14.5%; buyers terminate contracts (Orlen did on 10 Nov); fiscal buffers drawn.",
+    "residents": "Repeated shelter alerts; official reserves (food 18 months, water about 4 months, Interior Minister, 14 Mar) are the buffer; no filming or sharing of incident sites (MoI)."
+   }
+  },
+  {
+   "id": "E",
+   "impact30": 95,
+   "impact90": 97,
+   "label": "Gulf energy war",
+   "means": {
+    "airspace": "Extended closure; airlines suspend Doha for months.",
+    "energy": "Near-zero Qatari exports for the duration; further damage to Ras Laffan and ships; QatarEnergy has ruled out bypass pipelines because any regional infrastructure could be targeted.",
+    "security": "Power, water and port sites become targets: CSIS notes Qatar gets 99% of drinking water from desalination, and on 2 Mar drones already targeted a Mesaieed water tank and a Ras Laffan power plant.",
+    "economy": "Deepest shock: sovereign buffers carry the budget; food imports shift to air and Saudi land and Red Sea routes (FAO: Qatar has no port outside the Gulf).",
+    "residents": "Potential extended disruption; follow MoI and embassy departure guidance; reserves are finite (water about 4 months)."
+   }
+  }
+ ],
+ "sectors": [
+  {
+   "id": "udeid",
+   "name": "Al Udeid / US CENTCOM forward HQ",
+   "state": "Amber",
+   "grade": "A1",
+   "now": "Largest US base in the region. 23 Jun 2025: Iran fired missiles at it with no casualties; Qatar's spokesman counted 19 (7 intercepted over the Gulf, 11 over Doha, 1 landed in an uninhabited part of the base), while a US account counts 14 with one damaging a radome. 2026: by 3 Mar the Qatari MoD had detected 101 ballistic missiles, 3 cruise missiles and 39 drones fired at Qatar (98, 3 and 24 intercepted); on 3 Mar one of two missiles aimed at the base struck it, no casualties. Air & Space Forces Magazine (5 Jun 2026) reported that Iranian missiles also hit and severely damaged the US Combined Air Operations Center at the base in the war's first weeks; it was empty, because the US had run the air campaign from Shaw AFB, S.C. since the start; CENTCOM declined to comment (one named reporter, senior US official, B3). The last confirmed Iranian attacks on Qatar are 12 Jul (missile attack, three hurt including a child, per Qatar's UN letter of 20 Jul) and 17 Jul (MoD: missile attack intercepted; MoI: a child hurt by shrapnel). The MoD's list of official statements has nothing newer. Unconfirmed claims after that (an Iranian army claim on 9 Jul; Persian and Russian channels on 21 and 23 Jul and 30 Aug) were not matched by any Qatari statement.",
+   "escalation": "Highest-value target if the US resumes strikes. Watch for a rapid tanker drawdown: imagery counts show 19–26 tankers on the north ramp on every clear morning from 5 Oct to 1 Nov, and 28 on 21 Nov vs 21 on 24 Nov with the parking rows still occupied, i.e. no broad evacuation.",
+   "src": [
+    {
+     "t": "Air & Space Forces Magazine, 5 Jun 2026 (CAOC damage)",
+     "url": "https://www.airandspaceforces.com/us-air-operations-center-qatar-severely-damaged-iran/",
+     "g": "B3"
+    },
+    {
+     "t": "Mideast War Map: strikes on Qatar log (data to 28 Nov)",
+     "url": "https://mideastwarmap.com/en/countries/qatar/",
+     "g": "B3"
+    },
+    {
+     "t": "The Peninsula, 4 Sep 2026 (Al Ansari on UN letters, 20 Jul attack)",
+     "url": "https://thepeninsulaqatar.com/article/04/09/2026/success-of-the-qatar-armed-forces-in-intercepting-iranian-missiles-and-drones-does-not-diminish-the-gravity-of-these-attacks-dr-al-ansari",
+     "g": "A2"
+    },
+    {
+     "t": "QNA, Qatar MoD, 3 Mar 2026",
+     "url": "https://qna.org.qa/en/news/news-details?date=4%2F03%2F2026&id=ministry-of-defense-air-defense-systems-intercepted-ballistic-missile-while-another-missile-struck-al-udeid-base-without-causing-any-casualties",
+     "g": "A1"
+    },
+    {
+     "t": "CNN, 28 Jun 2025 (Qatar MFA spokesman)",
+     "url": "https://www.cnn.com/2025/06/28/middleeast/qatar-iran-attack-israel-latam-intl",
+     "g": "A2"
+    },
+    {
+     "t": "Qatar MoD official statements",
+     "url": "https://www.mod.gov.qa/en/category/official-statements/",
+     "g": "A1"
+    },
+    {
+     "t": "QNA, Qatar MoD summary of attacks, 3 Mar 2026",
+     "url": "https://qna.org.qa/en/news/news-details?date=3%2F03%2F2026&id=ministry-of-defense-unveils-summary-of-total-attacks-since-start-of-iranian-aggression",
+     "g": "A1"
+    },
+    {
+     "t": "Middle East Forum; GlobalSecurity overhead imagery digest, 29 Nov",
+     "url": "https://www.meforum.org/mef-reports/out-of-range-poised-to-strike-mapping-americas-force-posture-against-iran",
+     "g": "C3"
+    }
+   ]
+  },
+  {
+   "id": "lng",
+   "name": "North Field, Ras Laffan LNG and Hormuz transit",
+   "state": "Red",
+   "grade": "B2",
+   "now": "About 93% of Qatar's LNG exports transit Hormuz and there is no alternative route (IEA). November exports are projected at 3.3 Mt vs 6.5 Mt pre-war, with 41 loadings (35 in Oct, 21 in Sep) and only about 15% of loadings with AIS on (Kpler). Iranian strikes took out trains 4 and 6, 12.8 mtpa or about 17% of capacity, and a GTL plant (Pearl, repairs due Q1 2027); trains take about 3 years, lost revenue about $20bn a year (QatarEnergy CEO). Force majeure has been in place since 4 Mar and is rolled forward about monthly (Edison's runs to end-December); Poland's Orlen ended its 1 Mt/yr contract on 10 Nov after eight months without deliveries; QatarEnergy signed a 20-year US LNG deal with Woodside (29 Oct) as a hedge and rules out bypass pipelines. Nakilat's LNG carrier Al Mayeda was attacked in the Arabian Gulf on 30 Oct (Nakilat statement, QNA). Two numbers that look contradictory are both right: about 17% of capacity (trains 4 and 6) is destroyed for years, while loadings are about half of pre-war because shipping through Hormuz is constrained; 12 trains can run and 9 show heat.",
+   "escalation": "A further strike on Ras Laffan or a full Hormuz halt takes exports to near zero; nothing in the sources suggests a way around the strait for LNG.",
+   "src": [
+    {
+     "t": "IEA, Strait of Hormuz facts",
+     "url": "https://www.iea.org/about/oil-security-and-emission/strait-of-hormuz",
+     "g": "A1"
+    },
+    {
+     "t": "The National, 27 Nov (Kpler data)",
+     "url": "https://www.thenationalnews.com/business/energy/2026/11/27/qatar-lng-exports-hit-highest-level-since-war-began-despite-disruption-in-strait-of-hormuz/",
+     "g": "B2"
+    },
+    {
+     "t": "The National, 29 Oct (QatarEnergy CEO)",
+     "url": "https://www.thenationalnews.com/business/2026/10/29/qatarenergy-turns-to-us-lng-with-woodside-deal-as-hormuz-force-majeure-drags-on/",
+     "g": "B2"
+    },
+    {
+     "t": "QNA, Nakilat statement on Al Mayeda, 1 Nov",
+     "url": "https://qna.org.qa/en/news-bulletins-details?date=1%2F11%2F2026&id=0020-qatar-gas-transport-company-announces-one-of-its-vessels-attacked-in-arabian-gulf",
+     "g": "A1"
+    }
+   ]
+  },
+  {
+   "id": "southpars",
+   "name": "Shared South Pars / North Dome field",
+   "state": "Amber",
+   "grade": "B2",
+   "now": "South Pars (Iran) and the North Field (Qatar) are one reservoir. Israel struck South Pars and Asaluyeh on 18 Mar; Iran retaliated at Ras Laffan on 18–19 Mar (CNN, Reuters, S&P). No new strike on Iranian gas assets was found since.",
+   "escalation": "The clearest precursor to renewed Iranian fire on Ras Laffan is a strike on South Pars or Asaluyeh.",
+   "src": [
+    {
+     "t": "Reuters, 19 Mar 2026 (QatarEnergy CEO)",
+     "url": "https://www.reuters.com/business/energy/iran-attack-damage-wipes-out-17-qatars-lng-capacity-three-five-years-qatarenergy-2026-03-19/",
+     "g": "B2"
+    },
+    {
+     "t": "CNN explainer, 19 Mar 2026",
+     "url": "https://www.cnn.com/2026/03/19/middleeast/iran-qatar-south-pars-gas-field-explainer-intl",
+     "g": "B2"
+    }
+   ]
+  },
+  {
+   "id": "air",
+   "name": "Airspace, Hamad International, Qatar Airways",
+   "state": "Amber",
+   "grade": "B2",
+   "now": "History: Qatar closed national airspace on 28 Feb; limited flights on 9–11 Mar; phased commercial operations from 13 Mar; foreign airlines allowed back 20 Apr (Government Communications Office). Now: Hamad is open, about 313 scheduled departures a day over 27 Nov–3 Dec; On the 4 Dec 15:51 board 1 of 120 upcoming departures was delayed 15+ minutes. The IMF says air traffic and hotel occupancy were back at pre-conflict levels in Q3. Airspace is still limited to published routes and entry/exit points (press survey, 1 Dec). EASA's CZIB-2026-07R4 (in force to 31 Jan 2027) advises caution over Qatar's land and says to avoid the airspace above Gulf waters. Finnair has suspended Doha to 27 Mar 2027. The US Embassy (24 Nov) warns of possible flight cancellations and airspace closures.",
+   "escalation": "A QCAA closure notice is the fastest signal; in March the closure lasted about two weeks before commercial flights resumed.",
+   "src": [
+    {
+     "t": "Government Communications Office: Travel updates",
+     "url": "https://www.gco.gov.qa/en/a-nation-prepared/travel/",
+     "g": "A1"
+    },
+    {
+     "t": "FlightDetour (cites EASA CZIB-2026-07R4)",
+     "url": "https://flightdetour.com/airport/doha",
+     "g": "B2"
+    },
+    {
+     "t": "IBTimes Australia, 1 Dec",
+     "url": "https://www.ibtimes.com.au/middle-east-airport-status-dubai-riyadh-tehran-1879645",
+     "g": "C3"
+    },
+    {
+     "t": "Airportsboard departures board, 4 Dec 15:51",
+     "url": "https://airportsboard.live/en/airport/DOH",
+     "g": "C2"
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "name": "Food security",
+   "state": "Green",
+   "grade": "B2",
+   "now": "Qatar imports about 86–90% of its food, mostly by sea through Hamad Port (QU SESRI, FAO). Interior Minister (14 Mar): strategic food reserves cover 18 months and had not been drawn on; Local poultry and dairy cover about 99% of demand and seasonal vegetables close to 100% (Commerce Minister, Gulf Times). Availability held after six months using overland routes via Saudi Arabia, Red Sea and Omani ports and reserves (CMU-Q expert, Gulf Times, 20 Sep); the Commerce Minister said strategic stocks were intact and more rice and wheat was en route. NPC (25 Nov): food prices +14.34% y/y in October, the biggest CPI group rise, overall CPI +3.33%. FAO notes Qatar has no port outside the Gulf.",
+   "escalation": "A prolonged full closure or strikes on Hamad Port would force air and land supply and test the reserves.",
+   "src": [
+    {
+     "t": "QNA, National Planning Council CPI, 25 Nov 2026",
+     "url": "https://qna.org.qa/en/news/news-details?date=25%2F11%2F2026&id=npc-qatar-records-slight-decline-in-consumer-prices-in-october-2026",
+     "g": "A1"
+    },
+    {
+     "t": "Khaleej Times / QNA, 14 Mar (Interior Minister)",
+     "url": "https://www.khaleejtimes.com/world/gulf/qatar-water-reserves-sufficient-4-months-food-18-months",
+     "g": "A2"
+    },
+    {
+     "t": "FAO Gulf food summary",
+     "url": "https://openknowledge.fao.org/server/api/core/bitstreams/b9d6b43d-9f34-4803-a365-0b525c9e5b6c/content",
+     "g": "B2"
+    },
+    {
+     "t": "Gulf Times, 20 Sep (CMU-Q logistics expert)",
+     "url": "https://www.gulf-times.com/article/733680/qatar/qatar-supply-chain-braving-the-odds-amid-hormuz-crisis",
+     "g": "B3"
+    },
+    {
+     "t": "Gulf Times: Qatar food stocks intact (Commerce Minister)",
+     "url": "https://www.gulf-times.com/article/723137/qatar/qatars-food-stocks-intact-supply-chains-holding-firm",
+     "g": "A2"
+    },
+    {
+     "t": "QU SESRI: Qatar energy and food supply chains",
+     "url": "https://www.qu.edu.qa/en-us/Research/sesri/Documents/PB_Qatar%27sEnergyandFoodSupplyChains_EN.pdf",
+     "g": "B2"
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "name": "Water, desalination and power",
+   "state": "Green",
+   "grade": "B2",
+   "now": "Desalination supplies 77.3% of Qatar's total water and 99% of its drinking water (CSIS). Interior Minister (14 Mar): strategic water reserve about 4 months; Kahramaa reports 2.417 billion gallons of reservoir storage and 538 MIGD of production in 2024. Plants sit beside power stations (Umm Al Houl 198 MIGD, Ras Laffan units). On 2 Mar Iranian drones targeted a Mesaieed Power Plant water tank and a Ras Laffan power plant, no casualties (MoD). No later attack on Qatari water assets was found.",
+   "escalation": "Highest-consequence civil target set in scenarios D and E: a hit on a high-pressure pump hall or the grid link can stop output for weeks (CSIS).",
+   "src": [
+    {
+     "t": "CSIS, 19 Mar 2026",
+     "url": "https://www.csis.org/analysis/could-iran-disrupt-gulf-countries-desalinated-water-supplies",
+     "g": "B2"
+    },
+    {
+     "t": "Gulf Times / QNA, Qatar MoD, 2 Mar",
+     "url": "https://www.gulf-times.com/article/721668/qatar/defence-ministry-says-two-iranian-drones-target-state-facilities-no-human-casualties",
+     "g": "A2"
+    },
+    {
+     "t": "Kahramaa: Water sector",
+     "url": "https://www.km.qa/AboutUs/Pages/WaterSector.aspx",
+     "g": "A1"
+    }
+   ]
+  },
+  {
+   "id": "mediation",
+   "name": "Mediator role and diplomacy",
+   "state": "Amber",
+   "grade": "A2",
+   "now": "On 3 Nov MFA spokesman Majed Al Ansari said Qatar keeps facilitating the exchange of US and Iranian proposals: a Qatari delegation met Iranian counterparts in Tehran for about three hours on Mon 2 Nov and returned the same evening; he cited a 'glimmer of hope' but no breakthrough, in coordination with regional partners. On 1 Dec he said Doha is in regular contact with all parties to restart talks (Iran International).",
+   "escalation": "Qatar is both mediator and host of Al Udeid; a collapse of talks raises its exposure on both counts. Polymarket prices a senior US–Iran meeting by 31 Dec at 7.5%.",
+   "src": [
+    {
+     "t": "QNA, 3 Nov 2026 (MFA weekly briefing)",
+     "url": "https://qna.org.qa/en/news/news-details?date=3%2F11%2F2026&id=advisor-to-prime-minister-official-spokesperson-for-ministry-of-foreign-affairs-qatar-continues-its-efforts-to-bridge-gap-between-washington-tehran",
+     "g": "A1"
+    },
+    {
+     "t": "Iran International, 1 Dec 2026",
+     "url": "https://www.iranintl.com/en/202612017877",
+     "g": "B3"
+    }
+   ]
+  },
+  {
+   "id": "finance",
+   "name": "Financial markets: QSE, QAR, sovereign spreads",
+   "state": "Green",
+   "grade": "B2",
+   "now": "The QE index closed the week to 3 Dec at 10,289 (+2.69% on the week) after a rally of more than 12% in November (QNA); market cap was QR616.6bn on 12 Nov. It was down 13% year-to-date at 27 Aug, the Gulf's worst performer (AGBI). 5-year sovereign CDS was 43.1bp on 12 Nov (+9.5bp over three months; 46.8 on 5 Nov, 46.4 on 21 Oct) vs about 29.4bp in late Nov 2025; on 12 Nov Abu Dhabi was 34.1, Saudi 65.1 and Bahrain 288.3. IMF (18 Nov): GDP −14.5% in 2026 (Q2 −15.7%, Q3 −11.8% y/y; hydrocarbon −29.5% in Q3), non-hydrocarbon about +3% in H1, headline inflation about 3% through August; the IMF says buffers are sizable, the QCB policy rate tracks the US rate 'consistent with the exchange-rate peg to the US dollar', and fiscal and external positions weakened this year. The IMF lists further escalation, prolonged LNG disruption and cyber risks among key near-term risks. No QAR peg stress was reported.",
+   "escalation": "Sharp equity and CDS moves on a campaign restart; weaker fiscal and external positions are the channels the IMF flags.",
+   "src": [
+    {
+     "t": "QNA, 3 Dec 2026 (QSE weekly)",
+     "url": "https://qna.org.qa/en/news/news-details?date=3%2F12%2F2026&id=analyst-to-qna-qse-index-benefits-from-momentum-of-last-novembers-surge-amid-anticipation-of-us-fed-reserves-decision",
+     "g": "A2"
+    },
+    {
+     "t": "The Peninsula, 1 Dec 2026 (QSE)",
+     "url": "https://thepeninsulaqatar.com/article/01/12/2026/strong-gains-lift-qse-by-226-points-market-capitalisation-tops-qr627bn",
+     "g": "B2"
+    },
+    {
+     "t": "AGBI, 31 Aug 2026",
+     "url": "https://www.agbi.com/analysis/markets/2026/08/war-makes-things-worse-for-qatars-sluggish-stock-index/",
+     "g": "B2"
+    },
+    {
+     "t": "CBFS daily market update, 12 Nov 2026 (CDS table)",
+     "url": "https://www.cbfs.com.qa/Portals/0/DailyReports/CBFS_Daily%20Market%20Update_12%20November%202026.pdf",
+     "g": "B2"
+    },
+    {
+     "t": "Arab News on IMF staff visit, 18 Nov 2026",
+     "url": "https://www.arabnews.com/business/imf-raises-qatars-2026-gdp-forecast-sees-145-contraction-3012672",
+     "g": "B2"
+    }
+   ]
+  },
+  {
+   "id": "cyber",
+   "name": "Cyber",
+   "state": "Amber",
+   "grade": "C3",
+   "now": "Pro-Iran hacktivist groups claimed DDoS attacks on Qatari government, energy and media sites in Feb–Mar (threat-intel vendors); Qatar's National Cyber Security Agency did not confirm outages and urged people to rely on official sources (28 Feb). No new claims were checked for Dec.",
+   "escalation": "Expect claims to spike with any kinetic escalation; treat unverified screenshots as unconfirmed.",
+   "src": [
+    {
+     "t": "The Peninsula, NCSA statement, 28 Feb 2026",
+     "url": "https://thepeninsulaqatar.com/article/28/02/2026/national-cyber-security-agency-urges-public-to-rely-on-official-sources-avoid-spreading-rumours",
+     "g": "A2"
+    },
+    {
+     "t": "QNA, NCSA 13th national cyber drill, 1 Dec",
+     "url": "https://qna.org.qa/en/news/news-details?date=1%2F12%2F2026&id=ncsa-holds-13th-national-cyber-drill-under-digital-sovereignty-theme",
+     "g": "A1"
+    },
+    {
+     "t": "Al Jazeera, 4 Dec (Hormuz escalation explainer)",
+     "url": "https://www.aljazeera.com/news/2026/12/4/why-are-attacks-intensifying-in-the-strait-of-hormuz-and-whats-next",
+     "g": "B3"
+    },
+    {
+     "t": "Brandefense, Qatar threat landscape 2026",
+     "url": "https://brandefense.io/odin-research/country-reports/qatar-2026/",
+     "g": "C3"
+    }
+   ]
+  }
+ ],
+ "tripwires": [
+  {
+   "id": "Q01",
+   "name": "Hormuz LNG transits (Qatar)",
+   "state": "Red",
+   "trend": "Slowly improving",
+   "grade": "B2",
+   "evidence": "Ras Laffan loadings 1.44/day in Nov vs 2.85/day pre-war (Kpler); 29 of 36 Nov berthings AIS-dark; only 2 LNG tankers seen crossing Hormuz in the week to 17 Nov vs a weekly average of 8; all Hormuz crossings −18.3% to 107 in the week to 29 Nov (MarineTraffic); Nov exports about 3.3 Mt vs 6.5 Mt.",
+   "trigger": "Worse: transits fall to zero for 3+ days. Better: a sustained 5+ a day.",
+   "source": "bne IntelliNews / Kpler 27 Nov; The National 27 Nov"
+  },
+  {
+   "id": "Q02",
+   "name": "Attacks on Qatar-linked shipping",
+   "state": "Red",
+   "trend": "Steady, high",
+   "grade": "A1",
+   "evidence": "Nakilat's LNG carrier Al Mayeda attacked on 30 Oct; an unidentified projectile hit an LNG tanker in Hormuz on 2 Dec (UKMTO; owner not stated); JMIC: 20 tankers struck since 1 Nov, threat SEVERE. IRGC claims of mine strikes on 3–4 Dec are unconfirmed (E3).",
+   "trigger": "Another hit on a Qatari-flag or Qatar-chartered ship.",
+   "source": "QNA 1 Nov; UKMTO via Al Jazeera 4 Dec; JMIC 3 Dec"
+  },
+  {
+   "id": "Q03",
+   "name": "Ras Laffan restoration and force majeure",
+   "state": "Amber",
+   "trend": "Recovering",
+   "grade": "B2",
+   "evidence": "Heat at nine of 14 trains (Kpler imagery, 25 Nov); trains 4 and 6 out about 3 years; force majeure rolled monthly since 4 Mar; Pearl GTL repairs due Q1 2027.",
+   "trigger": "Worse: a new strike or another buyer termination (Orlen ended on 10 Nov). Better: force majeure lifted for any buyer.",
+   "source": "bne IntelliNews 27 Nov; Montel 21 Sep"
+  },
+  {
+   "id": "Q04",
+   "name": "Iranian fire on Qatari territory",
+   "state": "Amber",
+   "trend": "Quiet since 17 Jul",
+   "grade": "B3",
+   "evidence": "Last confirmed attacks: 12 Jul (three hurt incl. a child) and 17 Jul (intercepted; child hurt by shrapnel). Nothing newer on the MoD statements list (~20 weeks). Unconfirmed claims for 21/23 Jul and 30 Aug had no Qatari statement. Intercepted salvos still injure people (Muraikh 7–8 Apr; Jul). A 29 Nov social post of a '17 missile' interception is a mis-dated 9 Mar story.",
+   "trigger": "Any National Warning System alert or MoD interception statement.",
+   "source": "Qatar MoD statements list; Mideast War Map; Peninsula 4 Sep"
+  },
+  {
+   "id": "Q05",
+   "name": "Airspace and Hamad airport operations",
+   "state": "Amber",
+   "trend": "Stable",
+   "grade": "B2",
+   "evidence": "Open on published routes; ~313 departures/day (27 Nov–3 Dec); 1 of 120 upcoming delayed 15+ min on 4 Dec; EASA CZIB-2026-07R4 (caution over land, avoid Gulf waters) to 31 Jan 2027.",
+   "trigger": "QCAA closure notice, mass cancellations, or an EASA upgrade over Qatar's land.",
+   "source": "GCO; FlightDetour; departures board"
+  },
+  {
+   "id": "Q06",
+   "name": "US Embassy Doha posture",
+   "state": "Amber",
+   "trend": "Steady",
+   "grade": "A1",
+   "evidence": "Level 3 'Reconsider Travel'; security alert 24 Nov (Iranian/Houthi threat, possible airspace closures); embassy open for routine services.",
+   "trigger": "Authorized or ordered departure, embassy closure, or a shelter-in-place alert.",
+   "source": "US Embassy Doha 24 Nov; State Dept"
+  },
+  {
+   "id": "Q07",
+   "name": "Al Udeid force posture",
+   "state": "Amber",
+   "trend": "Flat",
+   "grade": "C3",
+   "evidence": "Tanker ramp 19–26 aircraft on every clear morning 5 Oct–1 Nov; 28 on 21 Nov, 21 on 24 Nov, rows still occupied: no broad evacuation seen.",
+   "trigger": "Rapid aircraft drawdown or personnel evacuation notices.",
+   "source": "MEF; GlobalSecurity imagery digest 29 Nov"
+  },
+  {
+   "id": "Q08",
+   "name": "Mediation channel",
+   "state": "Amber",
+   "trend": "Falling",
+   "grade": "B3",
+   "evidence": "Delegation to Tehran 2 Nov; contact with all parties 1 Dec; Iran demands 7 conditions; Polymarket senior US–Iran meeting by 31 Dec 7.5%.",
+   "trigger": "Better: a meeting in Doha or Islamabad. Worse: Iran or the US publicly ends talks.",
+   "source": "QNA 3 Nov; Iran International 1 Dec"
+  },
+  {
+   "id": "Q09",
+   "name": "Strikes on Iranian gas assets (South Pars / Asaluyeh)",
+   "state": "Amber",
+   "trend": "None since March",
+   "grade": "B2",
+   "evidence": "18 Mar Israeli strike was followed within a day by Iranian strikes on Ras Laffan.",
+   "trigger": "Any strike on Iranian gas infrastructure.",
+   "source": "Reuters/CNN 18–19 Mar"
+  },
+  {
+   "id": "Q10",
+   "name": "Cyber activity against Qatar",
+   "state": "Amber",
+   "trend": "Unknown",
+   "grade": "C3",
+   "evidence": "DDoS claims in Feb–Mar by pro-Iran groups, unconfirmed by NCSA. Al Jazeera (4 Dec): Iran says states aiding the blockade are a 'single network'; analysts flag cyberattacks, and Iran earlier warned cables and data centres across the Gulf. NCSA runs its 13th national cyber drill (30 Nov–5 Dec, ~197 entities).",
+   "trigger": "NCSA advisory or confirmed outage of a government or energy site.",
+   "source": "NCSA 28 Feb; QNA 1 Dec; Al Jazeera 4 Dec"
+  },
+  {
+   "id": "Q11",
+   "name": "Food supply and prices",
+   "state": "Green",
+   "trend": "Prices rising",
+   "grade": "B2",
+   "evidence": "Food prices +14.34% y/y in Oct (NPC); official reserves 18 months (Interior Minister, 14 Mar); Commerce Minister: stocks intact; availability held after six months via Saudi and Red Sea routes.",
+   "trigger": "Reserve drawdown announced, shelf shortages, or Hamad Port closure. Food CPI above 20% y/y.",
+   "source": "QNA 25 Nov; Khaleej Times/QNA; Gulf Times"
+  },
+  {
+   "id": "Q12",
+   "name": "Water and power",
+   "state": "Green",
+   "trend": "Stable",
+   "grade": "B2",
+   "evidence": "No attack on Qatari water assets found since the 2 Mar drone on a Mesaieed water tank; ~4 months strategic water reserve.",
+   "trigger": "Any strike on a desalination or power station; Kahramaa supply notice.",
+   "source": "MoD 2 Mar; QNA 14 Mar; CSIS"
+  },
+  {
+   "id": "Q13",
+   "name": "Financial markets",
+   "state": "Green",
+   "trend": "Recovering",
+   "grade": "B2",
+   "evidence": "QE 10,289 (week to 3 Dec, +12% in Nov); CDS 43.1bp (12 Nov) vs about 29bp a year earlier.",
+   "trigger": "QE falls 5% in a week or CDS above 70bp.",
+   "source": "QNA 3 Dec; CBFS 12 Nov"
+  },
+  {
+   "id": "Q14",
+   "name": "Hydrocarbon output and GDP",
+   "state": "Red",
+   "trend": "Narrowing",
+   "grade": "B2",
+   "evidence": "IMF: GDP −14.5% in 2026; Q3 −11.8% y/y (Q2 −15.7%); hydrocarbon −29.5% in Q3 (Q2 −50.7%).",
+   "trigger": "Better: Q4 contraction smaller than Q3. Worse: new damage to LNG capacity.",
+   "source": "Arab News / IMF 18 Nov"
+  }
+ ],
+ "guidance": [
+  {
+   "topic": "If an alert sounds",
+   "text": "Qatar's National Warning System sends urgent alerts to phones. Follow the instructions: stay in a safe area inside the building, keep away from windows and exposed areas, and do not go outdoors until an official alert says the threat has ended.",
+   "src": "Ministry of Interior, 21 Mar 2026",
+   "url": "https://thepeninsulaqatar.com/article/21/03/2026/moi-clarifies-national-warning-system-alerts-only-activated-when-urgent-additional-precautionary-measures-required-for-public-safety",
+   "g": "A2"
+  },
+  {
+   "topic": "Where to shelter",
+   "text": "Safe: basements, interior rooms, hallways or corridors, spaces under stairs. Unsafe: next to external walls, glass windows, rooftops and open areas.",
+   "src": "Ministry of Interior, 7 Mar 2026",
+   "url": "https://thepeninsulaqatar.com/article/07/03/2026/safe-and-unsafe-indoor-locations-to-seek-shelter-moi",
+   "g": "A2"
+  },
+  {
+   "topic": "Information and filming",
+   "text": "Take information only from official sources. Gathering at incident sites, filming and sharing footage of them, and spreading rumours can lead to legal accountability; on 9 Mar the Ministry announced 313 arrests for filming and circulating unauthorised clips and misleading information.",
+   "src": "Ministry of Interior via QNA, 9 Mar 2026",
+   "url": "https://qna.org.qa/en/news-bulletins-details?date=9%2F03%2F2026&id=0006-interior-ministry-announces-arrest-of-313-persons-for-filming-and-circulating-misleading-information",
+   "g": "A1"
+  },
+  {
+   "topic": "Defence ministry line",
+   "text": "Citizens, residents and visitors are asked to stay calm, follow the instructions of the security authorities, avoid rumours and rely only on statements from official sources.",
+   "src": "Qatar Ministry of Defence via QNA, 3 Mar 2026",
+   "url": "https://qna.org.qa/en/news/news-details?date=4%2F03%2F2026&id=ministry-of-defense-air-defense-systems-intercepted-ballistic-missile-while-another-missile-struck-al-udeid-base-without-causing-any-casualties",
+   "g": "A1"
+  },
+  {
+   "topic": "US citizens",
+   "text": "US Embassy alert of 24 Nov: stay vigilant; enrol in STEP; keep your phone charged and loaded with emergency numbers; monitor local media; follow local authorities; avoid demonstrations and large gatherings; expect possible flight cancellations and airspace closures, and make contingency plans. US citizens in an emergency: +974 4496-6700 (+974 4496 6000 outside office hours). Current State Department level for Qatar: 3, Reconsider Travel.",
+   "src": "US Embassy Doha, 24 Nov 2026",
+   "url": "https://qa.usembassy.gov/category/alert/",
+   "g": "A1"
+  },
+  {
+   "topic": "Flights",
+   "text": "Check departure status with your airline or on Hamad International Airport's flight search before leaving for the airport; flights run through approved corridors.",
+   "src": "US Embassy Doha alert 24 Nov; Government Communications Office",
+   "url": "https://www.gco.gov.qa/en/a-nation-prepared/travel/",
+   "g": "A1"
+  },
+  {
+   "topic": "Reserves (official position)",
+   "text": "The Interior Minister said on 14 Mar that strategic food reserves cover 18 months and water about 4 months, and that neither had been drawn on.",
+   "src": "QNA via Khaleej Times, 14 Mar 2026",
+   "url": "https://www.khaleejtimes.com/world/gulf/qatar-water-reserves-sufficient-4-months-food-18-months",
+   "g": "A2"
+  }
+ ],
+ "guidance_note": "This list quotes only Qatar Ministry of Interior, Ministry of Defence and US Embassy statements. It is not official advice; follow the live alerts on your phone and the Ministry's channels.",
+ "sources": []
 }

@@ -216,6 +216,20 @@
    "rel": "Bases host",
    "tone": "ally",
    "src": "—"
+  },
+  {
+   "source": "IRAN",
+   "target": "QATAR",
+   "rel": "Missile/drone strikes on Al Udeid and Ras Laffan (Mar–Apr); last confirmed attacks 12 and 17 Jul; none found since",
+   "tone": "hostile",
+   "src": "QNA; Qatar MoD; Reuters"
+  },
+  {
+   "source": "QATAR",
+   "target": "PAKISTAN",
+   "rel": "Parallel mediators; Qatari delegation in Tehran 2 Nov",
+   "tone": "mediate",
+   "src": "QNA 3 Nov"
   }
  ]
 }

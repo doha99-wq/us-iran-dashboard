@@ -235,5 +235,147 @@
   ],
   "sev": "low",
   "cat": "osint"
+ },
+ {
+  "id": "SIG-Q01",
+  "time": "4 Dec 15:51",
+  "type": "Flight board",
+  "signal": "Doha (DOH): 1 of 120 upcoming departures delayed 15+ min; 313 scheduled departures a day over 27 Nov–3 Dec",
+  "grade": "C2",
+  "status": "Normal",
+  "tone": "good",
+  "url": "https://airportsboard.live/en/airport/DOH",
+  "pub": "2026-12-04T15:51:00+03:00",
+  "event": "4 Dec 15:51",
+  "refs": [
+   "hia",
+   "QATAR"
+  ],
+  "sev": "low",
+  "cat": "qatar"
+ },
+ {
+  "id": "SIG-Q02",
+  "time": "1 Dec 18:00",
+  "type": "Aviation roundup",
+  "signal": "Doha open with minor disruption, airspace still limited to published routes; Finnair suspended Doha until 27 Mar 2027",
+  "grade": "C3",
+  "status": "Current",
+  "tone": "warn",
+  "url": "https://www.ibtimes.com.au/middle-east-airport-status-dubai-riyadh-tehran-1879645",
+  "pub": "2026-12-01T11:28:00+03:00",
+  "event": "1 Dec",
+  "refs": [
+   "doha",
+   "hia"
+  ],
+  "sev": "med",
+  "cat": "qatar"
+ },
+ {
+  "id": "SIG-Q03",
+  "time": "1 Dec 09:54",
+  "type": "Market report",
+  "signal": "QE index +2.26% to 10,250.76 on 30 Nov; market cap QR627.4bn",
+  "grade": "B2",
+  "status": "Confirmed",
+  "tone": "good",
+  "url": "https://thepeninsulaqatar.com/article/01/12/2026/strong-gains-lift-qse-by-226-points-market-capitalisation-tops-qr627bn",
+  "pub": "2026-12-01T09:54:00+03:00",
+  "event": "30 Nov close",
+  "refs": [
+   "QATAR"
+  ],
+  "sev": "low",
+  "cat": "qatar"
+ },
+ {
+  "id": "SIG-Q04",
+  "time": "1 Dec",
+  "type": "Diplomatic",
+  "signal": "Qatar's Al Ansari: Doha in regular contact with all parties to restart US–Iran talks",
+  "grade": "B3",
+  "status": "Reported",
+  "tone": "warn",
+  "url": "https://www.iranintl.com/en/202612017877",
+  "pub": "2026-12-01T20:00:00+03:00",
+  "event": "1 Dec",
+  "refs": [
+   "QATAR",
+   "IRAN",
+   "US"
+  ],
+  "sev": "low",
+  "cat": "qatar"
+ },
+ {
+  "id": "SIG-Q05",
+  "time": "27 Nov",
+  "type": "Energy data",
+  "signal": "Qatar LNG exports at highest since the war began: 41 loadings in Nov, about 3.3 Mt vs 6.5 Mt pre-war; only about 15% with AIS on",
+  "grade": "B2",
+  "status": "Confirmed",
+  "tone": "warn",
+  "url": "https://www.thenationalnews.com/business/energy/2026/11/27/qatar-lng-exports-hit-highest-level-since-war-began-despite-disruption-in-strait-of-hormuz/",
+  "pub": "2026-11-27T13:40:00+03:00",
+  "event": "Nov to date",
+  "refs": [
+   "raslaffan",
+   "hormuz"
+  ],
+  "sev": "med",
+  "cat": "qatar"
+ },
+ {
+  "id": "SIG-Q06",
+  "time": "18 Nov",
+  "type": "IMF",
+  "signal": "IMF: Qatar GDP −14.5% in 2026; buffers sizable; rebound from 2027. Q3 flash −11.8% y/y (Q2 −15.7%)",
+  "grade": "B2",
+  "status": "Confirmed",
+  "tone": "warn",
+  "url": "https://www.arabnews.com/business/imf-raises-qatars-2026-gdp-forecast-sees-145-contraction-3012672",
+  "pub": "2026-11-18T12:25:00+03:00",
+  "event": "3–12 Nov IMF visit",
+  "refs": [
+   "QATAR"
+  ],
+  "sev": "med",
+  "cat": "qatar"
+ },
+ {
+  "id": "SIG-Q07",
+  "time": "4 Dec",
+  "type": "Stale-news trap",
+  "signal": "A social-media post dated 29 Nov claims Qatar's MoD intercepted 17 ballistic missiles and 6 drones; it is the 9 Mar 2026 event (The Peninsula, 9 Mar)",
+  "grade": "—",
+  "status": "Not current",
+  "tone": "bad",
+  "url": "https://thepeninsulaqatar.com/article/09/03/2026/qatar-intercepts-17-ballistic-missiles-6-drones",
+  "pub": "2026-12-04T11:00:00+03:00",
+  "event": "9 Mar 2026 (stale)",
+  "refs": [
+   "QATAR",
+   "udeid"
+  ],
+  "sev": "low",
+  "cat": "osint"
+ },
+ {
+  "id": "SIG-Q08",
+  "time": "25 Nov",
+  "type": "Official statistics",
+  "signal": "Qatar food prices +14.34% y/y in October, the largest CPI group rise; overall CPI +3.33% (National Planning Council)",
+  "grade": "A1",
+  "status": "Confirmed",
+  "tone": "warn",
+  "url": "https://qna.org.qa/en/news/news-details?date=25%2F11%2F2026&id=npc-qatar-records-slight-decline-in-consumer-prices-in-october-2026",
+  "pub": "2026-11-25T17:05:00+03:00",
+  "event": "Oct 2026 data",
+  "refs": [
+   "QATAR"
+  ],
+  "sev": "med",
+  "cat": "qatar"
  }
 ]

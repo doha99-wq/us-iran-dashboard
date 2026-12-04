@@ -1,10 +1,11 @@
 {
- "note": "Coordinates are public, approximate site locations (±a few km). 'approx' marks areas, not points.",
+ "note": "Coordinates are public, approximate site locations (±a few km). 'approx' marks areas, not points (r = drawn radius in km). 'qa' marks sites inside Qatar; the QATAR layer holds Qatar's civil and economic sites.",
  "layers": {
   "military": "#4fd1c5",
   "energy": "#f0a83a",
   "maritime": "#5aa9e6",
-  "nuclear": "#e05252"
+  "nuclear": "#e05252",
+  "qatar": "#E0709A"
  },
  "items": [
   {
@@ -119,34 +120,36 @@
    "layer": "military",
    "lat": 25.117,
    "lng": 51.315,
-   "status": "No current fire reported",
-   "summary": "Largest US base in the region. Hit by an Iranian ballistic missile on 3 Mar 2026 (QNA). No reported Iranian fire on Qatar this period.",
+   "status": "Struck 3 Mar 2026; last Qatar attack 17 Jul",
+   "summary": "Largest US base in the region. 23 Jun 2025: Iran fired 19 missiles at it, no casualties (Qatar's spokesman). 3 Mar 2026: two ballistic missiles, one intercepted and one struck the base, no casualties (QNA). Qatar's MoD counted 101 ballistic missiles, 3 cruise missiles and 39 drones at Qatar by 3 Mar. Air & Space Forces Magazine (5 Jun) says Iranian missiles also severely damaged the empty US air operations center there early in the war. Last confirmed attacks on Qatar: 12 and 17 Jul; none found since. US Embassy alert 24 Nov warns of Iranian and Houthi threat.",
    "grade": "A1",
-   "source": "QNA, 3 Mar",
+   "source": "QNA (Qatar MoD), 3 Mar 2026",
    "url": "https://qna.org.qa/en/news/news-details?date=4%2F03%2F2026&id=ministry-of-defense-air-defense-systems-intercepted-ballistic-missile-while-another-missile-struck-al-udeid-base-without-causing-any-casualties",
    "approx": false,
-   "date": "2026-11-24",
+   "date": "2026-12-04",
    "actors": [
     "US",
     "QATAR"
-   ]
+   ],
+   "qa": true
   },
   {
    "id": "doha",
    "name": "Doha",
-   "layer": "military",
+   "layer": "qatar",
    "lat": 25.285,
    "lng": 51.531,
-   "status": "Airspace OPEN",
-   "summary": "Qatar airspace open as of 1 Dec; US Level 3 advisory; Embassy alert 24 Nov. Qatar relaying US–Iran communications.",
+   "status": "Airspace OPEN on published routes",
+   "summary": "Airspace open but limited to published routes and entry/exit points (1 Dec). Hamad's board showed about 313 departures a day (27 Nov–3 Dec). US State Dept Level 3; Embassy alert 24 Nov. Qatar facilitates US–Iran proposals; delegation was in Tehran on 2 Nov.",
    "grade": "B2",
-   "source": "Solace Global, 1 Dec",
-   "url": "https://www.solaceglobal.com/news/category/key-points/risk-advisory/",
+   "source": "IBTimes AU 1 Dec; QNA 3 Nov; US Embassy 24 Nov",
+   "url": "https://www.ibtimes.com.au/middle-east-airport-status-dubai-riyadh-tehran-1879645",
    "approx": false,
-   "date": "2026-12-01",
+   "date": "2026-12-04",
    "actors": [
     "QATAR"
-   ]
+   ],
+   "qa": true
   },
   {
    "id": "raslaffan",
@@ -154,16 +157,17 @@
    "layer": "energy",
    "lat": 25.92,
    "lng": 51.55,
-   "status": "Force majeure since 4 Mar",
-   "summary": "~1.44 LNG cargoes/day in Nov, half pre-war; trains 4 & 6 out 3–5 years after the 18 Mar strike.",
+   "status": "Force majeure since 4 Mar; loadings about half pre-war",
+   "summary": "Loadings 1.44 a day in Nov vs 2.85 pre-war; heat at 9 of 14 trains (Kpler, 25 Nov). Trains 4 and 6 (12.8 mtpa, 17%) out about 3 years after Iranian strikes on 18–19 Mar. Drones also targeted a Ras Laffan power plant on 2 Mar (MoD). About 93% of Qatar's LNG must transit Hormuz (IEA).",
    "grade": "B2",
-   "source": "bne IntelliNews / Kpler, 27 Nov",
+   "source": "bne IntelliNews / Kpler, 27 Nov; IEA; Qatar MoD 2 Mar",
    "url": "https://finance.yahoo.com/energy/articles/qatars-lng-loadings-recover-half-140631324.html",
    "approx": false,
    "date": "2026-11-27",
    "actors": [
     "QATAR"
-   ]
+   ],
+   "qa": true
   },
   {
    "id": "nsa",
@@ -399,6 +403,82 @@
     "IRAN",
     "IRAQMIL"
    ]
+  },
+  {
+   "id": "hia",
+   "name": "Hamad International Airport (DOH)",
+   "layer": "qatar",
+   "lat": 25.2731,
+   "lng": 51.6081,
+   "status": "OPEN · published routes",
+   "summary": "About 313 scheduled departures a day (27 Nov–3 Dec); on 4 Dec 15:51 one of 120 upcoming departures was delayed 15+ min. Qatar closed national airspace 28 Feb; limited flights from 9–11 Mar; phased resumption from 13 Mar; foreign airlines from 20 Apr (GCO). EASA CZIB-2026-07R4 to 31 Jan 2027: caution over Qatar's land, avoid Gulf waters.",
+   "grade": "B2",
+   "source": "Airportsboard 4 Dec; Government Communications Office; EASA via FlightDetour",
+   "url": "https://www.gco.gov.qa/en/a-nation-prepared/travel/",
+   "approx": false,
+   "date": "2026-12-04",
+   "actors": [
+    "QATAR"
+   ],
+   "qa": true
+  },
+  {
+   "id": "mesaieed",
+   "name": "Mesaieed Industrial City, power and water",
+   "layer": "qatar",
+   "lat": 24.99,
+   "lng": 51.55,
+   "status": "Targeted 2 Mar; no later attack found",
+   "summary": "On 2 Mar Iranian drones targeted a water tank at the Mesaieed Power Plant; no casualties (Qatar MoD). Industrial hub south of Doha with power, petrochemicals and a port. Position approximate.",
+   "grade": "A2",
+   "source": "Gulf Times / Qatar MoD, 2 Mar 2026",
+   "url": "https://www.gulf-times.com/article/721668/qatar/defence-ministry-says-two-iranian-drones-target-state-facilities-no-human-casualties",
+   "approx": true,
+   "date": "2026-03-02",
+   "actors": [
+    "QATAR"
+   ],
+   "qa": true,
+   "r": 6
+  },
+  {
+   "id": "hamadport",
+   "name": "Hamad Port and Umm Al Houl power and desalination",
+   "layer": "qatar",
+   "lat": 25.0,
+   "lng": 51.6,
+   "status": "No attack found",
+   "summary": "Qatar's main container port (most food arrives by sea) beside the Umm Al Houl power and desalination plant (198 MIGD, Nebras). Desalination gives 99% of Qatar's drinking water (CSIS); strategic water reserve about 4 months (Interior Minister, 14 Mar). Position approximate.",
+   "grade": "B2",
+   "source": "CSIS 19 Mar; Nebras Energy; Khaleej Times 14 Mar",
+   "url": "https://www.csis.org/analysis/could-iran-disrupt-gulf-countries-desalinated-water-supplies",
+   "approx": true,
+   "date": "2026-12-04",
+   "actors": [
+    "QATAR"
+   ],
+   "qa": true,
+   "r": 6
+  },
+  {
+   "id": "northfield",
+   "name": "North Field / North Dome gas field (offshore)",
+   "layer": "energy",
+   "lat": 26.1,
+   "lng": 51.9,
+   "status": "Shared with Iran's South Pars",
+   "summary": "World's largest non-associated gas field, one reservoir with Iran's South Pars. Israel struck South Pars/Asaluyeh on 18 Mar and Iran hit Ras Laffan within a day. A strike on Iranian gas assets is the clearest precursor to renewed fire on Ras Laffan. Area approximate.",
+   "grade": "B2",
+   "source": "CNN explainer, 19 Mar 2026; Reuters 19 Mar",
+   "url": "https://www.cnn.com/2026/03/19/middleeast/iran-qatar-south-pars-gas-field-explainer-intl",
+   "approx": true,
+   "date": "2026-03-19",
+   "actors": [
+    "QATAR",
+    "IRAN"
+   ],
+   "qa": true,
+   "r": 45
   }
  ]
 }
