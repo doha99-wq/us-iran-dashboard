@@ -3,7 +3,7 @@
    - data/*.json: stale-while-revalidate (instant launch, offline-safe); a request with header x-fresh:1 is network-first. Saved copies carry x-sw-fetched (ms) so the UI can show "as of".
    - CDN libraries/fonts: cache-first. Map tiles: cache-first, capped.
    - Live APIs (Polymarket, GDELT): never touched by the SW, so a cached price can't be shown as LIVE. */
-const V = "fusion-v4";
+const V = "fusion-v5";
 const TILES = "fusion-tiles-v1";
 const SHELL = ["index.html", "assets/app.js", "assets/styles.css", "manifest.json",
   ...["meta","scenarios","ensemble","indicators","signals","markets","oil","timeline","qatar","posture","changers","grading","sources","news_snapshot","geo","graph"].map(f => `data/${f}.json`)];
@@ -15,7 +15,7 @@ self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(V);
     await Promise.allSettled([
-      ...SHELL.map(u => fetch(new Request(u, { cache: "reload" })).then(async r => { if (!r.ok) return; if (u.startsWith("data/")) return putData(u, r); if (u === "index.html" && !/FUSION\/\/IRAN/.test(await r.clone().text())) return; return c.put(u, r); })),
+      ...SHELL.map(u => fetch(new Request(u, { cache: "reload" })).then(async r => { if (!r.ok) return; if (u.startsWith("data/")) return putData(u, r); if (u === "index.html" && !/FUSION/.test(await r.clone().text())) return; return c.put(u, r); })),
       ...CDN.map(u => fetch(new Request(u, { mode: "no-cors" })).then(r => c.put(u, r)))
     ]);
     self.skipWaiting();
@@ -41,7 +41,7 @@ async function networkFirst(req) {
     if (res && res.ok) {
       // never save a host interstitial / error page as the app shell
       let good = true;
-      if (req.mode === "navigate" || (res.headers.get("content-type") || "").includes("text/html")) good = /FUSION\/\/IRAN/.test(await res.clone().text());
+      if (req.mode === "navigate" || (res.headers.get("content-type") || "").includes("text/html")) good = /FUSION/.test(await res.clone().text());
       if (good) { const c = await caches.open(V); c.put(new URL(req.url).pathname.endsWith("/") ? "index.html" : req, res.clone()).catch(() => {}); }
     }
     return res;

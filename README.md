@@ -45,11 +45,11 @@ If the public URL is not live yet, enable it in the repo: **Settings → Pages �
 
 ## iPhone app (PWA)
 
-Open the link in **Safari**, tap **Share → Add to Home Screen**. It launches full-screen as "Fusion" (standalone, black-translucent status bar, safe-area aware, 100dvh, no rubber-banding).
+Open the link in **Safari**, tap **Share → Add to Home Screen**. It launches full-screen as "Qatar Fusion" (standalone, black-translucent status bar, safe-area aware, 100dvh, no rubber-banding).
 
 **Phone layout (≤ 900 px)** — all in `assets/app.js` (section "MOBILE", `MOBILE_NAV`, `MORE_ITEMS`, sheet constants) and the single `@media (max-width:900px)` block of `assets/styles.css`:
 - Tabs: **MAP · FEED · BOARD · MKTS · MORE**. BOARD = Overview / Ensemble / Indicators / Qatar. MKTS = scenario odds + Polymarket + energy. MORE = actor graph, news, feed health, sources, about, install help, clock (AST/UTC), refresh, reset.
-- Top bar: UNCLASSIFIED // OSINT // DEMO strip, FUSION//IRAN, ELEVATED 62 + CONF chip, staleness dot + clock (tap = AST/UTC), full-screen search.
+- Top bar: UNCLASSIFIED // OSINT // DEMO strip, FUSION//QATAR, QATAR exposure chip + REG regional index chip, staleness dot + clock (tap = AST/UTC), full-screen search.
 - MAP first: full-bleed map, layer chips, peek sheet (BRIEF: top-2 scenario odds, feed dots, refresh + 3 newest intel), collapsible timeline strip with 24h / 7d / 30d / All presets (brush filters map + feed).
 - Inspector = bottom sheet with peek / half / ~92 % detents (drag the handle, or Expand / Close), tabs Properties / Relationships / Sources, actions Show on map / Show in graph / Related reports, in-app Back + breadcrumb object stack. Tap empty map or swipe down to clear.
 - Selection mirrored to `?sel=type:id` (+ `&v=tab`) and localStorage. Map flies to the selection, padded above the sheet.
@@ -59,3 +59,16 @@ Open the link in **Safari**, tap **Share → Add to Home Screen**. It launches f
 **Offline / PWA plumbing** — `manifest.json` + `apple-touch-icon` (icons embedded as data URIs, so the repo stays text-only). `sw.js` (relative scope): versioned shell cache, `data/*.json` stale-while-revalidate (saved with a fetched-at stamp), CDN libraries cached, viewed map tiles cached (capped, no bulk precache). Live APIs (Polymarket, GDELT) are never cached, so offline they fall back to the labelled snapshot.
 
 Note: a commit-pinned CDN link freezes the installed app to that commit; add it again from a newer link to update.
+
+## Qatar focus
+
+The app is framed around Qatar: the headline number is the **Qatar exposure index** (0–100) next to the regional escalation index, the map opens on Qatar (toggle "VIEW QATAR / REGION"), the BRIEF line leads with Qatar, and the **Qatar** tab (first tab on BOARD) holds the scenario impacts, ensemble, sector assessments, tripwires and resident guidance.
+
+Everything Qatar-specific is in one file, **`data/qatar.json`**:
+
+- `exposure.ensemble.views` – each model's exposure index and P(material Doha impact | scenario) for 30 and 90 days, and `weights` (35/30/25/10). Set a view to `null` to drop it; weights re-normalise.
+- `scenarios[].impact30/impact90` – 0–100 impact scores per scenario, plus the `means` text.
+- `tripwires[]` – Red/Amber/Green states (Red 100, Amber 50, Green 0). Index = ½ × tripwire score + ½ × probability-weighted scenario impact for this dashboard's own view; the headline is the ensemble of all views. `exposure.override` forces a number.
+- `sectors[]`, `guidance[]` – sourced text with admiralty grades. Guidance quotes only Qatar MoI/MoD and US Embassy statements.
+
+Scenario probabilities still come from `data/scenarios.json`. Qatar sites live in `data/geo.json` (`qa:true`, layer `qatar`).
