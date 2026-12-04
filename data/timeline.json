@@ -1,20 +1,220 @@
 [
- {"date": "4 Oct", "event": "Ghalibaf: Hormuz shut until 7 conditions met; Pentagon says all bombers left RAF Fairford", "source": "The War Record"},
- {"date": "7 Oct", "event": "Tanker Acers hit by projectiles 51 nm north of Qatar, casualties", "source": "UKMTO via The War Record"},
- {"date": "16 Oct", "event": "Record 12 ship attacks in one week; CENTCOM says $25bn of Iranian crude blocked", "source": "BBC; The War Record"},
- {"date": "22 Oct", "event": "IRGC claims 7 tankers hit; Brent above $112", "source": "AP; Guardian"},
- {"date": "28 Oct", "event": "US tells Gulf allies to prepare for strikes after midterms; Israeli election hung", "source": "WSJ/AP"},
- {"date": "30–31 Oct", "event": "Brent $117.64; Khamenei orders 'geographically unrestricted' response; >30 ship attacks in October", "source": "Yahoo; The War Record"},
- {"date": "2 Nov", "event": "Qatar-mediated talks; Brent −7.6% to $104.77", "source": "CNBC; Anadolu"},
- {"date": "7–9 Nov", "event": "Iran drops 2,000 km missile cap; Trump calls the war 'effectively over'", "source": "ISW; Solace"},
- {"date": "12 Nov", "event": "Trump: US no longer needs an agreement", "source": "Solace"},
- {"date": "13 Nov", "event": "IAEA report: HEU and Isfahan plant unaccounted for; Iran resumes attacks on Bahrain", "source": "CBC; Solace"},
- {"date": "15–18 Nov", "event": "Third carrier arrives briefly; US strikes Qeshm; Iran hits Ali Al Salem; blockade widened to ship-to-ship transfers", "source": "AP; Reuters; INSS"},
- {"date": "21 Nov", "event": "Iranian missile/drone attack hits Bahrain industrial site, 2 injured", "source": "Reuters"},
- {"date": "26 Nov", "event": "Trump names Pickaxe Mountain; US disables cargo ship Pacific Archer; 2 Italians killed in Kuwait", "source": "Iran International; INSS; Solace"},
- {"date": "29 Nov", "event": "CENTCOM destroys IRGC mine-laying drone boat", "source": "CENTCOM"},
- {"date": "30 Nov", "event": "Trump: Israel should not strike before a new government", "source": "Axios"},
- {"date": "1–2 Dec", "event": "Trump 'not looking for an agreement'; Ghalibaf threatens Gulf exports; LNG tanker Glasgow hit; NYT reports heavier fighting (disputed)", "source": "Al Jazeera; JMIC; TIME"},
- {"date": "3 Dec", "event": "JMIC: 20 tankers hit since 1 Nov; White House–Congress talks on Iran limits; Brent −2.5%", "source": "JMIC; CNN; CNBC"},
- {"date": "4 Dec", "event": "Rezaei: Hormuz closed until 7 conditions met; IRGC claims 3 mine strikes; Pakistan PM in Tehran", "source": "Iran International; Arab News"}
+ {
+  "date": "4 Oct",
+  "event": "Ghalibaf: Hormuz shut until 7 conditions met; Pentagon says all bombers left RAF Fairford",
+  "source": "The War Record",
+  "id": "EVT-001",
+  "iso": "2026-10-04",
+  "refs": [
+   "hormuz",
+   "IRAN"
+  ],
+  "cat": "maritime"
+ },
+ {
+  "date": "7 Oct",
+  "event": "Tanker Acers hit by projectiles 51 nm north of Qatar, casualties",
+  "source": "UKMTO via The War Record",
+  "id": "EVT-002",
+  "iso": "2026-10-07",
+  "refs": [
+   "acers"
+  ],
+  "cat": "maritime"
+ },
+ {
+  "date": "16 Oct",
+  "event": "Record 12 ship attacks in one week; CENTCOM says $25bn of Iranian crude blocked",
+  "source": "BBC; The War Record",
+  "id": "EVT-003",
+  "iso": "2026-10-16",
+  "refs": [
+   "hormuz",
+   "CENTCOM"
+  ],
+  "cat": "maritime"
+ },
+ {
+  "date": "22 Oct",
+  "event": "IRGC claims 7 tankers hit; Brent above $112",
+  "source": "AP; Guardian",
+  "id": "EVT-004",
+  "iso": "2026-10-22",
+  "refs": [
+   "hormuz",
+   "IRGC"
+  ],
+  "cat": "maritime"
+ },
+ {
+  "date": "28 Oct",
+  "event": "US tells Gulf allies to prepare for strikes after midterms; Israeli election hung",
+  "source": "WSJ/AP",
+  "id": "EVT-005",
+  "iso": "2026-10-28",
+  "refs": [
+   "US",
+   "ISRAEL"
+  ],
+  "cat": "diplomatic"
+ },
+ {
+  "date": "30–31 Oct",
+  "event": "Brent $117.64; Khamenei orders 'geographically unrestricted' response; >30 ship attacks in October",
+  "source": "Yahoo; The War Record",
+  "id": "EVT-006",
+  "iso": "2026-10-30",
+  "refs": [
+   "IRAN",
+   "hormuz"
+  ],
+  "cat": "energy"
+ },
+ {
+  "date": "2 Nov",
+  "event": "Qatar-mediated talks; Brent −7.6% to $104.77",
+  "source": "CNBC; Anadolu",
+  "id": "EVT-007",
+  "iso": "2026-11-02",
+  "refs": [
+   "QATAR",
+   "doha"
+  ],
+  "cat": "diplomatic"
+ },
+ {
+  "date": "7–9 Nov",
+  "event": "Iran drops 2,000 km missile cap; Trump calls the war 'effectively over'",
+  "source": "ISW; Solace",
+  "id": "EVT-008",
+  "iso": "2026-11-08",
+  "refs": [
+   "IRAN",
+   "US"
+  ],
+  "cat": "military"
+ },
+ {
+  "date": "12 Nov",
+  "event": "Trump: US no longer needs an agreement",
+  "source": "Solace",
+  "id": "EVT-009",
+  "iso": "2026-11-12",
+  "refs": [
+   "US"
+  ],
+  "cat": "diplomatic"
+ },
+ {
+  "date": "13 Nov",
+  "event": "IAEA report: HEU and Isfahan plant unaccounted for; Iran resumes attacks on Bahrain",
+  "source": "CBC; Solace",
+  "id": "EVT-010",
+  "iso": "2026-11-13",
+  "refs": [
+   "IAEA",
+   "isfahan",
+   "nsa"
+  ],
+  "cat": "nuclear"
+ },
+ {
+  "date": "15–18 Nov",
+  "event": "Third carrier arrives briefly; US strikes Qeshm; Iran hits Ali Al Salem; blockade widened to ship-to-ship transfers",
+  "source": "AP; Reuters; INSS",
+  "id": "EVT-011",
+  "iso": "2026-11-17",
+  "refs": [
+   "qeshm",
+   "alisalem",
+   "carriers"
+  ],
+  "cat": "military"
+ },
+ {
+  "date": "21 Nov",
+  "event": "Iranian missile/drone attack hits Bahrain industrial site, 2 injured",
+  "source": "Reuters",
+  "id": "EVT-012",
+  "iso": "2026-11-21",
+  "refs": [
+   "nsa",
+   "BAHRAIN"
+  ],
+  "cat": "military"
+ },
+ {
+  "date": "26 Nov",
+  "event": "Trump names Pickaxe Mountain; US disables cargo ship Pacific Archer; 2 Italians killed in Kuwait",
+  "source": "Iran International; INSS; Solace",
+  "id": "EVT-013",
+  "iso": "2026-11-26",
+  "refs": [
+   "pickaxe",
+   "alisalem"
+  ],
+  "cat": "military"
+ },
+ {
+  "date": "29 Nov",
+  "event": "CENTCOM destroys IRGC mine-laying drone boat",
+  "source": "CENTCOM",
+  "id": "EVT-014",
+  "iso": "2026-11-29",
+  "refs": [
+   "qeshm",
+   "CENTCOM"
+  ],
+  "cat": "military"
+ },
+ {
+  "date": "30 Nov",
+  "event": "Trump: Israel should not strike before a new government",
+  "source": "Axios",
+  "id": "EVT-015",
+  "iso": "2026-11-30",
+  "refs": [
+   "US",
+   "ISRAEL"
+  ],
+  "cat": "diplomatic"
+ },
+ {
+  "date": "1–2 Dec",
+  "event": "Trump 'not looking for an agreement'; Ghalibaf threatens Gulf exports; LNG tanker Glasgow hit; NYT reports heavier fighting (disputed)",
+  "source": "Al Jazeera; JMIC; TIME",
+  "id": "EVT-016",
+  "iso": "2026-12-01",
+  "refs": [
+   "glasgow",
+   "IRAN",
+   "US"
+  ],
+  "cat": "maritime"
+ },
+ {
+  "date": "3 Dec",
+  "event": "JMIC: 20 tankers hit since 1 Nov; White House–Congress talks on Iran limits; Brent −2.5%",
+  "source": "JMIC; CNN; CNBC",
+  "id": "EVT-017",
+  "iso": "2026-12-03",
+  "refs": [
+   "hormuz",
+   "CONGRESS"
+  ],
+  "cat": "diplomatic"
+ },
+ {
+  "date": "4 Dec",
+  "event": "Rezaei: Hormuz closed until 7 conditions met; IRGC claims 3 mine strikes; Pakistan PM in Tehran",
+  "source": "Iran International; Arab News",
+  "id": "EVT-018",
+  "iso": "2026-12-04",
+  "refs": [
+   "hormuz",
+   "musandam",
+   "PAKISTAN"
+  ],
+  "cat": "maritime"
+ }
 ]

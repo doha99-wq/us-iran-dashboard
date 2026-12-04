@@ -6,7 +6,16 @@
   "grade": "E3",
   "status": "Unconfirmed",
   "tone": "warn",
-  "url": "https://www.iranintl.com/en/liveblog/202612032147"
+  "url": "https://www.iranintl.com/en/liveblog/202612032147",
+  "id": "SIG-001",
+  "pub": "2026-12-04T12:00:00+03:00",
+  "event": "overnight 3–4 Dec",
+  "refs": [
+   "musandam",
+   "IRGC"
+  ],
+  "sev": "high",
+  "cat": "maritime"
  },
  {
   "time": "4 Dec 11:15",
@@ -15,7 +24,16 @@
   "grade": "B2",
   "status": "Confirmed statement",
   "tone": "good",
-  "url": "https://www.iranintl.com/en/liveblog/202612032147"
+  "url": "https://www.iranintl.com/en/liveblog/202612032147",
+  "id": "SIG-002",
+  "pub": "2026-12-04T11:15:00+03:00",
+  "event": "2026-12-04T11:15",
+  "refs": [
+   "hormuz",
+   "IRAN"
+  ],
+  "sev": "elevated",
+  "cat": "diplomatic"
  },
  {
   "time": "4 Dec 12:14",
@@ -24,7 +42,16 @@
   "grade": "B2",
   "status": "Price",
   "tone": "good",
-  "url": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130"
+  "url": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130",
+  "id": "SIG-003",
+  "pub": "2026-12-04T12:14:00+03:00",
+  "event": "2026-12-04T12:14",
+  "refs": [
+   "US",
+   "IRAN"
+  ],
+  "sev": "elevated",
+  "cat": "market"
  },
  {
   "time": "3 Dec 06:00",
@@ -33,7 +60,16 @@
   "grade": "B3",
   "status": "Interpretation",
   "tone": "warn",
-  "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108"
+  "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+  "id": "SIG-004",
+  "pub": "2026-12-03T06:00:00+03:00",
+  "event": "2–3 Dec",
+  "refs": [
+   "US",
+   "IRAN"
+  ],
+  "sev": "elevated",
+  "cat": "market"
  },
  {
   "time": "4 Dec 12:15",
@@ -42,7 +78,15 @@
   "grade": "A1",
   "status": "Confirmed",
   "tone": "good",
-  "url": "https://finance.yahoo.com/quote/BZ=F"
+  "url": "https://finance.yahoo.com/quote/BZ=F",
+  "id": "SIG-005",
+  "pub": "2026-12-04T12:15:00+03:00",
+  "event": "2026-12-04T12:15",
+  "refs": [
+   "hormuz"
+  ],
+  "sev": "guarded",
+  "cat": "energy"
  },
  {
   "time": "3 Dec 16:00",
@@ -51,7 +95,16 @@
   "grade": "A1",
   "status": "Confirmed",
   "tone": "good",
-  "url": "https://www.ukmto.org/-/media/ukmto/products/update-119-jmic-advisory-note--03-dec-1.pdf"
+  "url": "https://www.ukmto.org/-/media/ukmto/products/update-119-jmic-advisory-note--03-dec-1.pdf",
+  "id": "SIG-006",
+  "pub": "2026-12-03T16:00:00+03:00",
+  "event": "1 Nov–3 Dec",
+  "refs": [
+   "hormuz",
+   "glasgow"
+  ],
+  "sev": "critical",
+  "cat": "maritime"
  },
  {
   "time": "2 Dec",
@@ -60,7 +113,16 @@
   "grade": "A1",
   "status": "Confirmed",
   "tone": "good",
-  "url": "https://www.ukmto.org/-/media/ukmto/products/20261202-ukmto%5Fwarning%5F229-26.pdf"
+  "url": "https://www.ukmto.org/-/media/ukmto/products/20261202-ukmto%5Fwarning%5F229-26.pdf",
+  "id": "SIG-007",
+  "pub": "2026-12-02T12:00:00+03:00",
+  "event": "2026-12-02",
+  "refs": [
+   "glasgow",
+   "IRGC"
+  ],
+  "sev": "high",
+  "cat": "maritime"
  },
  {
   "time": "1 Dec",
@@ -69,7 +131,16 @@
   "grade": "B2",
   "status": "Snapshot",
   "tone": "good",
-  "url": "https://www.solaceglobal.com/news/category/key-points/risk-advisory/"
+  "url": "https://www.solaceglobal.com/news/category/key-points/risk-advisory/",
+  "id": "SIG-008",
+  "pub": "2026-12-01T12:00:00+03:00",
+  "event": "2026-12-01",
+  "refs": [
+   "doha",
+   "QATAR"
+  ],
+  "sev": "low",
+  "cat": "airspace"
  },
  {
   "time": "25 Nov",
@@ -78,7 +149,18 @@
   "grade": "A1",
   "status": "Confirmed",
   "tone": "good",
-  "url": "https://qa.usembassy.gov/category/alert/"
+  "url": "https://qa.usembassy.gov/category/alert/",
+  "id": "SIG-009",
+  "pub": "2026-11-25T09:00:00+03:00",
+  "event": "2026-11-24",
+  "refs": [
+   "doha",
+   "udeid",
+   "QATAR",
+   "US"
+  ],
+  "sev": "elevated",
+  "cat": "official"
  },
  {
   "time": "30 Nov",
@@ -87,7 +169,17 @@
   "grade": "B2",
   "status": "Partly OSINT",
   "tone": "warn",
-  "url": "https://www.inss.org.il/publication/us-forces-november-22-28/"
+  "url": "https://www.inss.org.il/publication/us-forces-november-22-28/",
+  "id": "SIG-010",
+  "pub": "2026-11-30T12:00:00+03:00",
+  "event": "22–28 Nov",
+  "refs": [
+   "carriers",
+   "US",
+   "CENTCOM"
+  ],
+  "sev": "guarded",
+  "cat": "military"
  },
  {
   "time": "3 Dec 23:45",
@@ -96,7 +188,17 @@
   "grade": "E4",
   "status": "Unconfirmed",
   "tone": "warn",
-  "url": "https://x.com/AlexiaNoel94927/status/2128590331289415909"
+  "url": "https://x.com/AlexiaNoel94927/status/2128590331289415909",
+  "id": "SIG-011",
+  "pub": "2026-12-03T23:45:00+03:00",
+  "event": "3 Dec (claimed)",
+  "refs": [
+   "hormuz",
+   "IRGC",
+   "US"
+  ],
+  "sev": "elevated",
+  "cat": "osint"
  },
  {
   "time": "4 Dec 11:49",
@@ -105,7 +207,16 @@
   "grade": "C3",
   "status": "Single source",
   "tone": "warn",
-  "url": "https://x.com/ME_Observer_/status/2128773627625545792"
+  "url": "https://x.com/ME_Observer_/status/2128773627625545792",
+  "id": "SIG-012",
+  "pub": "2026-12-04T11:49:00+03:00",
+  "event": "2026-12-04",
+  "refs": [
+   "IRGC",
+   "hormuz"
+  ],
+  "sev": "elevated",
+  "cat": "osint"
  },
  {
   "time": "4 Dec",
@@ -114,6 +225,15 @@
   "grade": "—",
   "status": "Not current",
   "tone": "bad",
-  "url": "https://abcnews.com/Politics/us-fighter-jet-iran-search-rescue-officials/story?id=131685787"
+  "url": "https://abcnews.com/Politics/us-fighter-jet-iran-search-rescue-officials/story?id=131685787",
+  "id": "SIG-013",
+  "pub": "2026-12-04T10:00:00+03:00",
+  "event": "Apr 2026 (stale)",
+  "refs": [
+   "US",
+   "IRAN"
+  ],
+  "sev": "low",
+  "cat": "osint"
  }
 ]

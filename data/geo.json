@@ -1,0 +1,404 @@
+{
+ "note": "Coordinates are public, approximate site locations (±a few km). 'approx' marks areas, not points.",
+ "layers": {
+  "military": "#4fd1c5",
+  "energy": "#f0a83a",
+  "maritime": "#5aa9e6",
+  "nuclear": "#e05252"
+ },
+ "items": [
+  {
+   "id": "hormuz",
+   "name": "Strait of Hormuz",
+   "layer": "maritime",
+   "lat": 26.57,
+   "lng": 56.25,
+   "status": "CLOSED by Iran; US blockade",
+   "summary": "Iran keeps Hormuz closed until 7 conditions are met (Rezaei, 4 Dec). JMIC: 20 tankers struck since 1 Nov, threat SEVERE; ~34 US-assisted transits/day.",
+   "grade": "A1",
+   "source": "JMIC Update 119, 3 Dec",
+   "url": "https://www.ukmto.org/-/media/ukmto/products/update-119-jmic-advisory-note--03-dec-1.pdf",
+   "approx": false,
+   "date": "2026-12-04",
+   "actors": [
+    "IRAN",
+    "IRGC",
+    "US",
+    "CENTCOM"
+   ]
+  },
+  {
+   "id": "musandam",
+   "name": "Khasab / Musandam mine claims",
+   "layer": "maritime",
+   "lat": 26.25,
+   "lng": 56.35,
+   "status": "UNCONFIRMED",
+   "summary": "IRGC navy claims 3 tankers hit mines overnight north of Khasab and near Musandam (4 Dec). Not confirmed by JMIC/UKMTO.",
+   "grade": "E3",
+   "source": "Iran International live blog, 4 Dec",
+   "url": "https://www.iranintl.com/en/liveblog/202612032147",
+   "approx": false,
+   "date": "2026-12-04",
+   "actors": [
+    "IRGC"
+   ]
+  },
+  {
+   "id": "glasgow",
+   "name": "LNG tanker Glasgow hit",
+   "layer": "maritime",
+   "lat": 26.35,
+   "lng": 56.6,
+   "status": "Confirmed incident",
+   "summary": "UKMTO Warning 229-26: LNG tanker Glasgow hit by unknown projectile outbound Hormuz, crew safe (2 Dec). Position approximate.",
+   "grade": "A1",
+   "source": "UKMTO, 2 Dec",
+   "url": "https://www.ukmto.org/-/media/ukmto/products/20261202-ukmto%5Fwarning%5F229-26.pdf",
+   "approx": true,
+   "date": "2026-12-02",
+   "actors": [
+    "IRGC"
+   ]
+  },
+  {
+   "id": "acers",
+   "name": "Tanker Acers hit, 51 nm N of Qatar",
+   "layer": "maritime",
+   "lat": 26.95,
+   "lng": 51.45,
+   "status": "Confirmed (7 Oct)",
+   "summary": "Tanker Acers hit by projectiles 51 nm north of Qatar, casualties (7 Oct). Position approximate.",
+   "grade": "A2",
+   "source": "The War Record (UKMTO)",
+   "url": "https://thewarrecord.com/iran-war/timeline/2026-10/",
+   "approx": true,
+   "date": "2026-10-07",
+   "actors": [
+    "IRGC"
+   ]
+  },
+  {
+   "id": "bandar",
+   "name": "Bandar Abbas",
+   "layer": "military",
+   "lat": 27.18,
+   "lng": 56.27,
+   "status": "IRGC Navy hub",
+   "summary": "Main Iranian naval base on Hormuz; origin of IRGC fast-boat and drone harassment.",
+   "grade": "B2",
+   "source": "ISW Iran Update, 2 Dec",
+   "url": "https://understandingwar.org/research/middle-east/iran-update-december-2-2026/",
+   "approx": false,
+   "date": "2026-12-02",
+   "actors": [
+    "IRGC"
+   ]
+  },
+  {
+   "id": "qeshm",
+   "name": "Qeshm Island",
+   "layer": "military",
+   "lat": 26.8,
+   "lng": 55.85,
+   "status": "US strike 17 Nov",
+   "summary": "CENTCOM-announced 'self-defense' strike on Qeshm (17 Nov); US destroyed an IRGC mine-laying drone boat near Hormuz (29 Nov).",
+   "grade": "A2",
+   "source": "CENTCOM, 29 Nov",
+   "url": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4660734/us-forces-destroy-irgc-sea-drone-to-disrupt-mine-laying-attempt-in-strait-of-ho/",
+   "approx": false,
+   "date": "2026-11-29",
+   "actors": [
+    "CENTCOM",
+    "IRGC"
+   ]
+  },
+  {
+   "id": "udeid",
+   "name": "Al Udeid Air Base (Qatar)",
+   "layer": "military",
+   "lat": 25.117,
+   "lng": 51.315,
+   "status": "No current fire reported",
+   "summary": "Largest US base in the region. Hit by an Iranian ballistic missile on 3 Mar 2026 (QNA). No reported Iranian fire on Qatar this period.",
+   "grade": "A1",
+   "source": "QNA, 3 Mar",
+   "url": "https://qna.org.qa/en/news/news-details?date=4%2F03%2F2026&id=ministry-of-defense-air-defense-systems-intercepted-ballistic-missile-while-another-missile-struck-al-udeid-base-without-causing-any-casualties",
+   "approx": false,
+   "date": "2026-11-24",
+   "actors": [
+    "US",
+    "QATAR"
+   ]
+  },
+  {
+   "id": "doha",
+   "name": "Doha",
+   "layer": "military",
+   "lat": 25.285,
+   "lng": 51.531,
+   "status": "Airspace OPEN",
+   "summary": "Qatar airspace open as of 1 Dec; US Level 3 advisory; Embassy alert 24 Nov. Qatar relaying US–Iran communications.",
+   "grade": "B2",
+   "source": "Solace Global, 1 Dec",
+   "url": "https://www.solaceglobal.com/news/category/key-points/risk-advisory/",
+   "approx": false,
+   "date": "2026-12-01",
+   "actors": [
+    "QATAR"
+   ]
+  },
+  {
+   "id": "raslaffan",
+   "name": "Ras Laffan LNG",
+   "layer": "energy",
+   "lat": 25.92,
+   "lng": 51.55,
+   "status": "Force majeure since 4 Mar",
+   "summary": "~1.44 LNG cargoes/day in Nov, half pre-war; trains 4 & 6 out 3–5 years after the 18 Mar strike.",
+   "grade": "B2",
+   "source": "bne IntelliNews / Kpler, 27 Nov",
+   "url": "https://finance.yahoo.com/energy/articles/qatars-lng-loadings-recover-half-140631324.html",
+   "approx": false,
+   "date": "2026-11-27",
+   "actors": [
+    "QATAR"
+   ]
+  },
+  {
+   "id": "nsa",
+   "name": "NSA Bahrain / US 5th Fleet",
+   "layer": "military",
+   "lat": 26.21,
+   "lng": 50.61,
+   "status": "Under Iranian attack",
+   "summary": "Iranian attacks on Bahrain resumed 13 Nov; industrial site hit 21 Nov (2 injured). Polymarket: Iran targets Bahrain by 31 Dec 67.5% (thin).",
+   "grade": "A2",
+   "source": "AP/NBC 18 Nov; Reuters 21 Nov",
+   "url": "https://www.nbcnews.com/world/iran/iran-widens-gulf-attacks-targeting-us-air-base-kuwait-sites-bahrain-rcna610128",
+   "approx": false,
+   "date": "2026-11-21",
+   "actors": [
+    "US",
+    "BAHRAIN",
+    "IRGC"
+   ]
+  },
+  {
+   "id": "alisalem",
+   "name": "Ali Al Salem Air Base (Kuwait)",
+   "layer": "military",
+   "lat": 29.346,
+   "lng": 47.521,
+   "status": "Hit 18 Nov",
+   "summary": "Iran hit Ali Al Salem on 18 Nov; 2 Italian contractors killed in Kuwait 26 Nov (Iran denies).",
+   "grade": "A2",
+   "source": "AP/NBC, 18 Nov",
+   "url": "https://www.nbcnews.com/world/iran/iran-widens-gulf-attacks-targeting-us-air-base-kuwait-sites-bahrain-rcna610128",
+   "approx": false,
+   "date": "2026-11-26",
+   "actors": [
+    "US",
+    "KUWAIT",
+    "IRGC"
+   ]
+  },
+  {
+   "id": "fordow",
+   "name": "Fordow enrichment site",
+   "layer": "nuclear",
+   "lat": 34.885,
+   "lng": 50.996,
+   "status": "Not verified by IAEA",
+   "summary": "IAEA cannot verify Iran's 440.9 kg of 60% HEU; Bushehr the only site inspected.",
+   "grade": "A1",
+   "source": "US Mission Vienna (Quad), 19 Nov",
+   "url": "https://vienna.usmission.gov/wp-content/uploads/sites/54/2026/11/Quad-statement-item-3f-Iran-Board-november-2026-as-delivered_20261119095958.pdf",
+   "approx": false,
+   "date": "2026-11-19",
+   "actors": [
+    "IRAN",
+    "IAEA"
+   ]
+  },
+  {
+   "id": "natanz",
+   "name": "Natanz enrichment site",
+   "layer": "nuclear",
+   "lat": 33.724,
+   "lng": 51.727,
+   "status": "Not verified by IAEA",
+   "summary": "No IAEA access; site struck in earlier rounds of the war.",
+   "grade": "A1",
+   "source": "CBC (IAEA), Nov",
+   "url": "https://www.cbc.ca/news/world/united-nations-nuclear-watchdog-iaea-iran-9.7420465",
+   "approx": false,
+   "date": "2026-11-13",
+   "actors": [
+    "IRAN",
+    "IAEA"
+   ]
+  },
+  {
+   "id": "pickaxe",
+   "name": "Pickaxe Mountain (Kuh-e Kolang Gaz La)",
+   "layer": "nuclear",
+   "lat": 33.69,
+   "lng": 51.76,
+   "status": "Named US target",
+   "summary": "Trump named Pickaxe Mountain (26 Nov). Deep tunnel complex south of Natanz; a strike would need B-2s (INSS). Location approximate.",
+   "grade": "B2",
+   "source": "INSS, 30 Nov",
+   "url": "https://www.inss.org.il/publication/us-forces-november-22-28/",
+   "approx": true,
+   "date": "2026-11-26",
+   "actors": [
+    "IRAN",
+    "US"
+   ]
+  },
+  {
+   "id": "isfahan",
+   "name": "Isfahan nuclear complex",
+   "layer": "nuclear",
+   "lat": 32.6,
+   "lng": 51.68,
+   "status": "Enrichment plant location unknown",
+   "summary": "IAEA cannot locate the declared Isfahan enrichment plant; HEU unaccounted for.",
+   "grade": "A1",
+   "source": "CBC (IAEA), Nov",
+   "url": "https://www.cbc.ca/news/world/united-nations-nuclear-watchdog-iaea-iran-9.7420465",
+   "approx": false,
+   "date": "2026-11-13",
+   "actors": [
+    "IRAN",
+    "IAEA"
+   ]
+  },
+  {
+   "id": "bushehr",
+   "name": "Bushehr NPP",
+   "layer": "nuclear",
+   "lat": 28.83,
+   "lng": 50.886,
+   "status": "Only site IAEA inspected",
+   "summary": "EU/Quad statements (19 Nov): Bushehr the only site inspected.",
+   "grade": "A1",
+   "source": "US Mission Vienna, 19 Nov",
+   "url": "https://vienna.usmission.gov/wp-content/uploads/sites/54/2026/11/Quad-statement-item-3f-Iran-Board-november-2026-as-delivered_20261119095958.pdf",
+   "approx": false,
+   "date": "2026-11-19",
+   "actors": [
+    "IRAN",
+    "IAEA"
+   ]
+  },
+  {
+   "id": "tehran",
+   "name": "Tehran",
+   "layer": "military",
+   "lat": 35.69,
+   "lng": 51.39,
+   "status": "Power cuts; rial >3m/$",
+   "summary": "Leadership threatens Gulf exports; Pakistan PM in Tehran 4 Dec; Iran reviewing ceasefire proposal.",
+   "grade": "B2",
+   "source": "Al Jazeera, 2 Dec",
+   "url": "https://www.aljazeera.com/news/2026/12/2/iran-threatens-gulf-oil-exports-as-trump-says-hes-not-looking-for-a-deal",
+   "approx": false,
+   "date": "2026-12-04",
+   "actors": [
+    "IRAN",
+    "PAKISTAN"
+   ]
+  },
+  {
+   "id": "riyadh",
+   "name": "Riyadh",
+   "layer": "military",
+   "lat": 24.71,
+   "lng": 46.68,
+   "status": "Houthi targeting",
+   "summary": "Houthi missiles and drones on Riyadh, Jeddah, Jazan; PIF tower hit 19 & 24 Nov; Iran targets Saudi by 31 Dec priced 14%.",
+   "grade": "B2",
+   "source": "Solace Global, Nov–Dec",
+   "url": "https://www.solaceglobal.com/news/category/key-points/risk-advisory/",
+   "approx": false,
+   "date": "2026-11-24",
+   "actors": [
+    "SAUDI",
+    "HOUTHIS"
+   ]
+  },
+  {
+   "id": "eastwest",
+   "name": "Saudi East–West pipeline (Yanbu)",
+   "layer": "energy",
+   "lat": 24.09,
+   "lng": 38.06,
+   "status": "Threat priced 39.5% (thin)",
+   "summary": "Polymarket: military action against the East–West pipeline by 31 Dec 39.5% (thin market).",
+   "grade": "B2",
+   "source": "Polymarket, 4 Dec",
+   "url": "https://polymarket.com/event/military-action-against-saudi-oil-pipeline-east-west-byptptpt-20261127",
+   "approx": false,
+   "date": "2026-12-04",
+   "actors": [
+    "SAUDI"
+   ]
+  },
+  {
+   "id": "houthi",
+   "name": "Red Sea / Houthi zone (Hodeidah)",
+   "layer": "maritime",
+   "lat": 14.8,
+   "lng": 42.95,
+   "status": "Truce offer via Oman",
+   "summary": "Houthis at war with Saudi Arabia; ceasefire offer via Oman 29 Nov; Bab el-Mandeb closure by 31 Dec priced 2.5%.",
+   "grade": "B2",
+   "source": "Solace Global; Polymarket",
+   "url": "https://www.solaceglobal.com/news/category/key-points/risk-advisory/",
+   "approx": true,
+   "date": "2026-11-29",
+   "actors": [
+    "HOUTHIS",
+    "SAUDI"
+   ]
+  },
+  {
+   "id": "carriers",
+   "name": "US carrier area (Arabian Sea)",
+   "layer": "military",
+   "lat": 21.5,
+   "lng": 62.5,
+   "status": "2 CSGs + ARG",
+   "summary": "Theodore Roosevelt and George H.W. Bush carrier groups plus amphibious group in the Arabian Sea (INSS 30 Nov). Area, not a fix.",
+   "grade": "B2",
+   "source": "INSS, 30 Nov",
+   "url": "https://www.inss.org.il/publication/us-forces-november-22-28/",
+   "approx": true,
+   "date": "2026-11-30",
+   "actors": [
+    "US",
+    "CENTCOM"
+   ]
+  },
+  {
+   "id": "kurd",
+   "name": "Kurdish opposition camps (Iraq)",
+   "layer": "military",
+   "lat": 36.08,
+   "lng": 44.63,
+   "status": "Iranian strikes",
+   "summary": "Iran strikes Kurdish opposition camps in northern Iraq (ISW 3 Dec); Iran targets Iraq by 31 Dec priced 82%.",
+   "grade": "B2",
+   "source": "Critical Threats, 3 Dec",
+   "url": "https://www.criticalthreats.org/analysis/iran-update-december-03-2026",
+   "approx": true,
+   "date": "2026-12-03",
+   "actors": [
+    "IRAN",
+    "IRAQMIL"
+   ]
+  }
+ ]
+}

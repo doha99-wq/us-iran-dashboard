@@ -1,0 +1,221 @@
+{
+ "nodes": [
+  {
+   "id": "US",
+   "label": "United States",
+   "group": "state"
+  },
+  {
+   "id": "CENTCOM",
+   "label": "CENTCOM",
+   "group": "military"
+  },
+  {
+   "id": "IRAN",
+   "label": "Iran",
+   "group": "state"
+  },
+  {
+   "id": "IRGC",
+   "label": "IRGC",
+   "group": "military"
+  },
+  {
+   "id": "ISRAEL",
+   "label": "Israel",
+   "group": "state"
+  },
+  {
+   "id": "QATAR",
+   "label": "Qatar",
+   "group": "state"
+  },
+  {
+   "id": "HOUTHIS",
+   "label": "Houthis",
+   "group": "proxy"
+  },
+  {
+   "id": "HEZBOLLAH",
+   "label": "Hezbollah",
+   "group": "proxy"
+  },
+  {
+   "id": "IRAQMIL",
+   "label": "Iraqi militias",
+   "group": "proxy"
+  },
+  {
+   "id": "IAEA",
+   "label": "IAEA",
+   "group": "intl"
+  },
+  {
+   "id": "PAKISTAN",
+   "label": "Pakistan",
+   "group": "state"
+  },
+  {
+   "id": "SAUDI",
+   "label": "Saudi Arabia",
+   "group": "state"
+  },
+  {
+   "id": "BAHRAIN",
+   "label": "Bahrain",
+   "group": "state"
+  },
+  {
+   "id": "KUWAIT",
+   "label": "Kuwait",
+   "group": "state"
+  },
+  {
+   "id": "CONGRESS",
+   "label": "US Congress",
+   "group": "state"
+  }
+ ],
+ "edges": [
+  {
+   "source": "US",
+   "target": "IRAN",
+   "rel": "At war since 28 Feb; naval blockade",
+   "tone": "hostile",
+   "src": "Al Jazeera 2 Dec"
+  },
+  {
+   "source": "CENTCOM",
+   "target": "IRGC",
+   "rel": "Strikes on IRGC boats / Qeshm",
+   "tone": "hostile",
+   "src": "CENTCOM 29 Nov"
+  },
+  {
+   "source": "US",
+   "target": "CENTCOM",
+   "rel": "Command; told to be ready for strikes",
+   "tone": "command",
+   "src": "Axios / INSS 30 Nov"
+  },
+  {
+   "source": "IRAN",
+   "target": "IRGC",
+   "rel": "Command; Hormuz closure",
+   "tone": "command",
+   "src": "Iran International 4 Dec"
+  },
+  {
+   "source": "IRGC",
+   "target": "BAHRAIN",
+   "rel": "Missile/drone attacks since 13 Nov",
+   "tone": "hostile",
+   "src": "Reuters 21 Nov"
+  },
+  {
+   "source": "IRGC",
+   "target": "KUWAIT",
+   "rel": "Ali Al Salem hit 18 Nov",
+   "tone": "hostile",
+   "src": "AP/NBC 18 Nov"
+  },
+  {
+   "source": "ISRAEL",
+   "target": "IRAN",
+   "rel": "Ceasefire; strike pressure",
+   "tone": "hostile",
+   "src": "Axios 30 Nov"
+  },
+  {
+   "source": "US",
+   "target": "ISRAEL",
+   "rel": "Ally; Trump asks to wait for new govt",
+   "tone": "ally",
+   "src": "Axios 30 Nov"
+  },
+  {
+   "source": "QATAR",
+   "target": "US",
+   "rel": "Hosts Al Udeid",
+   "tone": "ally",
+   "src": "QNA"
+  },
+  {
+   "source": "QATAR",
+   "target": "IRAN",
+   "rel": "Mediation channel",
+   "tone": "mediate",
+   "src": "Qatar MFA 1 Dec"
+  },
+  {
+   "source": "PAKISTAN",
+   "target": "IRAN",
+   "rel": "PM in Tehran 4 Dec; mediation",
+   "tone": "mediate",
+   "src": "Arab News 4 Dec"
+  },
+  {
+   "source": "IRAN",
+   "target": "HOUTHIS",
+   "rel": "Patron",
+   "tone": "support",
+   "src": "ISW"
+  },
+  {
+   "source": "IRAN",
+   "target": "HEZBOLLAH",
+   "rel": "Patron",
+   "tone": "support",
+   "src": "ISW 3 Dec"
+  },
+  {
+   "source": "IRAN",
+   "target": "IRAQMIL",
+   "rel": "Patron",
+   "tone": "support",
+   "src": "ISW"
+  },
+  {
+   "source": "HOUTHIS",
+   "target": "SAUDI",
+   "rel": "Missile/drone war",
+   "tone": "hostile",
+   "src": "Solace Global"
+  },
+  {
+   "source": "IAEA",
+   "target": "IRAN",
+   "rel": "Cannot verify HEU / Isfahan",
+   "tone": "oversight",
+   "src": "CBC; Quad 19 Nov"
+  },
+  {
+   "source": "CONGRESS",
+   "target": "US",
+   "rel": "Talks on limits to offensive ops",
+   "tone": "constraint",
+   "src": "CNN 3 Dec"
+  },
+  {
+   "source": "US",
+   "target": "SAUDI",
+   "rel": "Ally",
+   "tone": "ally",
+   "src": "—"
+  },
+  {
+   "source": "US",
+   "target": "BAHRAIN",
+   "rel": "5th Fleet host",
+   "tone": "ally",
+   "src": "—"
+  },
+  {
+   "source": "US",
+   "target": "KUWAIT",
+   "rel": "Bases host",
+   "tone": "ally",
+   "src": "—"
+  }
+ ]
+}
