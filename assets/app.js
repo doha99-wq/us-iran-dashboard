@@ -15,7 +15,8 @@
   const SEVR = { critical:5, high:4, elevated:3, guarded:2, low:1 };
   const ICON = { site:"⌖", actor:"◆", report:"≋", event:"⋮", indicator:"▤", market:"◬", scenario:"◇", link:"↔", news:"✉" };
   const D = {}, OBJ = {}, ADJ = {};
-  const S = { sel:null, hist:[], range:null, bbox:false, layers:{military:true,energy:true,maritime:true,nuclear:true}, cat:"all", sort:"pub", edge:"all", itab:"props", horizon:30, indF:"All" };
+  const S = { sel:null, rel:null, hist:[], range:null, bbox:false, layers:{military:true,energy:true,maritime:true,nuclear:true}, cat:"all", sort:"pub", edge:"all", itab:"props", horizon:30, indF:"All" };
+  const M = { tab:"map", detent:"peek", sub:"menu", sheetOpen:false, ready:false, pins:new Set() };
   const feed = { polymarket:{state:"pending"}, clob:{state:"pending"}, gdelt:{state:"pending"} };
   const live = { pm:{}, pmAt:null, hist:null, news:[], newsAt:null };
   let map, cy, markers = {}, lastGdelt = 0, gdeltRetry = null, splitH = null;
@@ -30,9 +31,12 @@
   const olink = id => OBJ[id] ? `<button class="olink" data-o="${esc(id)}">${esc(OBJ[id].short||OBJ[id].title)}</button>` : "";
   const isMobile = () => matchMedia("(max-width:900px)").matches;
 
-  async function getJSON(url, ms) {
+  async function getJSON(url, ms, fresh) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms || 12000);
-    try { const r = await fetch(url, { signal:ctl.signal, cache:"no-store" }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
+    try { const r = await fetch(url, { signal:ctl.signal, cache:"no-store", headers: fresh ? { "x-fresh":"1" } : {} }); if (!r.ok) throw new Error("HTTP " + r.status);
+      if (url.startsWith("data/")) { const c = r.headers.get("x-sw-cache"); S.cached = !!c && c !== "swr"; S.dataSrc = c || "network";
+        const f = +r.headers.get("x-sw-fetched"); S.fetchedAt = f ? new Date(f) : new Date(); try { localStorage.setItem("fusion.fetchedAt", String(+S.fetchedAt)); } catch (e) {} }
+      return await r.json(); }
     finally { clearTimeout(t); }
   }
 
@@ -87,13 +91,20 @@
   function select(id, opts) { opts = opts || {};
     if (id && !OBJ[id]) return;
     if (!opts.noHist && S.sel && S.sel !== id) S.hist.push(S.sel); if (S.hist.length > 30) S.hist.shift();
-    S.sel = id; if (!opts.noHash) history.replaceState(null, "", id ? "#sel=" + encodeURIComponent(id) : location.pathname + location.search);
+    S.sel = id; if (!opts.noHash) writeURL(); try { id ? localStorage.setItem("fusion.sel", id) : localStorage.removeItem("fusion.sel"); } catch (e) {}
     applySelection(); renderInspector(); renderChips();
     if (id && opts.focus !== false) focusObject(id);
-    if (id && isMobile() && opts.fromUser) showMobile("paneRight");
+    mobileOnSelect(id, opts);
   }
+  /* selection <-> URL: ?sel=type:id (legacy #sel=ID still read) */
+  function writeURL() { if (!M.urlOK) return; const u = new URL(location.href); u.hash = ""; const q = u.searchParams;
+    S.sel && OBJ[S.sel] ? q.set("sel", OBJ[S.sel].type + ":" + S.sel) : q.delete("sel");
+    if (isMobile() && M.tab && M.tab !== "map") q.set("v", M.tab); else q.delete("v");
+    history.replaceState(null, "", u.pathname + (q.toString() ? "?" + q.toString() : "")); }
+  function parseSel(str) { if (!str) return null; const m = /^([a-z]+):(.+)$/.exec(str); const id = m && OBJ[m[2]] ? m[2] : str; return OBJ[id] ? id : null; }
   function back() { const p = S.hist.pop(); select(p || null, { noHist:true }); }
   function focusObject(id) { const o = OBJ[id]; if (!o || !map) return;
+    if (isMobile()) return; // phone: mobileOnSelect() pans the map padded above the sheet
     if (o.type === "site" && $("cv-map").classList.contains("on")) map.panTo([o.lat, o.lng], { animate:true });
     if (cy) { const n = cy.getElementById(id); if (n && n.length) cy.animate({ center:{ eles:n } }, { duration:250 }); }
     const r = document.querySelector(`.row[data-o="${CSS.escape(id)}"]`); if (r) r.scrollIntoView({ block:"nearest" }); }
@@ -102,7 +113,7 @@
     // map
     Object.entries(markers).forEach(([id, m]) => { const o = OBJ[id]; const out = inRange(o) ? 1 : .3;
       const g = rs && !rs.has(id) ? .12 : 1; const sel = id === S.sel;
-      m.dot.setStyle({ opacity:g*out, fillOpacity:.85*g*out, weight: sel ? 3 : 1, color: sel ? "#FFFFFF" : "#0F1419", radius: sel ? 9 : 6 });
+      m.dot.setStyle({ opacity:g*out, fillOpacity:.85*g*out, weight: sel ? 3 : 1, color: sel ? "#FFFFFF" : "#0F1419", radius: sel ? 12 : (isMobile() ? 9 : 6) });
       if (m.area) m.area.setStyle({ opacity:.5*g*out, fillOpacity:.06*g*out }); if (m.lbl) m.lbl.setOpacity(g*out); });
     // log
     document.querySelectorAll(".row").forEach(r => { const id = r.dataset.o; r.classList.toggle("sel", id === S.sel); r.classList.toggle("ghost", !!rs && !rs.has(id)); });
@@ -121,7 +132,9 @@
   function renderInspector() {
     const box = $("insp"), o = S.sel && OBJ[S.sel];
     $("crumbs").innerHTML = S.hist.slice(-5).map(id => `<button data-o="${esc(id)}">${esc(OBJ[id] ? OBJ[id].short || id : id)}</button><span>›</span>`).join("") + (o ? `<span class="cur">${esc(o.short || o.id)}</span>` : `<span>no selection</span>`);
-    $("backBtn").disabled = !S.hist.length;
+    $("backBtn").disabled = !S.hist.length; $("backBtn").classList.toggle("dim", !S.hist.length);
+    $("sheetTitle").textContent = o ? o.title : "Object inspector";
+    renderActions(o);
     document.querySelectorAll("#inspTabs button").forEach(b => b.classList.toggle("on", b.dataset.i === S.itab));
     if (!o) { box.innerHTML = `<p class="empty">Select a map marker, graph node, log row, indicator, market or scenario. Selection is shared across every pane and kept in the URL for deep links.</p>`; return; }
     const head = `<div class="otype"><span class="ic">${ICON[o.type]}</span><div><div class="otitle">${esc(o.type === "report" || o.type === "news" ? o.short : o.title)}</div><div class="oid mono">${esc(o.type.toUpperCase())} · ${esc(o.id)} ${o.live ? '<span class="tag live">LIVE</span>' : ""} ${/unconfirmed|claim/i.test(o.status || "") ? '<span class="tag unc">UNCONFIRMED</span>' : ""}</div></div></div>`;
@@ -140,8 +153,19 @@
       body += `<p class="note" style="margin-top:8px">Grades: NATO admiralty, reliability A–F, credibility 1–6.</p>`;
     }
     box.innerHTML = head + body;
-    const cp = $("copyLink"); if (cp) cp.onclick = () => { const u = location.href.split("#")[0] + "#sel=" + encodeURIComponent(o.id);
+    const cp = $("copyLink"); if (cp) cp.onclick = () => { const u = location.origin + location.pathname + "?sel=" + encodeURIComponent(o.type + ":" + o.id);
       (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => cp.textContent = "Copied", () => { cp.textContent = u; }); };
+  }
+  /* actions on the selected object: Show on map / Show in graph / Related reports */
+  function sitesOf(id) { return [...related(id)].map(i => OBJ[i]).filter(x => x && x.type === "site"); }
+  function renderActions(o) { const a = $("acts"); if (!a) return; if (!o) { a.innerHTML = ""; return; }
+    const hasMap = !!map && sitesOf(o.id).length > 0, hasG = !!cy && cy.getElementById(o.id).length > 0;
+    a.innerHTML = `<button class="btn sm" data-a="map" ${hasMap ? "" : "disabled"}>Show on map</button><button class="btn sm" data-a="graph" ${hasG ? "" : "disabled"}>Show in graph</button><button class="btn sm" data-a="rel">Related reports</button>`; }
+  function doAction(act) { const id = S.sel, o = id && OBJ[id]; if (!o) return;
+    if (act === "map") { if (isMobile()) showMobile("map"); else showCenter("map"); setTimeout(() => flyPadded(id, false), 80); }
+    else if (act === "graph") { if (isMobile()) { showMobile("more"); showMore("graph"); }
+      setTimeout(() => { const n = cy && cy.getElementById(id); if (n && n.length) { cy.resize(); cy.animate({ center:{ eles:n }, zoom:Math.max(cy.zoom(), 1) }, { duration:250 }); } }, 120); }
+    else if (act === "rel") { S.rel = id; S.cat = "all"; $("logCat").value = "all"; renderLog(); renderChips(); if (isMobile()) showMobile("feed"); else $("log").scrollTo({ top:0 }); }
   }
   function marketDetail(o) { const m = o.raw, v = live.pm[m.key];
     return `<h3>Price</h3><div class="kpi"><div class="v">${(v ?? m.value).toFixed(1)}%</div><div class="d">${v != null ? `LIVE · ${fmt(live.pmAt)} AST` : `SNAPSHOT · ${fmt(new Date(D.markets.as_of))} AST`}</div></div>`; }
@@ -149,7 +173,8 @@
   /* ---------------- intel log ---------------- */
   function logItems() {
     let items = Object.values(OBJ).filter(o => o.type === "report" || o.type === "news");
-    if (S.cat !== "all") items = items.filter(o => o.cat === S.cat);
+    if (S.cat === "pinned") items = items.filter(o => M.pins.has(o.id)); else if (S.cat !== "all") items = items.filter(o => o.cat === S.cat);
+    if (S.rel) { const rs = related(S.rel); items = items.filter(o => rs.has(o.id) || (o.refs || []).some(r => refId(r) === S.rel)); }
     if (S.range) items = items.filter(inRange);
     if (S.bbox && map) { const b = map.getBounds();
       items = items.filter(o => (o.refs || []).some(r => { const s = OBJ[refId(r)]; return s && s.type === "site" && b.contains([s.lat, s.lng]); })); }
@@ -161,10 +186,12 @@
     const items = logItems();
     document.querySelectorAll(".loghead button").forEach(b => b.classList.toggle("on", b.dataset.s === S.sort));
     $("log").innerHTML = items.map(o => { const d = new Date(o.date);
-      return `<div class="row" data-o="${esc(o.id)}" tabindex="0"><div class="tm">${fmtDay(d)}<br>${fmt(d,{day:undefined,month:undefined})}</div><div>${sevChip(o.sev)}</div><div><span class="gr">${esc(o.grade)}</span></div>
-        <div><div class="tx">${esc(o.title)}</div><div class="mt">${esc(o.id)} · ${esc(o.cat)}${o.event && o.event !== "—" ? " · evt " + esc(o.event) : ""} ${o.live ? '<span class="tag live">LIVE</span>' : '<span class="tag snap">SNAP</span>'} ${/unconfirmed/i.test(o.status||"") ? '<span class="tag unc">UNCONFIRMED</span>' : ""}${/not current/i.test(o.status||"") ? '<span class="tag err">STALE</span>' : ""}${o.type==="news" ? '<span class="tag unc">UNVETTED</span>' : ""}</div></div></div>`; }).join("") || `<p class="empty" style="padding:8px">No reports match the current filters.</p>`;
-    applySelection();
+      return `<div class="row${M.pins.has(o.id) ? " pinned" : ""}" data-o="${esc(o.id)}" tabindex="0"><div class="tm"><span class="dt">${fmtDay(d)}<br>${fmt(d,{day:undefined,month:undefined})}</span><span class="ago">${ago(evtMs(o))}</span></div><div>${sevChip(o.sev)}</div><div><span class="gr">${esc(o.grade)}</span></div>
+        <div><div class="tx">${esc(o.title)}</div><div class="mt">${M.pins.has(o.id) ? "★ " : ""}${esc(o.id)} · ${esc(o.cat)}${o.event && o.event !== "—" ? " · evt " + esc(o.event) : ""} ${o.live ? '<span class="tag live">LIVE</span>' : '<span class="tag snap">SNAP</span>'} ${/unconfirmed/i.test(o.status||"") ? '<span class="tag unc">UNCONFIRMED</span>' : ""}${/not current/i.test(o.status||"") ? '<span class="tag err">STALE</span>' : ""}${o.type==="news" ? '<span class="tag unc">UNVETTED</span>' : ""}</div></div></div>`; }).join("") || `<p class="empty" style="padding:8px">No reports match the current filters.</p>`;
+    applySelection(); renderPeek();
   }
+  const evtMs = o => { const e = Date.parse(o.event); return !isNaN(e) && /T/.test(o.event || "") ? e : o.date; };
+  const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 6e4)); return m < 1 ? "now" : m < 60 ? m + "m ago" : m < 2880 ? Math.round(m / 60) + "h ago" : Math.round(m / 1440) + "d ago"; };
 
   /* ---------------- map ---------------- */
   function initMap() {
@@ -183,14 +210,15 @@
     Object.values(OBJ).filter(o => o.type === "site").forEach(o => {
       const col = CAT[o.layer], m = {};
       if (o.approx) m.area = L.circle([o.lat, o.lng], { radius:30000, color:col, weight:1, dashArray:"2 4", opacity:.5, fillOpacity:.06, interactive:false }).addTo(map);
-      m.dot = L.circleMarker([o.lat, o.lng], { radius:6, color:"#0F1419", weight:1, fillColor:col, fillOpacity:.85 }).addTo(map);
-      m.dot.bindPopup(() => `<div class="mono" style="color:#8A97A5">${esc(o.id)} · ${esc(o.layer.toUpperCase())}</div><b>${esc(o.title)}</b><div style="margin:4px 0">${esc(o.raw.status)}</div><div>${esc(o.summary)}</div><div style="margin-top:6px"><span class="gr">${esc(o.raw.grade)}</span> ${link(o.raw.url, o.raw.source)}</div>`, { maxWidth:300 });
+      m.dot = L.circleMarker([o.lat, o.lng], { radius:isMobile() ? 9 : 6, color:"#0F1419", weight:1, fillColor:col, fillOpacity:.85, bubblingMouseEvents:false }).addTo(map);
+      if (!isMobile()) m.dot.bindPopup(() => `<div class="mono" style="color:#8A97A5">${esc(o.id)} · ${esc(o.layer.toUpperCase())}</div><b>${esc(o.title)}</b><div style="margin:4px 0">${esc(o.raw.status)}</div><div>${esc(o.summary)}</div><div style="margin-top:6px"><span class="gr">${esc(o.raw.grade)}</span> ${link(o.raw.url, o.raw.source)}</div>`, { maxWidth:300 });
       m.dot.on("click", () => select(o.id, { focus:false, fromUser:false }));
       if (["SITE-HORMUZ","SITE-UDEID","SITE-RASLAFFAN","SITE-PICKAXE","SITE-CARRIERS","SITE-ALISALEM","SITE-HOUTHI","SITE-FORDOW"].includes(o.id))
         m.lbl = L.tooltip({ permanent:true, direction:"right", className:"maplbl", offset:[8,0] }).setLatLng([o.lat, o.lng]).setContent(o.short).addTo(map);
       m.layer = o.layer; markers[o.id] = m;
     });
     map.on("moveend", () => { if (S.bbox) renderLog(); });
+    map.on("click", () => { if (isMobile() && S.sel) select(null); });
     $("layerToggles").innerHTML = `<span class="lt">${LAYERS.map(l => `<label title="Toggle ${l} layer"><input type="checkbox" data-l="${l}" ${S.layers[l]?"checked":""}><i style="background:${CAT[l]}"></i>${l.slice(0,4).toUpperCase()}</label>`).join("")}</span>`;
     $("layerToggles").onchange = e => { const l = e.target.dataset.l; if (!l) return; S.layers[l] = e.target.checked; applyLayers(); renderChips(); };
   }
@@ -271,8 +299,9 @@
   /* ---------------- chips / status ---------------- */
   function renderChips() {
     const c = [];
-    if (S.sel) c.push(["sel", `SEL ${S.sel}`]);
+    if (S.sel && !isMobile()) c.push(["sel", `SEL ${S.sel}`]);
     if (S.range) c.push(["range", `TIME ${fmtDay(new Date(S.range[0]))}–${fmtDay(new Date(S.range[1]))}`]);
+    if (S.rel) c.push(["rel", `REL ${S.rel}`]);
     if (S.bbox) c.push(["bbox", "LOG ∩ MAP VIEW"]);
     if (S.cat !== "all") c.push(["cat", `CAT ${S.cat.toUpperCase()}`]);
     LAYERS.filter(l => !S.layers[l]).forEach(l => c.push(["layer:" + l, `HIDE ${l.toUpperCase()}`]));
@@ -281,7 +310,7 @@
     renderStatus();
   }
   function clearChip(k) {
-    if (k === "sel") select(null); else if (k === "range") { S.range = null; renderLog(); }
+    if (k === "sel") select(null); else if (k === "rel") { S.rel = null; renderLog(); } else if (k === "range") { S.range = null; renderLog(); }
     else if (k === "bbox") { S.bbox = false; $("bboxOnly").checked = false; renderLog(); }
     else if (k === "cat") { S.cat = "all"; $("logCat").value = "all"; renderLog(); }
     else if (k.startsWith("layer:")) { S.layers[k.slice(6)] = true; applyLayers(); }
@@ -293,7 +322,8 @@
     const nLog = document.querySelectorAll(".row").length, nAll = Object.values(OBJ).filter(o => o.type === "report" || o.type === "news").length;
     $("status").innerHTML = `<span>POLYMARKET ${st("polymarket")}</span><span>CLOB ${st("clob")}</span><span>GDELT ${st("gdelt")}</span><span>KALSHI · OIL · UKMTO <span class="sn">● SNAPSHOT</span></span>
       <span>LOG <b>${nLog}/${nAll}</b></span><span>OBJECTS <b>${Object.keys(OBJ).length}</b></span><span>SEL <b>${esc(S.sel || "—")}</b>${S.sel ? ` (+${related(S.sel).size-1} linked)` : ""}</span>
-      <span>ASSESSED <b>${esc(fmt(new Date(D.meta.updated)))} AST</b></span><span>REFRESHED <b id="refreshedAt">${live.lastRefresh ? esc(fmt(live.lastRefresh,{second:"2-digit"})) + " AST" : "—"}</b></span>`;
+      <span>OFFLINE CACHE <b>${esc(String(S.sw || "…").slice(0, 28))}</b></span><span>ASSESSED <b>${esc(fmt(new Date(D.meta.updated)))} AST</b></span><span>REFRESHED <b id="refreshedAt">${live.lastRefresh ? esc(fmt(live.lastRefresh,{second:"2-digit"})) + " AST" : "—"}</b></span>`;
+    renderStale();
   }
 
   /* ---------------- charts ---------------- */
@@ -364,7 +394,7 @@
   function renderSources() {
     const name = { polymarket:"Polymarket Gamma (odds)", clob:"Polymarket CLOB (history)", gdelt:"GDELT DOC 2.0 (headlines)" };
     $("cv-sources").innerHTML = `<h3>Source grading · NATO admiralty</h3>` + tbl(["Source","Type","Grade","Note"], D.grading.map(g => `<tr><td>${esc(g[0])}</td><td>${esc(g[1])}</td><td><span class="gr">${esc(g[2])}</span></td><td>${esc(g[3])}</td></tr>`)) +
-      `<h3>Live feed status</h3><ul class="plain">${Object.entries(feed).map(([k, f]) => `<li><span class="tag ${f.state==="ok"?"live":f.state==="error"?"err":"snap"}">${f.state==="ok"?"LIVE":f.state.toUpperCase()}</span> ${esc(name[k])}${f.at ? " · " + esc(fmt(f.at)) + " AST" : ""}${f.msg ? " · " + esc(f.msg) : ""}</li>`).join("")}<li><span class="tag snap">SNAPSHOT</span> Kalshi, Brent/WTI (Yahoo), Google News, UKMTO/JMIC, CENTCOM, think tanks and official statements (no browser access, or vetted by hand).</li></ul>
+      `<h3>Live feed status</h3><ul class="plain">${Object.entries(feed).map(([k, f]) => `<li><span class="tag ${f.state==="ok"?"live":f.state==="error"?"err":"snap"}">${f.state==="ok"?"LIVE":f.state.toUpperCase()}</span> ${esc(name[k])}${f.at ? " · " + esc(fmt(f.at)) + " AST" : ""}${f.msg ? " · " + esc(f.msg) : ""}</li>`).join("")}<li><span class="tag ${S.sw === "active" ? "live" : "snap"}">${S.sw === "active" ? "ON" : "OFF"}</span> Offline cache (service worker): ${esc(S.sw || "…")}. Saved: app shell, last data/*.json, map tiles you viewed. Live APIs are never served from cache.</li><li><span class="tag snap">SNAPSHOT</span> Kalshi, Brent/WTI (Yahoo), Google News, UKMTO/JMIC, CENTCOM, think tanks and official statements (no browser access, or vetted by hand).</li></ul>
       <h3>Method</h3><ul class="plain">${D.meta.method.map(x => `<li>${esc(x)}</li>`).join("")}<li>${esc(D.geo.note)}</li></ul>
       <h3>Source register</h3><ul class="srcs">${D.sources.map(s => `<li>${link(s.href, s.title)} <span class="s">${esc(s.site)} · ${esc(s.date)}</span></li>`).join("")}</ul>
       <div class="disc"><b>DISCLAIMER</b> ${esc(D.meta.disclaimer)}</div>`; }
@@ -372,22 +402,18 @@
   function showCenter(c) {
     document.querySelectorAll("#centerTabs button").forEach(b => b.classList.toggle("on", b.dataset.c === c));
     document.querySelectorAll(".cv").forEach(v => v.classList.toggle("on", v.id === "cv-" + c));
-    $("layerToggles").style.visibility = c === "map" ? "visible" : "hidden";
+    $("layerToggles").style.display = c === "map" ? "" : "none"; $("paneCenter").dataset.c = c;
     if (c === "map" && map) setTimeout(() => map.invalidateSize(), 30);
     const rm = { overview:"overview", map:"map", ensemble:"ensemble", indicators:"indicators", markets:"markets", sources:"sources" };
     document.querySelectorAll("#rail button").forEach(b => b.classList.toggle("on", b.dataset.v === rm[c]));
   }
-  function showMobile(p) { document.querySelectorAll(".pane").forEach(x => x.classList.toggle("mon", x.id === p));
-    document.querySelectorAll("#mtabs button").forEach(b => b.classList.toggle("on", b.dataset.m === p));
-    setTimeout(() => { map && map.invalidateSize(); cy && (cy.resize(), cy.fit(undefined, 12)); drawTimeline(); }, 40); }
-
   /* ---------------- search ---------------- */
   function initSearch() {
     const q = $("q"), r = $("qres");
     q.oninput = () => { const s = q.value.trim().toLowerCase(); if (s.length < 2) { r.hidden = true; return; }
       const hits = Object.values(OBJ).filter(o => o.type !== "link" && (o.id.toLowerCase().includes(s) || (o.title||"").toLowerCase().includes(s) || (o.summary||"").toLowerCase().includes(s))).slice(0, 12);
       r.innerHTML = hits.map(o => `<div data-o="${esc(o.id)}"><span class="mono" style="color:#5C6773;min-width:70px">${esc(o.type.toUpperCase())}</span><span>${esc((o.title||"").slice(0,80))}</span></div>`).join("") || `<div>No matches</div>`; r.hidden = false; };
-    r.onclick = e => { const d = e.target.closest("[data-o]"); if (!d) return; r.hidden = true; q.value = ""; const o = OBJ[d.dataset.o]; if (o && o.type === "site") showCenter("map"); select(d.dataset.o, { fromUser:true }); };
+    r.onclick = e => { const d = e.target.closest("[data-o]"); if (!d) return; r.hidden = true; q.value = ""; const o = OBJ[d.dataset.o]; if (isMobile()) { closeSearch(); if (o && o.type === "site") showMobile("map"); } else if (o && o.type === "site") showCenter("map"); select(d.dataset.o, { fromUser:true }); };
     document.addEventListener("click", e => { if (!e.target.closest(".search")) r.hidden = true; });
     q.onkeydown = e => { if (e.key === "Enter") { const f = r.querySelector("[data-o]"); if (f) f.click(); } if (e.key === "Escape") { r.hidden = true; q.blur(); } };
   }
@@ -418,18 +444,26 @@
       summary:"Live in-browser price.", props:[["Price", `<span class="mono">${p.toFixed(1)}%</span>`], ["Fetched", `<span class="mono">${fmt(live.pmAt,{second:"2-digit"})} AST</span>`]], sources:[{ t:"Polymarket Gamma API", url:"https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130", grade:"B2" }], refs:["US","IRAN"] });
       rel(id, "MKT-strike_dec31", "price of"); }
   }
+  function renderLastUpd() { const el = $("lastUpd"); if (!el) return;
+    const hm = d => new Intl.DateTimeFormat("en-GB", { timeZone:TZ, hour:"2-digit", minute:"2-digit", hour12:false }).format(d);
+    const off = !navigator.onLine || (S.cached && !live.lastLive);
+    el.classList.toggle("stale", !!off);
+    el.textContent = off ? `OFFLINE ${hm(new Date(D.meta.updated))}` : live.lastLive ? `UPD ${hm(live.lastLive)} AST` : `ASSESSED ${hm(new Date(D.meta.updated))}`;
+    el.title = off ? "Offline: showing the last saved assessment snapshot" : "Last successful live-feed refresh (Asia/Qatar)"; }
+  async function refetchData() { try { const names = FILES.filter(f => f !== "geo" && f !== "graph"); const arr = await Promise.all(names.map(f => getJSON(`data/${f}.json`, 12000, true)));
+    names.forEach((f, i) => D[f] = arr[i]); } catch (e) { /* keep current data */ } }
   async function refresh() {
-    $("refreshBtn").disabled = true;
-    const after = () => { live.lastRefresh = new Date(); buildModel(); updateLiveObjects(); renderLog(); renderCenter(); renderInspector(); renderChips(); };
+    $("refreshBtn").disabled = true; $("refreshBtn").textContent = "…"; document.body.classList.add("busy"); await refetchData();
+    const after = () => { live.lastRefresh = new Date(); if ([feed.polymarket, feed.clob, feed.gdelt].some(f => f.state === "ok")) live.lastLive = live.lastRefresh; renderLastUpd(); buildModel(); updateLiveObjects(); renderLog(); renderCenter(); renderInspector(); renderChips(); };
     await Promise.all([guard("polymarket", fetchPolymarket).then(after), guard("clob", fetchClob).then(after), guard("gdelt", fetchGdelt).then(after)]);
     renderTicker();
-    $("refreshBtn").disabled = false;
+    $("refreshBtn").disabled = false; $("refreshBtn").textContent = "↻"; document.body.classList.remove("busy"); renderLastUpd(); renderStale();
     if (feed.gdelt.state === "error" && !gdeltRetry) gdeltRetry = setTimeout(async () => { lastGdelt = 0; await guard("gdelt", fetchGdelt); gdeltRetry = null; if (feed.gdelt.state === "ok") { buildModel(); updateLiveObjects(); renderLog(); renderEnergy(); renderStatus(); } }, 65000);
   }
   function renderTicker() { const m = D.meta; const c = { ELEVATED:"#F2C94C", HIGH:"#F08A24", CRITICAL:"#E5484D", GUARDED:"#3DA9FC", LOW:"#3DBE8B" }[m.level] || "#F2C94C";
-    $("posture").innerHTML = `<span class="b" style="background:${c}">${esc(m.level)} ${m.index}</span><span style="color:#8A97A5;font-weight:400" class="mono">CONF ${esc(m.confidence.toUpperCase())}</span>`;
+    $("posture").innerHTML = `<span class="b" style="background:${c}">${esc(m.level)} ${m.index}</span><span style="color:#8A97A5;font-weight:400" class="mono cf">CONF ${esc(m.confidence.toUpperCase())}</span><span class="mono cfm">CONF ${esc(m.confidence.toUpperCase().slice(0,3))}</span>`;
     $("posture").title = m.bottom_line; }
-  function tick() { const d = new Date();
+  function tick() { if (document.hidden) return; const d = new Date(); if (d.getSeconds() === 0 || !M.tickd) { M.tickd = 1; renderStale(); }
     $("clkUtc").textContent = d.toISOString().slice(11, 19);
     $("clkAst").textContent = new Intl.DateTimeFormat("en-GB", { timeZone:TZ, hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false }).format(d); }
 
@@ -439,23 +473,22 @@
       const ch = e.target.closest(".chip button"); if (ch) { clearChip(ch.dataset.k); return; }
       const t = e.target.closest("[data-o]"); if (!t || e.target.closest("a") || e.target.closest(".qres")) return;
       if (t.closest(".leaflet-container") || t.closest("#tl")) return;
-      const o = OBJ[t.dataset.o]; if (o && o.type === "site" && !t.closest("#log")) showCenter("map");
+      const o = OBJ[t.dataset.o]; if (!isMobile() && o && o.type === "site" && !t.closest("#log")) showCenter("map");
       select(t.dataset.o, { fromUser:true });
     });
     $("log").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.o) select(e.target.dataset.o, { fromUser:true }); });
     document.querySelector(".loghead").onclick = e => { const b = e.target.closest("button"); if (b) { S.sort = b.dataset.s; renderLog(); } };
-    const cats = ["all", ...new Set(D.signals.map(s => s.cat)), "news"];
-    $("logCat").innerHTML = cats.map(c => `<option value="${c}">${c === "all" ? "All categories" : c}</option>`).join("");
+    const cats = ["all", "pinned", ...new Set(D.signals.map(s => s.cat)), "news"];
+    $("logCat").innerHTML = cats.map(c => `<option value="${c}">${c === "all" ? "All categories" : c === "pinned" ? "★ Pinned" : c}</option>`).join("");
     $("logCat").onchange = e => { S.cat = e.target.value; renderLog(); renderChips(); };
     $("bboxOnly").onchange = e => { S.bbox = e.target.checked; renderLog(); renderChips(); };
     $("centerTabs").onclick = e => { const b = e.target.closest("button"); if (b) showCenter(b.dataset.c); };
     $("rail").onclick = e => { const b = e.target.closest("button"); if (!b) return; const v = b.dataset.v;
-      if (v === "signals") { isMobile() ? showMobile("paneLog") : $("log").scrollTo({ top:0 }); $("paneLog").animate([{ outline:"1px solid #4C90F0" }, { outline:"1px solid transparent" }], 900); return; }
+      if (v === "signals") { isMobile() ? showMobile("feed") : $("log").scrollTo({ top:0 }); $("paneLog").animate([{ outline:"1px solid #4C90F0" }, { outline:"1px solid transparent" }], 900); return; }
       if (v === "timeline") { showCenter("overview"); setTimeout(() => $("tlList") && $("tlList").scrollIntoView({ block:"start" }), 30); return; }
-      showCenter(v); if (isMobile()) showMobile("paneCenter"); };
+      showCenter(v); };
     $("inspTabs").onclick = e => { const b = e.target.closest("button"); if (b) { S.itab = b.dataset.i; renderInspector(); } };
     $("backBtn").onclick = back; $("clearSel").onclick = () => select(null);
-    $("mtabs").onclick = e => { const b = e.target.closest("button"); if (b) showMobile(b.dataset.m); };
     $("refreshBtn").onclick = refresh;
     document.addEventListener("keydown", e => { if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
       if (e.key === "Escape") select(null); if ((e.key === "Backspace" || (e.key === "z" && (e.metaKey || e.ctrlKey)))) { e.preventDefault(); back(); } if (e.key === "/") { e.preventDefault(); $("q").focus(); } });
@@ -463,21 +496,226 @@
     window.addEventListener("resize", () => { drawTimeline(); map && map.invalidateSize(); });
   }
   function initSplit() {
-    if (!window.Split || isMobile()) { showMobile("paneCenter"); return; }
+    if (isMobile()) { initMobile(); const tab = new URLSearchParams(location.search).get("v") || ls.get("tab") || "map"; showMobile(MOBILE_NAV.some(n => n.id === tab) ? tab : "map"); return; }
+    if (!window.Split) return;
     const rz = () => { map && map.invalidateSize(); cy && cy.resize(); drawTimeline(); };
     splitH = Split(["#paneLog", "#paneCenter", "#paneRight"], { sizes:[22, 55, 23], minSize:[200, 320, 240], gutterSize:4, snapOffset:0, onDrag:rz, onDragEnd:rz });
     Split(["#inspPane", "#graphPane"], { direction:"vertical", sizes:[56, 44], minSize:[140, 120], gutterSize:4, onDrag:rz, onDragEnd:rz });
   }
 
+  /* ---------------- iOS / PWA helpers ---------------- */
+  const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isStandalone = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  function initIOS() {
+    const safari = /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(navigator.userAgent);
+    let dismissed = false; try { dismissed = localStorage.getItem("fusion.iosHint") === "1"; } catch (e) {}
+    if (isIOS() && safari && !isStandalone() && !dismissed) $("iosHint").hidden = false;
+    $("iosHintX").onclick = () => { $("iosHint").hidden = true; try { localStorage.setItem("fusion.iosHint", "1"); } catch (e) {} };
+    // pull to refresh on scrollable panes
+    let y0 = null, el0 = null, pulled = 0; const ptr = $("ptr");
+    document.addEventListener("touchstart", e => { const el = e.target.closest("#log"); if (el && el.scrollTop <= 0 && e.touches.length === 1) { y0 = e.touches[0].clientY; el0 = el; } else y0 = null; pulled = 0; }, { passive:true });
+    document.addEventListener("touchmove", e => { if (y0 == null) return; pulled = e.touches[0].clientY - y0; if (el0.scrollTop > 0) { y0 = null; ptr.hidden = true; return; }
+      if (pulled > 20) { ptr.hidden = false; ptr.textContent = pulled > 90 ? "↑ Release to refresh" : "↓ Pull to refresh"; } else ptr.hidden = true; }, { passive:true });
+    document.addEventListener("touchend", () => { if (y0 != null && pulled > 90) { ptr.textContent = "Refreshing…"; refresh().finally(() => setTimeout(() => ptr.hidden = true, 400)); } else ptr.hidden = true; y0 = null; pulled = 0; });
+    window.addEventListener("online", () => { renderLastUpd(); renderStale(); refresh(); }); window.addEventListener("offline", () => { renderLastUpd(); renderStale(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { renderStale(); if (live.lastRefresh && Date.now() - live.lastRefresh > 120000) refresh(); } });
+    window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
+    // service worker (relative scope; fails gracefully if the host serves it with a wrong type)
+    S.sw = "unsupported";
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      S.sw = "registering";
+      navigator.serviceWorker.register("./sw.js", { scope:"./" }).then(r => { S.sw = "active"; renderStatus(); }, err => { S.sw = "failed: " + (err && err.message || err); renderStatus(); });
+    }
+  }
+  /* =====================================================================
+     MOBILE (iPhone) UI. Navigation, first screen and sheet behaviour are
+     all configured here and in the single @media (max-width:900px) block
+     of assets/styles.css, so they are easy to revise.
+     ===================================================================== */
+  const MOBILE_NAV = [
+    { id:"map",   label:"Map",   icon:"⌖", pane:"paneCenter", center:"map" },
+    { id:"feed",  label:"Feed",  icon:"≋", pane:"paneLog" },
+    { id:"board", label:"Board", icon:"◎", pane:"paneCenter", center:"overview", group:["overview","ensemble","indicators","qatar"] },
+    { id:"mkts",  label:"Mkts",  icon:"◬", pane:"paneCenter", center:"markets",  group:["markets","energy"] },
+    { id:"more",  label:"More",  icon:"⋯", pane:"paneMore" } ];
+  const MORE_ITEMS = [["graph","Actor graph","Sites, actors, evidence and links"], ["news","News (GDELT)","Unvetted live headlines, shown in Feed"], ["health","Feed health","Live feeds, snapshots, offline cache"],
+    ["sources","Sources & grading","Source list and admiralty grades"], ["about","About / disclaimer","Bottom line, method, caveats"], ["install","Install on iPhone","Add to Home Screen"]];
+  const SHEET_PEEK_PX = 118, SHEET_HALF = .5, SHEET_FULL = .92;
+  const ls = { get(k) { try { return localStorage.getItem("fusion." + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem("fusion." + k, v); } catch (e) {} } };
+  M.pins = (() => { try { return new Set(JSON.parse(ls.get("pins") || "[]")); } catch (e) { return new Set(); } })();
+  M.tz = ls.get("tz") || "AST"; M.peekOpen = ls.get("peek") !== "0"; M.tlOpen = ls.get("tl") === "1"; M.scroll = {};
+  const toast = (m) => { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 1700); };
+  const hm = d => new Intl.DateTimeFormat("en-GB", { timeZone:TZ, hour:"2-digit", minute:"2-digit", hour12:false }).format(d);
+  function insets() { const p = document.createElement("div"); p.style.cssText = "position:fixed;visibility:hidden;top:0;left:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0";
+    document.body.appendChild(p); const c = getComputedStyle(p), r = { t:parseFloat(c.paddingTop) || 0, b:parseFloat(c.paddingBottom) || 0 }; p.remove(); return r; }
+
+  /* ----- feed state chips: LIVE / AGING / STALE / SNAP / OFFLINE ----- */
+  function feedStatus(k) {
+    if (!navigator.onLine) return { s:"OFFLINE", c:"off", at:null };
+    const f = feed[k]; if (f.state === "pending") return { s:"…", c:"sn", at:null };
+    if (f.state === "error" || !f.at) return { s:"SNAP", c:"sn", at:null };
+    const a = Date.now() - f.at; return a < 6e5 ? { s:"LIVE", c:"ok", at:f.at } : a < 36e5 ? { s:"AGING", c:"ag", at:f.at } : { s:"STALE", c:"er", at:f.at }; }
+  const FEEDS = [["polymarket","Polymarket"], ["clob","CLOB price"], ["gdelt","GDELT news"]];
+  function renderStale() {
+    if (!isMobile() || !$("stDot")) return;
+    const st = FEEDS.map(([k]) => feedStatus(k)), pick = ["ok","ag","er"].find(c => st.some(x => x.c === c)) || (st[0].c === "off" ? "off" : "sn");
+    $("stDot").className = "stdot " + pick;
+    const d = new Date(), utc = M.tz === "UTC";
+    $("mclkT").textContent = utc ? d.toISOString().slice(11, 16) + " UTC" : hm(d) + " AST";
+    const off = !navigator.onLine, ob = $("offBanner"); ob.hidden = !off;
+    if (off) ob.textContent = `OFFLINE — showing last saved data · as of ${hm(S.fetchedAt || new Date(D.meta.updated))} AST`;
+    const fc = $("feedChips"); if (fc) fc.innerHTML = FEEDS.map(([k, n], i) => `<span class="fc ${st[i].c}"><b>${n.split(" ")[0].toUpperCase()}</b> ${st[i].s}${st[i].at ? " " + hm(st[i].at) : ""}</span>`).join("")
+      + `<span class="fc sn"><b>OIL·KALSHI</b> SNAP ${hm(new Date(D.meta.updated))}</span><button class="fc srt" id="sortBtn" type="button">Sort: ${{ pub:"newest", sev:"severity", grade:"grade" }[S.sort] || "newest"}</button>`;
+    renderPeek();
+  }
+
+  /* ----- map peek sheet: BRIEF line + 3 newest intel ----- */
+  function renderPeek() {
+    const el = $("peek"); if (!el || !isMobile() || !D.scenarios) return;
+    el.hidden = !(M.tab === "map" && !M.sheetOpen); if (el.hidden) return;
+    const top = [...D.scenarios.items].sort((a, b) => b.p30 - a.p30).slice(0, 2), st = FEEDS.map(([k, n]) => ({ n, ...feedStatus(k) }));
+    const items = Object.values(OBJ).filter(o => (o.type === "report" || o.type === "news") && inRange(o)).sort((a, b) => evtMs(b) - evtMs(a)).slice(0, 3);
+    el.classList.toggle("shut", !M.peekOpen);
+    el.innerHTML = `<div class="pk-h"><button class="pk-tog" data-act="peek" type="button" aria-label="Collapse or expand brief"><b>BRIEF</b><span class="pk-o mono">30d ${top.map(t => `${esc(t.name.split(/[ ,\\/–-]/)[0])} <b>${t.p30}%</b>`).join(" · ")}</span><span class="pk-d">${st.map(x => `<i class="d ${x.c}" title="${esc(x.n)} ${x.s}"></i>`).join("")}</span><span class="pk-c">${M.peekOpen ? "▾" : "▴"}</span></button><button class="pk-r" data-act="refresh" type="button" aria-label="Refresh live data">↻</button></div>`
+      + (M.peekOpen ? `<div class="pk-l">${items.map(o => `<button class="pk-i" data-o="${esc(o.id)}" type="button">${sevChip(o.sev) || `<span class="sev guarded">NEWS</span>`}<span class="pk-x">${esc(o.title)}</span><span class="ago mono">${ago(evtMs(o))}</span></button>`).join("")}</div>` : ""); }
+
+  /* ----- bottom sheet: object inspector, detents peek / half / full ----- */
+  function sheetGeom() { const tabH = $("mtabs").offsetHeight, vh = innerHeight, top = insets().t;
+    const full = Math.round(Math.min(vh * SHEET_FULL, vh - tabH - top - 10)), half = Math.min(Math.round((vh - tabH) * SHEET_HALF), full - 40);
+    return { tabH, full, vis:{ peek:Math.min(SHEET_PEEK_PX, full), half, full } }; }
+  function applySheet(det, animate) { const g = sheetGeom(), sh = $("sheet"); M.sheetOpen = true; sh.hidden = false;
+    sh.style.height = g.full + "px"; sh.style.bottom = g.tabH + "px"; sh.style.transition = animate === false ? "none" : "transform .28s cubic-bezier(.2,.8,.2,1)";
+    sh.style.transform = `translateY(${g.full - g.vis[det]}px)`; sh.dataset.d = det; M.detent = det; M.vis = g.vis[det]; M.g = g;
+    document.body.dataset.sheet = det; $("sheetExpand").textContent = det === "full" ? "⤡" : "⤢"; ls.set("detent", det); renderPeek(); }
+  function closeSheet() { M.sheetOpen = false; $("sheet").hidden = true; delete document.body.dataset.sheet; renderPeek(); }
+  function initSheet() {
+    const sh = $("sheet"); let dr = null;
+    const isHead = e => e.target.closest("#grab, #inspPane > .ph") && !e.target.closest("button");
+    sh.addEventListener("pointerdown", e => { if (!isHead(e) || !M.g) return; dr = { y:e.clientY, t:performance.now(), off:M.g.full - M.vis, moved:false, id:e.pointerId };
+      try { sh.setPointerCapture(e.pointerId); } catch (x) {} sh.style.transition = "none"; map && map.dragging.disable(); });
+    sh.addEventListener("pointermove", e => { if (!dr) return; const dy = e.clientY - dr.y; if (Math.abs(dy) > 4) dr.moved = true;
+      dr.cur = Math.min(M.g.full - 40, Math.max(M.g.full - M.g.vis.full, dr.off + dy)); sh.style.transform = `translateY(${dr.cur}px)`; dr.lastY = e.clientY; dr.lastT = performance.now(); });
+    const end = () => { if (!dr) return; const d = dr; dr = null; map && map.dragging.enable();
+      if (!d.moved) { applySheet(M.detent === "peek" ? "half" : M.detent === "half" ? "full" : "peek"); return; }
+      const v = (d.lastY - d.y) / Math.max(1, d.lastT - d.t), proj = d.cur + v * 140, g = M.g, offs = ["peek","half","full"].map(k => [k, g.full - g.vis[k]]);
+      if (proj > offs[0][1] + 60) { select(null); return; }
+      applySheet(offs.sort((a, b) => Math.abs(a[1] - proj) - Math.abs(b[1] - proj))[0][0]); };
+    sh.addEventListener("pointerup", end); sh.addEventListener("pointercancel", end);
+    $("sheetExpand").onclick = () => applySheet(M.detent === "full" ? "half" : "full");
+    $("acts").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b && !b.disabled) doAction(b.dataset.a); });
+    window.L && L.DomEvent && L.DomEvent.disableClickPropagation(sh);
+  }
+  function flyPadded(id, occludedOnly) { if (!map || M.tab !== "map" || !isMobile()) return; const o = OBJ[id]; if (!o) return;
+    const sites = o.type === "site" ? [o] : sitesOf(id); if (!sites.length) return;
+    map.invalidateSize(); const mr = $("mapEl").getBoundingClientRect(), g = sheetGeom();
+    const sheetTop = M.sheetOpen ? innerHeight - g.tabH - (M.vis || 0) : innerHeight, pad = Math.max(0, mr.bottom - sheetTop);
+    if (sites.length === 1) { const ll = [sites[0].lat, sites[0].lng], pt = map.latLngToContainerPoint(ll), sz = map.getSize();
+      if (occludedOnly && pt.y < sz.y - pad - 36 && pt.y > 36 && pt.x > 20 && pt.x < sz.x - 20) return;
+      const z = Math.max(map.getZoom(), 6), c = map.unproject(map.project(ll, z).add([0, pad / 2]), z); map.flyTo(c, z, { duration:.6 }); }
+    else map.flyToBounds(L.latLngBounds(sites.map(s => [s.lat, s.lng])), { paddingTopLeft:[28, 28], paddingBottomRight:[28, pad + 28], maxZoom:7, duration:.6 }); }
+  function mobileOnSelect(id, opts) { if (!isMobile() || !M.ready) return; opts = opts || {};
+    if (!id) { closeSheet(); writeURL(); return; }
+    const det = M.sheetOpen ? M.detent : opts.detent || (opts.focus === false ? "peek" : "half");
+    applySheet(det, M.sheetOpen); const sc = $("insp"); if (sc) sc.scrollTop = 0;
+    setTimeout(() => flyPadded(id, opts.focus === false), 60); }
+
+  /* ----- tabs ----- */
+  function showMobile(v) {
+    const n = MOBILE_NAV.find(x => x.id === v) || MOBILE_NAV[0];
+    document.querySelectorAll(".pane.mon, #moreBody").forEach(x => { if (x.id) M.scroll[M.tab + ":" + x.id] = x.scrollTop; });
+    document.querySelectorAll("#log, .cv.scroll").forEach(x => { M.scroll[x.id] = x.scrollTop; });
+    M.tab = n.id; ls.set("tab", n.id);
+    document.querySelectorAll(".pane").forEach(x => x.classList.toggle("mon", x.id === n.pane));
+    document.querySelectorAll("#mtabs button").forEach(b => { const on = b.dataset.m === n.id; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
+    $("paneCenter").dataset.mv = n.id;
+    document.querySelectorAll("#centerTabs button").forEach(b => b.hidden = b.dataset.g !== n.id);
+    if (n.pane === "paneCenter") { const cur = $("paneCenter").dataset.c; showCenter(n.id === "map" ? "map" : (n.group.includes(cur) ? cur : n.center)); }
+    if (n.id === "more") showMore(M.sub || "menu");
+    writeURL(); renderPeek();
+    setTimeout(() => { map && map.invalidateSize(); if (cy) { cy.resize(); } drawTimeline();
+      document.querySelectorAll("#log, .cv.scroll").forEach(x => { if (M.scroll[x.id]) x.scrollTop = M.scroll[x.id]; });
+      if (M.sheetOpen) applySheet(M.detent, false); }, 40);
+  }
+  function showMore(sub) { M.sub = sub; $("paneMore").dataset.p = sub; const item = MORE_ITEMS.find(x => x[0] === sub);
+    $("moreTitle").textContent = sub === "menu" ? "More" : item ? item[1] : "More"; $("moreBack").hidden = sub === "menu";
+    if (sub === "menu") renderMoreMenu();
+    if (sub === "health") renderHealth();
+    if (sub === "sources") $("moreSources").innerHTML = `<div class="insp">${$("cv-sources").innerHTML}</div>`;
+    if (sub === "about") $("moreAbout").innerHTML = `<div class="insp"><h3>Bottom line</h3><p class="lead">${esc(D.meta.bottom_line)}</p><h3>Status</h3><p><span class="sev ${D.meta.level.toLowerCase()}">${esc(D.meta.level)} ${D.meta.index}</span> confidence ${esc(D.meta.confidence)} · index range ${esc(D.meta.index_range)}</p><h3>Disclaimer</h3><p class="note">UNCLASSIFIED // OSINT // DEMO. ${esc(D.meta.disclaimer)}</p><p class="note">Assessed ${esc(D.meta.updated_label)}.</p></div>`;
+    if (sub === "install") renderInstall();
+    if (sub === "graph") setTimeout(() => { if (cy) { cy.resize(); cy.fit(undefined, 12); } }, 60);
+    const mb = $("moreBody"); if (mb) mb.scrollTop = 0; }
+  function renderMoreMenu() { $("moreMenu").innerHTML = `<div class="mlist">${MORE_ITEMS.map(([k, t, d]) => `<button class="mrow" data-go="${k}" type="button"><span><b>${t}</b><small>${d}</small></span><i>›</i></button>`).join("")}</div>
+    <div class="mlist"><button class="mrow" data-go="_tz" type="button"><span><b>Clock</b><small>Header clock shows ${M.tz === "UTC" ? "UTC" : "AST (Asia/Qatar)"} — tap to switch</small></span><i>${M.tz}</i></button>
+    <button class="mrow" data-go="_refresh" type="button"><span><b>Refresh now</b><small>${live.lastLive ? "Last live refresh " + hm(live.lastLive) + " AST" : "No live data yet — snapshot in use"}</small></span><i>↻</i></button>
+    <button class="mrow" data-go="_reset" type="button"><span><b>Reset saved view</b><small>Clears saved tab, selection, pins and hints</small></span><i>↺</i></button></div>`; }
+  function renderHealth() { const rows = FEEDS.map(([k, n]) => { const s = feedStatus(k), f = feed[k];
+      return `<tr><td>${n}</td><td><span class="fc ${s.c}">${s.s}</span></td><td class="mono">${s.at ? hm(s.at) + " AST" : "—"}</td><td>${esc(f.msg || "")}</td></tr>`; }).join("");
+    $("moreHealth").innerHTML = `<div class="insp"><table class="t"><tr><th>Feed</th><th>State</th><th>As of</th><th>Note</th></tr>${rows}
+      <tr><td>Kalshi · oil · UKMTO</td><td><span class="fc sn">SNAP</span></td><td class="mono">${hm(new Date(D.meta.updated))} AST</td><td>Assessment snapshot</td></tr>
+      <tr><td>Data files</td><td><span class="fc ${S.cached ? "ag" : "ok"}">${S.cached ? "CACHE" : "NETWORK"}</span></td><td class="mono">${S.fetchedAt ? hm(S.fetchedAt) + " AST" : "—"}</td><td>${esc(S.dataSrc || "")}</td></tr></table>
+      <p class="note">LIVE &lt;10 min · AGING &lt;60 min · STALE older · SNAP = saved snapshot used · OFFLINE = no network. Last valid data is kept when a refresh fails.</p>
+      <table class="kv"><tr><td>Network</td><td>${navigator.onLine ? "online" : "offline"}</td></tr><tr><td>Offline cache</td><td>${esc(String(S.sw || "…"))}</td></tr><tr><td>Mode</td><td>${isStandalone() ? "installed (standalone)" : "browser tab"}</td></tr>
+      <tr><td>Last refresh</td><td class="mono">${live.lastRefresh ? hm(live.lastRefresh) + " AST" : "—"}</td></tr></table><button class="btn" data-act="refresh" type="button">Refresh now</button></div>`; }
+  function renderInstall() { $("moreInstall").innerHTML = `<div class="insp"><p class="lead">${isStandalone() ? "Installed — you are running the Home Screen app." : "Open this page in Safari to install it."}</p>
+    <ol class="steps"><li>Open the link in <b>Safari</b> (not an in-app browser).</li><li>Tap the <b>Share</b> button <span class="shr">⎋</span> at the bottom.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Launch <b>Fusion</b> from the Home Screen — full-screen, with offline cache of the last data.</li></ol>
+    <p class="note">The installed app is tied to the link it was added from. After a new version is published, add it again from the newer link.</p></div>`; }
+
+  /* ----- feed: pin by swipe-left, filter, pull-to-refresh ----- */
+  function togglePin(id) { M.pins.has(id) ? M.pins.delete(id) : M.pins.add(id); ls.set("pins", JSON.stringify([...M.pins])); toast(M.pins.has(id) ? "★ Pinned to watchlist" : "Unpinned"); renderLog(); }
+  function initSwipe() { const log = $("log"); let sw = null, swiped = false;
+    log.addEventListener("touchstart", e => { const r = e.target.closest(".row"), t = e.touches[0]; sw = null; if (!r || e.touches.length !== 1 || t.clientX < 20 || t.clientX > innerWidth - 20) return; sw = { r, x:t.clientX, y:t.clientY, lock:null, dx:0 }; }, { passive:true });
+    log.addEventListener("touchmove", e => { if (!sw) return; const t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+      if (!sw.lock && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) sw.lock = Math.abs(dx) > Math.abs(dy) * 1.6 && dx < 0 ? "x" : "y";
+      if (sw.lock === "x") { sw.dx = dx; sw.r.style.transform = `translateX(${Math.max(dx, -96)}px)`; sw.r.classList.add("swiping"); } }, { passive:true });
+    log.addEventListener("touchend", () => { if (!sw) return; const { r, lock, dx } = sw; sw = null; r.style.transform = ""; r.classList.remove("swiping");
+      if (lock === "x" && dx < -64) { swiped = true; setTimeout(() => swiped = false, 400); togglePin(r.dataset.o); } });
+    log.addEventListener("click", e => { if (swiped) { e.stopPropagation(); e.preventDefault(); } }, true); }
+
+  /* ----- search overlay ----- */
+  function openSearch() { document.querySelector(".search").classList.add("open"); $("q").focus(); }
+  function closeSearch() { const s = document.querySelector(".search"); s.classList.remove("open"); $("q").blur(); $("qres").hidden = true; $("q").value = ""; }
+
+  function initMobile() {
+    document.body.classList.add("mobile");
+    $("mtabs").innerHTML = MOBILE_NAV.map(n => `<button type="button" data-m="${n.id}"><i>${n.icon}</i>${n.label}</button>`).join("");
+    MOBILE_NAV.forEach(n => (n.group || []).forEach(c => { const b = document.querySelector(`#centerTabs [data-c="${c}"]`); if (b) b.dataset.g = n.id; }));
+    $("sheet").appendChild($("inspPane")); $("moreGraph").appendChild($("graphPane"));
+    const pl = $("paneLog"); pl.querySelector(".ph > span").textContent = "Feed";
+    const fc = document.createElement("div"); fc.id = "feedChips"; fc.className = "fchips"; pl.insertBefore(fc, pl.querySelector(".loghead"));
+    $("tlTitle").textContent = (M.tlOpen ? "▾" : "▸") + " Timeline"; $("tlWrap").classList.toggle("col", !M.tlOpen);
+    $("qBtn").onclick = openSearch; $("qCancel").onclick = closeSearch;
+    $("mclk").onclick = () => { M.tz = M.tz === "UTC" ? "AST" : "UTC"; ls.set("tz", M.tz); renderStale(); if (M.tab === "more" && M.sub === "menu") renderMoreMenu(); };
+    $("tlTitle").onclick = () => { M.tlOpen = !M.tlOpen; ls.set("tl", M.tlOpen ? "1" : "0"); $("tlTitle").textContent = (M.tlOpen ? "▾" : "▸") + " Timeline"; $("tlWrap").classList.toggle("col", !M.tlOpen); setTimeout(() => { map && map.invalidateSize(); drawTimeline(); }, 30); };
+    $("tlPresets").onclick = e => { const b = e.target.closest("button"); if (!b) return; const h = +b.dataset.p; S.range = h ? [Date.now() - h * 36e5, Date.now()] : null; M.preset = h;
+      document.querySelectorAll("#tlPresets button").forEach(x => x.classList.toggle("on", x === b)); renderLog(); renderChips(); };
+    $("moreBack").onclick = () => showMore("menu");
+    $("moreBody").addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) { const k = g.dataset.go;
+      if (k === "_tz") $("mclk").click(); else if (k === "_refresh") { refresh().then(renderMoreMenu); toast("Refreshing…"); } else if (k === "_reset") { ["tab","sel","pins","peek","tl","detent","iosHint","tz"].forEach(x => { try { localStorage.removeItem("fusion." + x); } catch (er) {} }); location.href = location.pathname; }
+      else if (k === "news") { S.cat = "news"; S.rel = null; $("logCat").value = "news"; renderLog(); renderChips(); showMobile("feed"); } else showMore(k); } });
+    document.addEventListener("click", e => { const a = e.target.closest("[data-act]"); if (!a) return;
+      if (a.dataset.act === "refresh") { refresh(); toast("Refreshing live data…"); } else if (a.dataset.act === "peek") { M.peekOpen = !M.peekOpen; ls.set("peek", M.peekOpen ? "1" : "0"); renderPeek(); } });
+    $("paneLog").addEventListener("click", e => { if (e.target.id === "sortBtn") { S.sort = { pub:"sev", sev:"grade", grade:"pub" }[S.sort] || "pub"; renderLog(); renderStale(); } });
+    $("mtabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.m === M.tab && M.tab === "more") showMore("menu"); showMobile(b.dataset.m); };
+    initSheet(); initSwipe();
+    window.addEventListener("resize", () => { if (M.sheetOpen) applySheet(M.detent, false); });
+    window.addEventListener("orientationchange", () => setTimeout(() => { map && map.invalidateSize(); M.sheetOpen && applySheet(M.detent, false); }, 300));
+    matchMedia("(max-width:900px)").addEventListener("change", () => location.reload());
+    M.ready = true;
+  }
+
   async function boot() {
     try { const arr = await Promise.all(FILES.map(f => getJSON(`data/${f}.json`))); FILES.forEach((f, i) => D[f] = arr[i]); }
-    catch (e) { document.body.innerHTML = `<p style="padding:20px">Data load failed: ${esc(e.message)}. Serve this folder over HTTP (browsers block fetch() from file://).</p>`; return; }
+    catch (e) { document.body.innerHTML = `<div style="padding:calc(24px + env(safe-area-inset-top)) 20px;font:14px/1.5 system-ui,sans-serif;color:#E1E6EB;background:#0F1419;min-height:100dvh"><b>FUSION//IRAN</b><p>${navigator.onLine ? "Data could not be loaded" : "You are offline and no saved copy of the data is available yet"} (${esc(e.message)}).</p><p>Open the app once while online to save it for offline use. If you opened this from a file, serve the folder over HTTP.</p><button style="font:inherit;padding:12px 18px;min-height:44px" onclick="location.reload()">Retry</button></div>`; return; }
     $("footDisc").textContent = D.meta.disclaimer;
-    buildModel(); wire(); initSplit(); initSearch(); initMap(); initGraph(); initTimeline();
-    renderTicker(); renderLog(); renderCenter(); renderChips(); renderInspector(); tick(); setInterval(tick, 1000);
-    const m = /sel=([^&]+)/.exec(location.hash); if (m) select(decodeURIComponent(m[1]), { noHash:true });
+    buildModel(); wire(); initIOS(); initSplit(); initSearch(); initMap(); initGraph(); initTimeline();
+    renderTicker(); renderLog(); renderCenter(); renderChips(); renderInspector(); renderLastUpd(); tick(); setInterval(tick, 1000);
+    const q = new URLSearchParams(location.search).get("sel"), m = /sel=([^&]+)/.exec(location.hash);
+    const sid = parseSel(q) || (m && parseSel(decodeURIComponent(m[1]))) || (isMobile() ? parseSel(ls.get("sel")) : null);
+    if (sid) select(sid, { noHash:true, detent:ls.get("detent") === "full" ? "half" : ls.get("detent") || "peek" });
+    M.urlOK = true; writeURL();
     setTimeout(() => { map && map.invalidateSize(); cy && (cy.resize(), cy.fit(undefined, 12)); drawTimeline(); }, 150);
-    await refresh(); setInterval(refresh, REFRESH_MS);
+    await refresh(); setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);
   }
   boot();
 })();
