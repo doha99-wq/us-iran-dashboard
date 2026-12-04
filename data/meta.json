@@ -1,0 +1,32 @@
+{
+ "title": "US–Iran Escalation: Multi-Source Fusion Assessment",
+ "updated": "2026-12-04T12:25:00+03:00",
+ "updated_label": "Fri 4 Dec 2026, 12:25 PM Asia/Qatar (UTC+3)",
+ "index": 62,
+ "index_range": "58–80 across models",
+ "confidence": "Moderate",
+ "level": "ELEVATED",
+ "bottom_line": "This is not pre-war: the US and Iran have been at war since 28 Feb 2026, and today's baseline is a US naval blockade, Iran's closure of Hormuz, near-daily tanker attacks and tit-for-tat strikes. The most likely 30-day path is more of the same grind (54%). The biggest jump in risk comes after the New Year, when Trump says he will decide on resuming a full air campaign, and when a new Israeli government may be in place.",
+ "metrics": [
+  {"value": "62/100", "label": "Escalation index", "detail": "Model range 58–80", "tone": "warn"},
+  {"value": "24%", "label": "Major escalation, 30 d", "detail": "Sustained campaign or regional war", "tone": "warn"},
+  {"value": "36%", "label": "Major escalation, 90 d", "detail": "To 4 Mar 2027", "tone": "bad"},
+  {"value": "73.5%", "label": "Polymarket: US strike on Iran by 31 Dec", "detail": "Any qualifying strike, incl. small", "tone": "", "live": "strike_dec31"},
+  {"value": "$91.40", "label": "Brent, 4 Dec intraday", "detail": "−22% from 30 Oct high", "tone": ""},
+  {"value": "SEVERE", "label": "JMIC maritime threat", "detail": "20 tankers hit since 1 Nov", "tone": "bad"},
+  {"value": "OPEN", "label": "Qatar airspace", "detail": "As of 1 Dec (Solace Global)", "tone": "good"}
+ ],
+ "drivers": [
+  "The blockade squeeze is pushing Iran toward a break-out move: rial past 3 million/$, power cuts, oil exports near zero; leaders threaten Gulf oil exports and promise to break the blockade 'soon' (Al Jazeera 2 Dec, Iran International 4 Dec, ISW 2 Dec).",
+  "Washington has deferred, not dropped, a big strike: Trump says he needs no deal, is inclined to resume strikes after the New Year and names Pickaxe Mountain; CENTCOM ordered to be ready (Axios 30 Nov, INSS 30 Nov).",
+  "Hormuz is a live shooting zone: 20 tankers hit since 1 Nov, JMIC threat SEVERE, ~34 US-assisted transits/day, US strikes on IRGC coastal assets (JMIC 3 Dec, CENTCOM 29 Nov).",
+  "Israeli politics is the swing factor: Netanyahu presses for strikes as caretaker; Trump wants a new government first, then says strikes 'would certainly make sense' (Axios 30 Nov, NewsNation 3–4 Dec)."
+ ],
+ "method": [
+  "Scenario odds start from prediction-market base rates, adjusted for official signals, force posture and expert assessments, then fused with three model views weighted 35/30/25/10 by evidence quality.",
+  "Index = 0.5 \u00d7 indicator score (67) + 0.5 \u00d7 severity-weighted 30-day scenario mix (57; severity A 10, B 45, C 65, D 85, E 100) = 62.",
+  "Not reached: live NOTAMs, ship/flight trackers (need a browser), Stooq (bot check), Times of Israel (blocked), Qatar exchange index, current Metaculus numbers.",
+  "Grades use the NATO admiralty scale: reliability A–F, credibility 1–6."
+ ],
+ "disclaimer": "Analytic estimate built from public, open sources only. Not official intelligence, not a prediction guarantee, not advice. Iranian, US and social-media claims are often unverified; check official channels (Qatar MOI, US Embassy Doha, your airline) before acting."
+}

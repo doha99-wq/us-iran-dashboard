@@ -1,0 +1,107 @@
+[
+ {
+  "name": "US strikes on Iranian territory",
+  "state": "Red",
+  "trend": "Rising",
+  "evidence": "CENTCOM-announced 'self-defense' strikes on Qeshm (17 Nov) and an IRGC mine-laying drone boat (29 Nov); NYT (2 Dec) says strikes near Hormuz every other day for 10 days — Pentagon calls most of it inaccurate.",
+  "source": "centcom.mil 29 Nov; TIME/NYT 2–3 Dec"
+ },
+ {
+  "name": "Iranian strikes on US bases in the Gulf",
+  "state": "Red",
+  "trend": "Rising",
+  "evidence": "Attacks on Bahrain resumed 13 Nov after ~2 months' quiet; Ali Al Salem (Kuwait) hit 18 Nov; Bahrain industrial site hit 21 Nov; 2 Italian contractors killed in Kuwait 26 Nov (Iran denies).",
+  "source": "AP/NBC 18 Nov; Reuters 21 Nov; Solace 27 Nov"
+ },
+ {
+  "name": "Attacks on shipping in Hormuz",
+  "state": "Red",
+  "trend": "Steady, high",
+  "evidence": "JMIC: 20 tankers struck since 1 Nov; LNG tanker Glasgow hit 2 Dec; regional threat SEVERE. IRGC mine-strike claims (incl. 3 tankers on 4 Dec) unconfirmed.",
+  "source": "JMIC Update 119, 3 Dec"
+ },
+ {
+  "name": "Iranian threats to break blockade / hit Gulf exports",
+  "state": "Red",
+  "trend": "Rising",
+  "evidence": "Ghalibaf: 'nobody else can export oil either' (1 Dec); Rezaei: Hormuz closed until 7 conditions met (4 Dec); navy says blockade-breaking plans will be executed 'soon'.",
+  "source": "Al Jazeera 2 Dec; Iran International 4 Dec"
+ },
+ {
+  "name": "Iran economic distress",
+  "state": "Red",
+  "trend": "Worsening",
+  "evidence": "Rial past 3 million/US$, inflation near 89% (Oct), Tehran power cuts from 30 Nov; ISW calls Iran's position 'increasingly untenable'.",
+  "source": "Al Jazeera 2 Dec; ISW 2 Dec; Solace 1 Dec"
+ },
+ {
+  "name": "Nuclear verification",
+  "state": "Red",
+  "trend": "Steady",
+  "evidence": "IAEA cannot verify the 440.9 kg of 60% HEU (last verified June 2025) or locate the Isfahan enrichment plant; Iranian MPs push NPT exit.",
+  "source": "IAEA via CBC 13 Nov; EU/Quad 19 Nov"
+ },
+ {
+  "name": "Houthi / proxy fronts",
+  "state": "Red",
+  "trend": "Steady, high",
+  "evidence": "Houthi missiles and drones on Riyadh, Jeddah, Jazan; PIF tower hit 19 and 24 Nov; truce offer via Oman 29 Nov. Hezbollah under Lebanese legal pressure.",
+  "source": "Solace 20 Nov–1 Dec; ISW 3 Dec"
+ },
+ {
+  "name": "Prediction markets: US strike by 31 Dec",
+  "state": "Red",
+  "trend": "Rising",
+  "evidence": "Polymarket prices 73.5% for a qualifying US strike on Iranian soil by 31 Dec ('ceasefire holds' fell from 39.5% on 1 Dec to 26.5%).",
+  "source": "Polymarket, 4 Dec 12:14"
+ },
+ {
+  "name": "US political signals",
+  "state": "Amber",
+  "trend": "Rising",
+  "evidence": "Trump: 'not looking for an agreement' (1 Dec), inclined to resume strikes after New Year, names Pickaxe Mountain; Rubio: no major combat ops now.",
+  "source": "Al Jazeera 2 Dec; Axios 30 Nov"
+ },
+ {
+  "name": "Israeli strike pressure",
+  "state": "Amber",
+  "trend": "Rising",
+  "evidence": "Netanyahu (caretaker) pushing for strikes; Katz cites chemical weapons. Trump: wait for new government, then strikes 'would certainly make sense'.",
+  "source": "Axios 30 Nov; NewsNation 3–4 Dec"
+ },
+ {
+  "name": "US posture for a major air campaign",
+  "state": "Amber",
+  "trend": "Flat / thinning",
+  "evidence": "2 carriers + amphibious group, ~50,000 personnel; no bombers forward, tanker fleet thinning, no AWACS surge.",
+  "source": "INSS 30 Nov"
+ },
+ {
+  "name": "Diplomatic channel",
+  "state": "Amber",
+  "trend": "Falling",
+  "evidence": "Qatar and Pakistan still relaying; Pakistan PM in Tehran 4 Dec. Senior US–Iran meeting by 31 Dec only 7.5% (Polymarket).",
+  "source": "Qatar MFA 1 Dec; Arab News 4 Dec"
+ },
+ {
+  "name": "US Congress / funding constraint",
+  "state": "Green",
+  "trend": "Strengthening",
+  "evidence": "White House and both parties discussing Pentagon bill restricting offensive Iran ops ahead of 11 Dec funding deadline.",
+  "source": "CNN via Iran International 3 Dec"
+ },
+ {
+  "name": "Gulf airspace",
+  "state": "Green",
+  "trend": "Stable",
+  "evidence": "Qatar, UAE, Bahrain, Kuwait, Oman, Saudi, Jordan airspace open as of 1 Dec; Riyadh limited; southern Saudi airports disrupted.",
+  "source": "Solace Global 1 Dec"
+ },
+ {
+  "name": "Oil risk premium",
+  "state": "Green",
+  "trend": "Falling",
+  "evidence": "Brent $91.40 (4 Dec) vs $117.64 on 30 Oct; OVX 41.8 vs 58.5. Gulf flows >80% of pre-war; US output at record.",
+  "source": "Yahoo Finance; CNBC 3 Dec"
+ }
+]

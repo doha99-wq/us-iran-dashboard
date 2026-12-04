@@ -1,0 +1,119 @@
+[
+ {
+  "time": "4 Dec 12:00",
+  "type": "Flash",
+  "signal": "IRGC navy says 3 tankers hit mines overnight north of Khasab and near Musandam; 2 more turned back",
+  "grade": "E3",
+  "status": "Unconfirmed",
+  "tone": "warn",
+  "url": "https://www.iranintl.com/en/liveblog/202612032147"
+ },
+ {
+  "time": "4 Dec 11:15",
+  "type": "Flash",
+  "signal": "SNSC secretary Rezaei: Hormuz stays closed until all 7 conditions are met, 'no exceptions'",
+  "grade": "B2",
+  "status": "Confirmed statement",
+  "tone": "good",
+  "url": "https://www.iranintl.com/en/liveblog/202612032147"
+ },
+ {
+  "time": "4 Dec 12:14",
+  "type": "Market move",
+  "signal": "Polymarket 'US–Iran ceasefire holds through 31 Dec' at 26.5% (39.5% on 1 Dec)",
+  "grade": "B2",
+  "status": "Price",
+  "tone": "good",
+  "url": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130"
+ },
+ {
+  "time": "3 Dec 06:00",
+  "type": "Market move",
+  "signal": "Polymarket '14-day pause starting by 22 Nov' crashed 95.5% → 8.2% overnight, consistent with traders reading the NYT report as undisclosed US strikes (our inference)",
+  "grade": "B3",
+  "status": "Interpretation",
+  "tone": "warn",
+  "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108"
+ },
+ {
+  "time": "4 Dec 12:15",
+  "type": "Market move",
+  "signal": "Brent $91.40, −1.6% on the day; −2.5% on 3 Dec on US stock build",
+  "grade": "A1",
+  "status": "Confirmed",
+  "tone": "good",
+  "url": "https://finance.yahoo.com/quote/BZ=F"
+ },
+ {
+  "time": "3 Dec 16:00",
+  "type": "Maritime warning",
+  "signal": "JMIC Update 119: threat SEVERE; 20 tankers struck since 1 Nov; ~34 US-assisted transits/day; mine claims unconfirmed",
+  "grade": "A1",
+  "status": "Confirmed",
+  "tone": "good",
+  "url": "https://www.ukmto.org/-/media/ukmto/products/update-119-jmic-advisory-note--03-dec-1.pdf"
+ },
+ {
+  "time": "2 Dec",
+  "type": "Maritime warning",
+  "signal": "UKMTO Warning 229-26: LNG tanker Glasgow hit by unknown projectile, outbound Hormuz, crew safe",
+  "grade": "A1",
+  "status": "Confirmed",
+  "tone": "good",
+  "url": "https://www.ukmto.org/-/media/ukmto/products/20261202-ukmto%5Fwarning%5F229-26.pdf"
+ },
+ {
+  "time": "1 Dec",
+  "type": "Airspace",
+  "signal": "Qatar, UAE, Bahrain, Kuwait, Oman, Saudi, Jordan airspace open; Riyadh limited; Jazan/Abha/Najran disrupted. No live NOTAM feed reachable.",
+  "grade": "B2",
+  "status": "Snapshot",
+  "tone": "good",
+  "url": "https://www.solaceglobal.com/news/category/key-points/risk-advisory/"
+ },
+ {
+  "time": "25 Nov",
+  "type": "Embassy alert",
+  "signal": "US Embassy Doha security alert (24 Nov): heightened threat of Iranian/Houthi attacks; possible flight disruption. Qatar advisory Level 3",
+  "grade": "A1",
+  "status": "Confirmed",
+  "tone": "good",
+  "url": "https://qa.usembassy.gov/category/alert/"
+ },
+ {
+  "time": "30 Nov",
+  "type": "Force tracking",
+  "signal": "No US bombers forward (Fairford empty since early Oct); tanker aircraft thinning (22 out, 4 in by 25 Nov per one collector)",
+  "grade": "B2",
+  "status": "Partly OSINT",
+  "tone": "warn",
+  "url": "https://www.inss.org.il/publication/us-forces-november-22-28/"
+ },
+ {
+  "time": "3 Dec 23:45",
+  "type": "X / OSINT",
+  "signal": "Iranian state media claims US reconnaissance drone downed west of Hormuz; Washington silent",
+  "grade": "E4",
+  "status": "Unconfirmed",
+  "tone": "warn",
+  "url": "https://x.com/AlexiaNoel94927/status/2128590331289415909"
+ },
+ {
+  "time": "4 Dec 11:49",
+  "type": "X / OSINT",
+  "signal": "Middle East Observer: IRGC navy deputy says blockade response will be 'proportionate and network-based'",
+  "grade": "C3",
+  "status": "Single source",
+  "tone": "warn",
+  "url": "https://x.com/ME_Observer_/status/2128773627625545792"
+ },
+ {
+  "time": "4 Dec",
+  "type": "Stale-news trap",
+  "signal": "Google News surfaced ABC's '2 US jets downed by Iranian fire' with a fresh timestamp; it is the April 2026 F-15E story",
+  "grade": "—",
+  "status": "Not current",
+  "tone": "bad",
+  "url": "https://abcnews.com/Politics/us-fighter-jet-iran-search-rescue-officials/story?id=131685787"
+ }
+]

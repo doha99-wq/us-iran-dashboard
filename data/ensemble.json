@@ -1,0 +1,174 @@
+{
+ "note": "Models mapped onto the same five scenarios (A deal, B status quo, C limited spike, D sustained campaign, E Hormuz/regional war). Biggest disagreement is definitional: ChatGPT treats today's fighting as an acute crisis already (index 80) and puts half its weight on further intensification; Gemini's 'limited strikes' row includes much of the current tit-for-tat, which this dashboard counts as status quo.",
+ "models": [
+  {
+   "name": "This dashboard (source fusion)",
+   "index": 60,
+   "weight": 35,
+   "p30": [
+    8,
+    57,
+    20,
+    10,
+    5
+   ],
+   "p90": [
+    22,
+    30,
+    13,
+    25,
+    10
+   ],
+   "quality": "Most streams, live market anchors, graded sources"
+  },
+  {
+   "name": "Claude (Opus, fetched notes)",
+   "index": 58,
+   "weight": 30,
+   "p30": [
+    5,
+    64,
+    14,
+    9,
+    8
+   ],
+   "p90": [
+    13,
+    44,
+    18,
+    15,
+    10
+   ],
+   "quality": "Good; most claims check out"
+  },
+  {
+   "name": "ChatGPT (independent)",
+   "index": 80,
+   "weight": 25,
+   "p30": [
+    5,
+    36,
+    9,
+    28,
+    22
+   ],
+   "p90": [
+    13,
+    22,
+    8,
+    29,
+    28
+   ],
+   "quality": "Good sourcing; index on a different scale"
+  },
+  {
+   "name": "Gemini (flash-lite, digest only)",
+   "index": 65,
+   "weight": 10,
+   "p30": [
+    5,
+    60,
+    25,
+    5,
+    5
+   ],
+   "p90": [
+    15,
+    35,
+    30,
+    15,
+    5
+   ],
+   "quality": "Lowest: no own retrieval; E looks too low"
+  },
+  {
+   "name": "FUSED (weighted)",
+   "index": 62,
+   "weight": 100,
+   "p30": [
+    6,
+    54,
+    16,
+    14,
+    10
+   ],
+   "p90": [
+    16,
+    33,
+    15,
+    22,
+    14
+   ],
+   "quality": "Headline used here",
+   "fused": true
+  }
+ ],
+ "checks": [
+  [
+   "ChatGPT: US strikes 'nearly every other day'",
+   "Real NYT report (2 Dec) from unnamed officials; Pentagon says most is inaccurate.",
+   "Disputed",
+   "warn"
+  ],
+  [
+   "ChatGPT: JMIC 20 tankers since 1 Nov; LNG tanker Glasgow hit 2 Dec",
+   "Matches JMIC Update 119 (3 Dec).",
+   "Confirmed",
+   "good"
+  ],
+  [
+   "ChatGPT: Iranian missiles reached Al Udeid 'in February'",
+   "Qatar MoD (QNA) dates the Al Udeid hit to 3 Mar; airspace closed from 28 Feb.",
+   "Date off",
+   "warn"
+  ],
+  [
+   "ChatGPT: US advisory Level 3 for Qatar",
+   "US Embassy Doha posted the October 2026 advisory on 24 Oct; latest alert 24 Nov.",
+   "Confirmed",
+   "good"
+  ],
+  [
+   "ChatGPT/Gemini: IAEA access only at Bushehr",
+   "EU and Quad statements (19 Nov) say Bushehr was the only site inspected; the visit itself may date to June.",
+   "Mostly confirmed",
+   "good"
+  ],
+  [
+   "Claude: Brent $95.33 on 2 Dec; Gulf flows >80% pre-war",
+   "Matches Yahoo/EFE settlement and CNBC (3 Dec). Brent since fell to $91.40.",
+   "Confirmed",
+   "good"
+  ],
+  [
+   "Claude: Qatar LNG ~1.4 cargoes/day; Trains 4 & 6 damaged; force majeure since 4 Mar",
+   "Matches bne IntelliNews / Kpler (27 Nov).",
+   "Confirmed",
+   "good"
+  ],
+  [
+   "Claude: Israeli government formation deadline 6 Dec",
+   "Axios (30 Nov): Eisenkot's mandate expires in about three weeks (late Dec). Sources conflict.",
+   "Conflicting",
+   "warn"
+  ],
+  [
+   "Claude: third carrier",
+   "Three carriers only briefly mid-Nov; INSS (30 Nov) counts two. Trump said an 'extra' carrier was sent (26 Nov).",
+   "Unconfirmed",
+   "warn"
+  ],
+  [
+   "Gemini: IAEA Board referral to UNSC",
+   "The non-compliance report to the UNSC was by the September Board, not a new December step.",
+   "Date off",
+   "warn"
+  ],
+  [
+   "Gemini: Houthi strikes on Riyadh; Qeshm strike; Iranian attacks on Bahrain/Kuwait",
+   "Confirmed by Solace Global, AP/NBC (18 Nov), Reuters.",
+   "Confirmed",
+   "good"
+  ]
+ ]
+}
